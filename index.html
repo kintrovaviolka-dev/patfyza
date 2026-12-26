@@ -165,7 +165,7 @@
 
     <footer>
       <div class="footer-content">
-        <p>© 2026 Viola Kintrová • Developed because I can. Vytvořeno pro studenty 3., 4. a 5. ročníku Všeobecného lékařství.</p>
+        <p>© 2026 <a href="https://kintrovav.vercel.app" target="_blank" rel="noopener noreferrer" class="author-link">Viola Kintrová</a> • Developed because I can. Vytvořeno pro studenty 3., 4. a 5. ročníku Všeobecného lékařství.</p>
         <a href="https://ko-fi.com/violkadev" target="_blank" rel="noopener noreferrer" class="support-btn">
           <svg class="support-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
             <path d="M7 5c0.8 3.5 -0.4 10 0.8 14" stroke="currentColor" />
@@ -215,6 +215,14 @@
           <div class="tab-panel active" id="panel-study">
             <div id="study-content">
               <!-- Zde bude dynamicky načten strukturovaný text -->
+            </div>
+            <div id="study-ekg-demos" class="study-ekg-demos" style="display: none;"></div>
+            <div id="study-additional-info-container" class="additional-info-container" style="display: none;">
+              <button type="button" id="study-additional-info-toggle" class="additional-info-toggle" aria-expanded="false">
+                <span>Doplňující podrobnosti</span>
+                <span class="toggle-icon" aria-hidden="true">▼</span>
+              </button>
+              <div id="study-additional-info-content" class="additional-info-content" style="display: none;"></div>
             </div>
           </div>
 
@@ -552,12 +560,12 @@
 
   <!-- Načtení dat a skriptů -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
-  <script src="data_core.js?v=1.1.0"></script>
-  <script src="data_general.js?v=1.1.0"></script>
-  <script src="data_special1.js?v=1.1.0"></script>
-  <script src="data_special2.js?v=1.1.0"></script>
-  <script src="data_practical.js?v=1.1.0"></script>
-  <script src="app.js?v=1.1.0"></script>
+  <script src="data_core.js?v=1.2.0"></script>
+  <script src="data_general.js?v=1.2.0"></script>
+  <script src="data_special1.js?v=1.2.0"></script>
+  <script src="data_special2.js?v=1.2.0"></script>
+  <script src="data_practical.js?v=1.2.0"></script>
+  <script src="app.js?v=1.2.0"></script>
   <script src="ekg_sim.js?v=1.0.0"></script>
   <script src="../feedback.js"></script>
 </body>

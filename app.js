@@ -70,6 +70,170 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalCategory = document.getElementById("modal-category");
   const modalTitle = document.getElementById("modal-title");
   const studyContent = document.getElementById("study-content");
+  const studyEkgDemos = document.getElementById("study-ekg-demos");
+  const studyAdditionalInfoContainer = document.getElementById("study-additional-info-container");
+  const studyAdditionalInfoToggle = document.getElementById("study-additional-info-toggle");
+  const studyAdditionalInfoContent = document.getElementById("study-additional-info-content");
+
+  // --- HELPERY PRO ACTIVE RECALL, SHUFFLE A MULTI-EKG ---
+  const activeEkgCanvasIds = new Set();
+
+  const registerEkgCanvas = (canvasId, config) => {
+    if (!config || !window.initEkgSimulation) return;
+    if (!document.getElementById(canvasId)) return;
+    window.initEkgSimulation(canvasId, config);
+    activeEkgCanvasIds.add(canvasId);
+  };
+
+  const destroyEkgCanvas = (canvasId) => {
+    if (window.destroyEkgSimulation) {
+      window.destroyEkgSimulation(canvasId);
+    }
+    activeEkgCanvasIds.delete(canvasId);
+  };
+
+  const destroyAllEkgCanvases = () => {
+    activeEkgCanvasIds.forEach(id => {
+      if (window.destroyEkgSimulation) {
+        window.destroyEkgSimulation(id);
+      }
+    });
+    activeEkgCanvasIds.clear();
+    if (window.destroyEkgSimulation) {
+      window.destroyEkgSimulation("quiz-ekg-canvas");
+      window.destroyEkgSimulation("smart-quiz-ekg-canvas");
+    }
+  };
+
+  const escapeHtmlSafe = (str) => String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
+  const normalizeRecallText = (str) => String(str ?? "")
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[-–—_/]+/g, " ")
+    .replace(/\s+/g, " ");
+
+  const levenshteinDistance = (a, b) => {
+    const m = a.length;
+    const n = b.length;
+    if (m === 0) return n;
+    if (n === 0) return m;
+    const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+    for (let i = 0; i <= m; i++) dp[i][0] = i;
+    for (let j = 0; j <= n; j++) dp[0][j] = j;
+    for (let i = 1; i <= m; i++) {
+      for (let j = 1; j <= n; j++) {
+        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        dp[i][j] = Math.min(
+          dp[i - 1][j] + 1,
+          dp[i][j - 1] + 1,
+          dp[i - 1][j - 1] + cost
+        );
+      }
+    }
+    return dp[m][n];
+  };
+
+  const evaluateTypeInAnswer = (userRaw, correctSpec) => {
+    const acceptedList = Array.isArray(correctSpec) ? correctSpec : [correctSpec];
+    const normUser = normalizeRecallText(userRaw);
+    const canonicalDisplay = String(acceptedList[0] ?? "");
+    if (!normUser) {
+      return { isCorrect: false, hadTypo: false, matchedCanonical: canonicalDisplay };
+    }
+
+    // 1. Přesná shoda bez ohledu na velikost písmen a českou diakritiku
+    for (const ans of acceptedList) {
+      const normAns = normalizeRecallText(ans);
+      if (normUser === normAns) {
+        return { isCorrect: true, hadTypo: false, matchedCanonical: String(ans) };
+      }
+    }
+
+    // 2. Malá tolerance na překlepy (0 pro zkratky <= 3 znaky, 1 pro 4–6 znaků, 2 pro >= 7 znaků)
+    for (const ans of acceptedList) {
+      const normAns = normalizeRecallText(ans);
+      const maxEdits = normAns.length <= 3 ? 0 : (normAns.length <= 6 ? 1 : 2);
+      if (maxEdits > 0) {
+        const dist = levenshteinDistance(normUser, normAns);
+        if (dist <= maxEdits) {
+          return { isCorrect: true, hadTypo: true, matchedCanonical: String(ans) };
+        }
+      }
+    }
+
+    return { isCorrect: false, hadTypo: false, matchedCanonical: canonicalDisplay };
+  };
+
+  const quizShuffleCache = new Map();
+  const getShuffledIndices = (key, length) => {
+    const cacheKey = `${key}:${length}`;
+    if (quizShuffleCache.has(cacheKey)) {
+      return quizShuffleCache.get(cacheKey);
+    }
+    const indices = Array.from({ length }, (_, i) => i);
+    for (let i = indices.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [indices[i], indices[j]] = [indices[j], indices[i]];
+    }
+    quizShuffleCache.set(cacheKey, indices);
+    return indices;
+  };
+
+  const renderStudyEkgDemos = (q) => {
+    if (!studyEkgDemos) return;
+    const demos = Array.isArray(q.ekgDemos) ? q.ekgDemos : [];
+    if (demos.length === 0) {
+      studyEkgDemos.style.display = "none";
+      studyEkgDemos.innerHTML = "";
+      return;
+    }
+
+    const cardsHTML = demos.map((demo, idx) => `
+      <div class="study-ekg-card">
+        <div class="study-ekg-header">
+          <span>${escapeHtmlSafe(demo.caption || "EKG demonstrace")}</span>
+          ${demo.badge ? `<span class="study-ekg-badge">${escapeHtmlSafe(demo.badge)}</span>` : ""}
+        </div>
+        <canvas id="study-ekg-canvas-${idx}"></canvas>
+        ${demo.note ? `<p class="study-ekg-note">${escapeHtmlSafe(demo.note)}</p>` : ""}
+      </div>
+    `).join("");
+
+    studyEkgDemos.innerHTML = `<h3 class="study-ekg-section-title">EKG demonstrace k tématu</h3>${cardsHTML}`;
+    studyEkgDemos.style.display = "flex";
+  };
+
+  const initStudyEkgDemos = (q) => {
+    const demos = Array.isArray(q && q.ekgDemos) ? q.ekgDemos : [];
+    demos.forEach((demo, idx) => {
+      const cfg = demo.config || {
+        rhythmType: demo.rhythmType || demo.rhythmId,
+        heartRate: demo.heartRate,
+        voltageScaling: demo.voltageScaling || 1.0,
+        hasArtifacts: !!demo.hasArtifacts
+      };
+      if (cfg.rhythmType) {
+        registerEkgCanvas(`study-ekg-canvas-${idx}`, cfg);
+      }
+    });
+  };
+
+  if (studyAdditionalInfoToggle && studyAdditionalInfoContent) {
+    studyAdditionalInfoToggle.addEventListener("click", () => {
+      const isHidden = studyAdditionalInfoContent.style.display === "none" || studyAdditionalInfoContent.style.display === "";
+      studyAdditionalInfoContent.style.display = isHidden ? "block" : "none";
+      studyAdditionalInfoToggle.classList.toggle("expanded", isHidden);
+      studyAdditionalInfoToggle.setAttribute("aria-expanded", String(isHidden));
+    });
+  }
   
   // Editor
   const editorContent = document.getElementById("editor-content");
@@ -390,10 +554,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Přepnutí na uloženou záložku nebo výchozí studium
     const lastTab = StorageUtil.load("pathophys_active_tab", "panel-study");
-    switchTab(lastTab);
 
     // Načtení výkladu
     studyContent.innerHTML = typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(q.detailContent || "") : "<i>Chyba: Nepodařilo se načíst bezpečnostní modul (DOMPurify). Výklad nelze bezpečně zobrazit.</i>";
+
+    // Načtení EKG demonstrací do výkladu
+    renderStudyEkgDemos(q);
+
+    // Načtení sbalitelných doplňujících podrobností
+    if (studyAdditionalInfoContainer && studyAdditionalInfoContent && studyAdditionalInfoToggle) {
+      if (q.additionalInfo) {
+        studyAdditionalInfoContainer.style.display = "block";
+        studyAdditionalInfoContent.style.display = "none";
+        studyAdditionalInfoToggle.classList.remove("expanded");
+        studyAdditionalInfoToggle.setAttribute("aria-expanded", "false");
+        studyAdditionalInfoContent.innerHTML = typeof DOMPurify !== 'undefined'
+          ? DOMPurify.sanitize(q.additionalInfo)
+          : "<i>Chyba: Nepodařilo se načíst bezpečnostní modul (DOMPurify).</i>";
+      } else {
+        studyAdditionalInfoContainer.style.display = "none";
+        studyAdditionalInfoContent.style.display = "none";
+        studyAdditionalInfoContent.innerHTML = "";
+      }
+    }
 
     // Načtení poznámek do editoru
     editorContent.innerHTML = typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(state.userNotes[q.id] || "") : "<i>Chyba: Nepodařilo se načíst bezpečnostní modul (DOMPurify). Poznámky nelze bezpečně zobrazit.</i>";
@@ -411,9 +594,10 @@ document.addEventListener("DOMContentLoaded", () => {
     // Vygenerování kvízu
     renderQuiz(q);
 
-    // Zobrazení modálu
+    // Zobrazení modálu a následná inicializace viditelných EKG simulací
     detailModal.showModal();
     document.body.style.overflow = "hidden"; // Zamezení rolování pozadí
+    switchTab(lastTab);
   };
 
   const closeModal = () => {
@@ -421,9 +605,7 @@ document.addEventListener("DOMContentLoaded", () => {
     state.activeQuestion = null;
     StorageUtil.save("pathophys_active_q", null);
     document.body.style.overflow = ""; // Obnovení rolování
-    if (window.destroyEkgSimulation) {
-      window.destroyEkgSimulation('quiz-ekg-canvas');
-    }
+    destroyAllEkgCanvases();
     renderCards();
     updateDashboard();
   };
@@ -461,21 +643,24 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Dynamic EKG rendering toggle on tab switch to optimize CPU usage on mobile/iPad
-    if (tabId === "panel-quiz") {
-      const q = state.activeQuestion;
-      if (q && q.quiz) {
-        q.quiz.forEach(item => {
-          if (item.ekgConfig && window.initEkgSimulation) {
-            setTimeout(() => {
-              window.initEkgSimulation('quiz-ekg-canvas', item.ekgConfig);
-            }, 50);
-          }
-        });
-      }
-    } else {
-      if (window.destroyEkgSimulation) {
-        window.destroyEkgSimulation('quiz-ekg-canvas');
-      }
+    destroyAllEkgCanvases();
+    const q = state.activeQuestion;
+    if (tabId === "panel-quiz" && q && q.quiz) {
+      q.quiz.forEach((item, idx) => {
+        if (item.ekgConfig && window.initEkgSimulation) {
+          setTimeout(() => {
+            if (state.activeTab === "panel-quiz" && state.activeQuestion === q) {
+              registerEkgCanvas(`quiz-ekg-canvas-${idx}`, item.ekgConfig);
+            }
+          }, 50);
+        }
+      });
+    } else if (tabId === "panel-study" && q && Array.isArray(q.ekgDemos) && q.ekgDemos.length > 0) {
+      setTimeout(() => {
+        if (state.activeTab === "panel-study" && state.activeQuestion === q) {
+          initStudyEkgDemos(q);
+        }
+      }, 50);
     }
   };
 
@@ -560,11 +745,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // --- LOGIKA INTERAKTIVNÍHO KVÍZU ---
   const renderQuiz = (q) => {
-    if (window.destroyEkgSimulation) {
-      window.destroyEkgSimulation('quiz-ekg-canvas');
-    }
+    destroyAllEkgCanvases();
     quizContainer.innerHTML = "";
     const quizQuestions = q.quiz || [];
+
+    if (quizQuestions.length === 0) {
+      quizContainer.innerHTML = "<p style='opacity: 0.75;'>Pro toto téma zatím není dostupný kvíz.</p>";
+      return;
+    }
 
     quizQuestions.forEach((item, questionIndex) => {
       const subQId = `${q.id}_q${questionIndex}`;
@@ -573,111 +761,206 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const quizCard = document.createElement("div");
       quizCard.className = "quiz-card";
-      
-      const optionsHTML = item.options.map((opt, optIndex) => {
-        const letter = String.fromCharCode(65 + optIndex); // A, B, C, D
-        
-        let extraClasses = "";
-        if (hasAnswered) {
-          extraClasses += " disabled";
-          if (optIndex === item.correct) {
-            extraClasses += " correct";
-          } else if (optIndex === savedAnswer.answeredIndex && !savedAnswer.isCorrect) {
-            extraClasses += " incorrect";
+      const ekgCanvasHTML = item.ekgConfig
+        ? `<div class="quiz-ekg-wrap"><canvas id="quiz-ekg-canvas-${questionIndex}"></canvas></div>`
+        : "";
+
+      if (item.type === "type-in") {
+        const canonicalAns = Array.isArray(item.correct) ? item.correct[0] : item.correct;
+        const acceptedLabel = Array.isArray(item.correct) ? item.correct.join(" / ") : String(item.correct ?? "");
+        const prevUserText = hasAnswered && typeof savedAnswer.userText === "string" ? savedAnswer.userText : "";
+
+        quizCard.innerHTML = typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(`
+          <div class="quiz-question">${questionIndex + 1}. ${item.question}<span class="quiz-type-badge">Doplnění</span></div>
+          ${ekgCanvasHTML}
+          <div class="quiz-type-in-container">
+            <input type="text" class="quiz-type-in-input" id="type-in-input-${questionIndex}" placeholder="Napište 1–2 slova..." value="${escapeHtmlSafe(prevUserText)}" ${hasAnswered ? "disabled" : ""} autocomplete="off">
+            <button type="button" class="btn btn-primary quiz-type-in-submit" id="type-in-submit-${questionIndex}" ${hasAnswered ? "disabled" : ""}>Ověřit</button>
+          </div>
+          <div class="quiz-type-in-hint">Tip: diakritika není nutná, tolerance na drobný překlep.</div>
+          <div class="quiz-type-in-feedback" id="type-in-feedback-${questionIndex}" style="display: none;"></div>
+          <div class="quiz-explanation-container" id="explanation-${questionIndex}"></div>
+        `) : "<i>Chyba: Nepodařilo se načíst bezpečnostní modul (DOMPurify). Kvíz nelze bezpečně zobrazit.</i>";
+
+        const inputEl = quizCard.querySelector(`#type-in-input-${questionIndex}`);
+        const submitBtn = quizCard.querySelector(`#type-in-submit-${questionIndex}`);
+        const feedbackEl = quizCard.querySelector(`#type-in-feedback-${questionIndex}`);
+        const expContainer = quizCard.querySelector(`#explanation-${questionIndex}`);
+        const baseExplanation = item.explanation || (item.explanations && item.explanations[0]) || "";
+
+        const showTypeInResult = (isCorrect, hadTypo, matchedCanonical) => {
+          if (feedbackEl) {
+            feedbackEl.style.display = "flex";
+            feedbackEl.className = `quiz-type-in-feedback ${isCorrect ? "correct" : "incorrect"}`;
+            if (isCorrect) {
+              feedbackEl.innerHTML = `<span>✓ Správně! <strong>${escapeHtmlSafe(matchedCanonical || canonicalAns)}</strong></span>` +
+                (hadTypo ? `<span class="quiz-type-in-typo-note">(Přijato s drobným překlepem — přesný tvar: <strong>${escapeHtmlSafe(matchedCanonical || canonicalAns)}</strong>)</span>` : "");
+            } else {
+              feedbackEl.innerHTML = `<span>✗ Nesprávně. Správná odpověď: <strong>${escapeHtmlSafe(acceptedLabel)}</strong></span>`;
+            }
           }
+          if (expContainer && baseExplanation) {
+            expContainer.innerHTML = `
+              <div class="quiz-explanation ${isCorrect ? "correct" : "incorrect"}">
+                <strong>Vysvětlení:</strong> ${typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(baseExplanation) : escapeHtmlSafe(baseExplanation)}
+              </div>
+            `;
+          }
+        };
+
+        if (hasAnswered) {
+          showTypeInResult(!!savedAnswer.isCorrect, !!savedAnswer.hadTypo, savedAnswer.matchedCanonical || canonicalAns);
         }
 
-        return `
-          <button class="quiz-option${extraClasses}" data-question-idx="${questionIndex}" data-opt-idx="${optIndex}">
-            <span class="quiz-option-letter">${letter}</span>
-            <span class="quiz-option-text">${opt}</span>
-          </button>
-        `;
-      }).join("");
+        const handleSubmit = () => {
+          if (!inputEl || !submitBtn || submitBtn.disabled) return;
+          const userVal = inputEl.value.trim();
+          if (!userVal) return;
 
-      const ekgCanvasHTML = item.ekgConfig ? `<canvas id="quiz-ekg-canvas"></canvas>` : "";
+          inputEl.disabled = true;
+          submitBtn.disabled = true;
 
-      quizCard.innerHTML = typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(`
-        <div class="quiz-question">${questionIndex + 1}. ${item.question}</div>
-        ${ekgCanvasHTML}
-        <div class="quiz-options">
-          ${optionsHTML}
-        </div>
-        <div class="quiz-explanation-container" id="explanation-${questionIndex}"></div>
-      `) : "<i>Chyba: Nepodařilo se načíst bezpečnostní modul (DOMPurify). Kvíz nelze bezpečně zobrazit.</i>";
-
-      const expContainer = quizCard.querySelector(`#explanation-${questionIndex}`);
-      if (hasAnswered) {
-        const isCorrect = savedAnswer.isCorrect;
-        const optIdx = savedAnswer.answeredIndex;
-        const explanationText = item.explanations ? item.explanations[optIdx] : (isCorrect ? "Správná patofyziologická úvaha!" : "Nesprávná úvaha. Přečtěte si výklad k tématu.");
-        expContainer.innerHTML = `
-          <div class="quiz-explanation ${isCorrect ? 'correct' : 'incorrect'}">
-            <strong>${isCorrect ? 'Správně!' : 'Nesprávně.'}</strong> ${explanationText}
-          </div>
-        `;
-      }
-
-      // Event listener pro volbu odpovědi
-      const optionsButtons = quizCard.querySelectorAll(".quiz-option");
-      let questionAnswered = hasAnswered;
-
-      optionsButtons.forEach(btn => {
-        btn.addEventListener("click", () => {
-          if (questionAnswered) return; // Zamezení opakovanému klikání
-
-          questionAnswered = true;
-          const optIdx = parseInt(btn.getAttribute("data-opt-idx"));
-          const isCorrect = optIdx === item.correct;
-
-          // Uložit do stavu
+          const result = evaluateTypeInAnswer(userVal, item.correct);
           state.completedQuestions[subQId] = {
-            answeredIndex: optIdx,
-            isCorrect: isCorrect
+            type: "type-in",
+            userText: userVal,
+            isCorrect: result.isCorrect,
+            hadTypo: result.hadTypo,
+            matchedCanonical: result.matchedCanonical
           };
 
-          if (isCorrect) {
+          if (result.isCorrect) {
             delete state.wrongQuestions[subQId];
-          } else {
-            state.wrongQuestions[subQId] = true;
-          }
-
-          // Vypnutí všech možností v této otázce
-          optionsButtons.forEach(b => b.classList.add("disabled"));
-
-          // Zvýraznění správné a nesprávné odpovědi
-          if (isCorrect) {
-            btn.classList.add("correct");
-            triggerConfetti(btn);
-            // Kvízové statistiky - připočtení
             state.quizStats.correctCount++;
             state.quizStats.totalCount++;
+            triggerConfetti(submitBtn);
           } else {
-            btn.classList.add("incorrect");
-            // Zvýrazníme správnou zeleně, aby student věděl, co bylo správně
-            optionsButtons[item.correct].classList.add("correct");
+            state.wrongQuestions[subQId] = true;
             state.quizStats.totalCount++;
           }
 
           saveState();
           updateDashboard();
+          showTypeInResult(result.isCorrect, result.hadTypo, result.matchedCanonical);
+        };
 
-          // Zobrazení detailního vysvětlení
-          const explanationText = item.explanations ? item.explanations[optIdx] : (isCorrect ? "Správná patofyziologická úvaha!" : "Nesprávná úvaha. Přečtěte si výklad k tématu.");
-          
+        if (submitBtn) submitBtn.addEventListener("click", handleSubmit);
+        if (inputEl) {
+          inputEl.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              handleSubmit();
+            }
+          });
+        }
+      } else {
+        const shuffledOrder = getShuffledIndices(subQId, item.options.length);
+        const optionsHTML = shuffledOrder.map((origIndex, displayIndex) => {
+          const opt = item.options[origIndex];
+          const letter = String.fromCharCode(65 + displayIndex); // A, B, C, D
+
+          let extraClasses = "";
+          if (hasAnswered) {
+            extraClasses += " disabled";
+            if (origIndex === item.correct) {
+              extraClasses += " correct";
+            } else if (origIndex === savedAnswer.answeredIndex && !savedAnswer.isCorrect) {
+              extraClasses += " incorrect";
+            }
+          }
+
+          return `
+            <button class="quiz-option${extraClasses}" data-question-idx="${questionIndex}" data-opt-idx="${origIndex}">
+              <span class="quiz-option-letter">${letter}</span>
+              <span class="quiz-option-text">${opt}</span>
+            </button>
+          `;
+        }).join("");
+
+        quizCard.innerHTML = typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(`
+          <div class="quiz-question">${questionIndex + 1}. ${item.question}</div>
+          ${ekgCanvasHTML}
+          <div class="quiz-options">
+            ${optionsHTML}
+          </div>
+          <div class="quiz-explanation-container" id="explanation-${questionIndex}"></div>
+        `) : "<i>Chyba: Nepodařilo se načíst bezpečnostní modul (DOMPurify). Kvíz nelze bezpečně zobrazit.</i>";
+
+        const expContainer = quizCard.querySelector(`#explanation-${questionIndex}`);
+        const getExpText = (origIdx, isCorrect) => {
+          if (item.explanations && item.explanations[origIdx]) return item.explanations[origIdx];
+          if (item.explanation) return item.explanation;
+          return isCorrect ? "Správná patofyziologická úvaha!" : "Nesprávná úvaha. Přečtěte si výklad k tématu.";
+        };
+
+        if (hasAnswered) {
+          const isCorrect = savedAnswer.isCorrect;
+          const optIdx = savedAnswer.answeredIndex;
+          const explanationText = getExpText(optIdx, isCorrect);
           expContainer.innerHTML = `
             <div class="quiz-explanation ${isCorrect ? 'correct' : 'incorrect'}">
-              <strong>${isCorrect ? 'Správně!' : 'Nesprávně.'}</strong> ${explanationText}
+              <strong>${isCorrect ? 'Správně!' : 'Nesprávně.'}</strong> ${typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(explanationText) : escapeHtmlSafe(explanationText)}
             </div>
           `;
+        }
+
+        // Event listener pro volbu odpovědi
+        const optionsButtons = quizCard.querySelectorAll(".quiz-option");
+        let questionAnswered = hasAnswered;
+
+        optionsButtons.forEach(btn => {
+          btn.addEventListener("click", () => {
+            if (questionAnswered) return; // Zamezení opakovanému klikání
+
+            questionAnswered = true;
+            const origOptIdx = parseInt(btn.getAttribute("data-opt-idx"), 10);
+            const isCorrect = origOptIdx === item.correct;
+
+            state.completedQuestions[subQId] = {
+              answeredIndex: origOptIdx,
+              isCorrect: isCorrect
+            };
+
+            if (isCorrect) {
+              delete state.wrongQuestions[subQId];
+            } else {
+              state.wrongQuestions[subQId] = true;
+            }
+
+            optionsButtons.forEach(b => b.classList.add("disabled"));
+
+            if (isCorrect) {
+              btn.classList.add("correct");
+              triggerConfetti(btn);
+              state.quizStats.correctCount++;
+              state.quizStats.totalCount++;
+            } else {
+              btn.classList.add("incorrect");
+              optionsButtons.forEach(b => {
+                if (parseInt(b.getAttribute("data-opt-idx"), 10) === item.correct) {
+                  b.classList.add("correct");
+                }
+              });
+              state.quizStats.totalCount++;
+            }
+
+            saveState();
+            updateDashboard();
+
+            const explanationText = getExpText(origOptIdx, isCorrect);
+            expContainer.innerHTML = `
+              <div class="quiz-explanation ${isCorrect ? 'correct' : 'incorrect'}">
+                <strong>${isCorrect ? 'Správně!' : 'Nesprávně.'}</strong> ${typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(explanationText) : escapeHtmlSafe(explanationText)}
+              </div>
+            `;
+          });
         });
-      });
+      }
 
       quizContainer.appendChild(quizCard);
 
-      // Initialize quiz EKG animation if present in configuration and quiz panel is active
       if (item.ekgConfig && window.initEkgSimulation && state.activeTab === "panel-quiz") {
-        window.initEkgSimulation('quiz-ekg-canvas', item.ekgConfig);
+        registerEkgCanvas(`quiz-ekg-canvas-${questionIndex}`, item.ekgConfig);
       }
     });
   };
@@ -989,28 +1272,20 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  // Load client token from main domain config for verification handshake
-  let clientToken = "";
-  const loadClientToken = async () => {
-    try {
-      const res = await fetch("https://verysadanyway.vercel.app/api/config");
-      if (res.ok) {
-        const data = await res.json();
-        clientToken = data.clientToken;
-      }
-    } catch (e) {
-      console.error("Failed to load client token", e);
+  // Resilient API endpoint resolver for subportals
+  const getChatApiUrl = () => {
+    if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" || window.location.hostname === "verysadanyway.vercel.app") {
+      return "/api/chat";
     }
+    return "https://verysadanyway.vercel.app/api/chat";
   };
-  loadClientToken();
 
-  // Send request via backend proxy (connected to main domain proxy) with streaming
+  // Send request via backend proxy with streaming
   const callProxyServerStream = async (messages, onChunk, onStart) => {
-    const response = await fetch("https://verysadanyway.vercel.app/api/chat", {
+    const response = await fetch(getChatApiUrl(), {
       method: "POST",
       headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${clientToken}`
+        "Content-Type": "application/json"
       },
       body: JSON.stringify({ messages, subject: "patfyz" })
     });
@@ -1087,7 +1362,7 @@ document.addEventListener("DOMContentLoaded", () => {
       throw new Error("Žádné platné zprávy k odeslání.");
     }
 
-    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:streamGenerateContent?alt=sse`, {
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:streamGenerateContent?alt=sse&key=${encodeURIComponent(key)}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -1388,9 +1663,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const renderActiveQuizQuestion = () => {
-    if (window.destroyEkgSimulation) {
-      window.destroyEkgSimulation('quiz-ekg-canvas');
-    }
+    destroyEkgCanvas("smart-quiz-ekg-canvas");
     const session = state.savedSessions;
     if (!session || !session.isActive) return;
 
@@ -1421,21 +1694,21 @@ document.addEventListener("DOMContentLoaded", () => {
     quizQuestionText.textContent = item.question;
     
     // Inject or destroy dynamic EKG canvas for Smart Review
-    let ekgCanvas = document.getElementById("quiz-ekg-canvas");
+    let ekgWrap = document.getElementById("smart-quiz-ekg-wrap");
     if (item.ekgConfig) {
-      if (!ekgCanvas) {
-        ekgCanvas = document.createElement("canvas");
-        ekgCanvas.id = "quiz-ekg-canvas";
-        quizOptionsContainer.parentNode.insertBefore(ekgCanvas, quizOptionsContainer);
+      if (!ekgWrap) {
+        ekgWrap = document.createElement("div");
+        ekgWrap.id = "smart-quiz-ekg-wrap";
+        ekgWrap.className = "quiz-ekg-wrap";
+        const c = document.createElement("canvas");
+        c.id = "smart-quiz-ekg-canvas";
+        ekgWrap.appendChild(c);
+        quizOptionsContainer.parentNode.insertBefore(ekgWrap, quizOptionsContainer);
       }
-      ekgCanvas.style.display = "block";
-      if (window.initEkgSimulation) {
-        window.initEkgSimulation('quiz-ekg-canvas', item.ekgConfig);
-      }
-    } else {
-      if (ekgCanvas) {
-        ekgCanvas.remove();
-      }
+      ekgWrap.style.display = "block";
+      registerEkgCanvas("smart-quiz-ekg-canvas", item.ekgConfig);
+    } else if (ekgWrap) {
+      ekgWrap.remove();
     }
 
     quizOptionsContainer.innerHTML = "";
@@ -1444,10 +1717,113 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const hasAnswered = session.answers[currentIdx] !== undefined;
 
-    item.options.forEach((opt, optIndex) => {
-      const letter = String.fromCharCode(65 + optIndex);
+    if (item.type === "type-in") {
+      const canonicalAns = Array.isArray(item.correct) ? item.correct[0] : item.correct;
+      const acceptedLabel = Array.isArray(item.correct) ? item.correct.join(" / ") : String(item.correct ?? "");
+      const savedAns = session.answers[currentIdx];
+      const baseExplanation = item.explanation || (item.explanations && item.explanations[0]) || "";
+
+      const wrap = document.createElement("div");
+      wrap.className = "quiz-type-in-container";
+      const inputEl = document.createElement("input");
+      inputEl.type = "text";
+      inputEl.className = "quiz-type-in-input";
+      inputEl.placeholder = "Napište 1–2 slova...";
+      inputEl.autocomplete = "off";
+      if (hasAnswered && savedAns && typeof savedAns.userText === "string") {
+        inputEl.value = savedAns.userText;
+      }
+      inputEl.disabled = hasAnswered;
+
+      const submitBtn = document.createElement("button");
+      submitBtn.type = "button";
+      submitBtn.className = "btn btn-primary quiz-type-in-submit";
+      submitBtn.textContent = "Ověřit";
+      submitBtn.disabled = hasAnswered;
+
+      wrap.appendChild(inputEl);
+      wrap.appendChild(submitBtn);
+      quizOptionsContainer.appendChild(wrap);
+
+      const hint = document.createElement("div");
+      hint.className = "quiz-type-in-hint";
+      hint.textContent = "Tip: diakritika není nutná, tolerance na drobný překlep.";
+      quizOptionsContainer.appendChild(hint);
+
+      const renderSmartTypeInFeedback = (res) => {
+        const fbClass = res.isCorrect ? "correct" : "incorrect";
+        const fbText = res.isCorrect
+          ? `<span>✓ Správně! <strong>${escapeHtmlSafe(res.matchedCanonical || canonicalAns)}</strong></span>` +
+            (res.hadTypo ? `<span class="quiz-type-in-typo-note">(Přijato s drobným překlepem — přesný tvar: <strong>${escapeHtmlSafe(res.matchedCanonical || canonicalAns)}</strong>)</span>` : "")
+          : `<span>✗ Nesprávně. Správná odpověď: <strong>${escapeHtmlSafe(acceptedLabel)}</strong></span>`;
+        quizSessionExplanation.innerHTML = `
+          <div class="quiz-type-in-feedback ${fbClass}">${fbText}</div>
+          ${baseExplanation ? `<div class="quiz-explanation ${fbClass}" style="margin-top:0.6rem;"><strong>Vysvětlení:</strong> ${typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(baseExplanation) : escapeHtmlSafe(baseExplanation)}</div>` : ""}
+        `;
+        nextQuizQuestionBtn.style.display = "inline-flex";
+      };
+
+      if (hasAnswered && savedAns) {
+        renderSmartTypeInFeedback(savedAns);
+      }
+
+      const handleSmartSubmit = () => {
+        if (session.answers[currentIdx] !== undefined) return;
+        const userVal = inputEl.value.trim();
+        if (!userVal) return;
+
+        inputEl.disabled = true;
+        submitBtn.disabled = true;
+        const result = evaluateTypeInAnswer(userVal, item.correct);
+        session.answers[currentIdx] = {
+          type: "type-in",
+          userText: userVal,
+          isCorrect: result.isCorrect,
+          hadTypo: result.hadTypo,
+          matchedCanonical: result.matchedCanonical
+        };
+        session.totalCount++;
+
+        if (result.isCorrect) {
+          session.correctCount++;
+          triggerConfetti(submitBtn);
+          delete state.wrongQuestions[qInfo.subQId];
+        } else {
+          state.wrongQuestions[qInfo.subQId] = true;
+        }
+        state.completedQuestions[qInfo.subQId] = session.answers[currentIdx];
+
+        saveState();
+        updateDashboard();
+
+        const newAccuracy = Math.round((session.correctCount / session.totalCount) * 100);
+        quizScoreText.textContent = `Úspěšnost: ${newAccuracy}% (${session.correctCount}/${session.totalCount})`;
+        renderSmartTypeInFeedback(result);
+      };
+
+      submitBtn.addEventListener("click", handleSmartSubmit);
+      inputEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          handleSmartSubmit();
+        }
+      });
+      return;
+    }
+
+    const shuffledOrder = getShuffledIndices(`smart_${qInfo.subQId}`, item.options.length);
+    const getSmartExpText = (origIdx, isCorrect) => {
+      if (item.explanations && item.explanations[origIdx]) return item.explanations[origIdx];
+      if (item.explanation) return item.explanation;
+      return isCorrect ? "Správná patofyziologická úvaha!" : "Nesprávná úvaha.";
+    };
+
+    shuffledOrder.forEach((origIndex, displayIndex) => {
+      const opt = item.options[origIndex];
+      const letter = String.fromCharCode(65 + displayIndex);
       const btn = document.createElement("button");
       btn.className = "quiz-option";
+      btn.dataset.optIdx = String(origIndex);
       btn.innerHTML = `
         <span class="quiz-option-letter">${letter}</span>
         <span class="quiz-option-text">${opt}</span>
@@ -1455,9 +1831,9 @@ document.addEventListener("DOMContentLoaded", () => {
       
       if (hasAnswered) {
         btn.classList.add("disabled");
-        if (optIndex === item.correct) {
+        if (origIndex === item.correct) {
           btn.classList.add("correct");
-        } else if (optIndex === session.answers[currentIdx] && optIndex !== item.correct) {
+        } else if (origIndex === session.answers[currentIdx] && origIndex !== item.correct) {
           btn.classList.add("incorrect");
         }
       }
@@ -1465,9 +1841,8 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.addEventListener("click", () => {
         if (session.answers[currentIdx] !== undefined) return;
 
-        const optIdx = optIndex;
-        const isCorrect = optIdx === item.correct;
-        session.answers[currentIdx] = optIdx;
+        const isCorrect = origIndex === item.correct;
+        session.answers[currentIdx] = origIndex;
         session.totalCount++;
         
         const allBtns = quizOptionsContainer.querySelectorAll(".quiz-option");
@@ -1477,20 +1852,21 @@ document.addEventListener("DOMContentLoaded", () => {
           btn.classList.add("correct");
           triggerConfetti(btn);
           session.correctCount++;
-          
           delete state.wrongQuestions[qInfo.subQId];
-          
           state.completedQuestions[qInfo.subQId] = {
-            answeredIndex: optIdx,
+            answeredIndex: origIndex,
             isCorrect: true
           };
         } else {
           btn.classList.add("incorrect");
-          allBtns[item.correct].classList.add("correct");
-          
+          allBtns.forEach(b => {
+            if (parseInt(b.dataset.optIdx, 10) === item.correct) {
+              b.classList.add("correct");
+            }
+          });
           state.wrongQuestions[qInfo.subQId] = true;
           state.completedQuestions[qInfo.subQId] = {
-            answeredIndex: optIdx,
+            answeredIndex: origIndex,
             isCorrect: false
           };
         }
@@ -1501,10 +1877,10 @@ document.addEventListener("DOMContentLoaded", () => {
         const newAccuracy = Math.round((session.correctCount / session.totalCount) * 100);
         quizScoreText.textContent = `Úspěšnost: ${newAccuracy}% (${session.correctCount}/${session.totalCount})`;
 
-        const explanationText = item.explanations ? item.explanations[optIndex] : (isCorrect ? "Správná patofyziologická úvaha!" : "Nesprávná úvaha.");
+        const explanationText = getSmartExpText(origIndex, isCorrect);
         quizSessionExplanation.innerHTML = `
           <div class="quiz-explanation ${isCorrect ? 'correct' : 'incorrect'}">
-            <strong>${isCorrect ? 'Správně!' : 'Nesprávně.'}</strong> ${explanationText}
+            <strong>${isCorrect ? 'Správně!' : 'Nesprávně.'}</strong> ${typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(explanationText) : escapeHtmlSafe(explanationText)}
           </div>
         `;
 
@@ -1517,10 +1893,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (hasAnswered) {
       const savedAnsIdx = session.answers[currentIdx];
       const isCorrect = savedAnsIdx === item.correct;
-      const explanationText = item.explanations ? item.explanations[savedAnsIdx] : (isCorrect ? "Správná patofyziologická úvaha!" : "Nesprávná úvaha.");
+      const explanationText = getSmartExpText(savedAnsIdx, isCorrect);
       quizSessionExplanation.innerHTML = `
         <div class="quiz-explanation ${isCorrect ? 'correct' : 'incorrect'}">
-          <strong>${isCorrect ? 'Správně!' : 'Nesprávně.'}</strong> ${explanationText}
+          <strong>${isCorrect ? 'Správně!' : 'Nesprávně.'}</strong> ${typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(explanationText) : escapeHtmlSafe(explanationText)}
         </div>
       `;
       nextQuizQuestionBtn.style.display = "inline-flex";
@@ -1531,9 +1907,7 @@ document.addEventListener("DOMContentLoaded", () => {
     quizSetupView.style.display = "none";
     quizActiveView.style.display = "none";
     quizCompletedView.style.display = "block";
-    if (window.destroyEkgSimulation) {
-      window.destroyEkgSimulation('quiz-ekg-canvas');
-    }
+    destroyEkgCanvas("smart-quiz-ekg-canvas");
 
     const session = state.savedSessions;
     const accuracy = session.totalCount > 0 ? Math.round((session.correctCount / session.totalCount) * 100) : 100;
@@ -1753,8 +2127,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const response = await fetch("https://verysadanyway.vercel.app/api/feedback", {
           method: "POST",
           headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${clientToken}`
+            "Content-Type": "application/json"
           },
           body: JSON.stringify({
             type: feedbackType,

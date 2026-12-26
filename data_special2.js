@@ -2434,6 +2434,2573 @@ function getExtendedSpecial2Content(q) {
 }
 
 // Dynamické sloučení podrobností do globální databáze COMPLETE_QUESTIONS
+// --- WAVE 3A: SPECIAL_2 (spec-2-1 až spec-2-17) ---
+Object.assign(SPECIAL_2_DETAILS["spec-2-1"], {
+  additionalInfo: `
+    <h4>Žaludeční vs. duodenální vřed</h4>
+    <ul>
+      <li><strong>Duodenální vřed:</strong> častěji <em>H. pylori</em> (antrální gastritida → ↓ somatostatin → ↑ gastrin → ↑ HCl). Bolest <strong>nalačno / v noci</strong>, po jídle ustupuje.</li>
+      <li><strong>Žaludeční vřed:</strong> častěji NSAID nebo porucha slizniční bariéry. Bolest typicky <strong>po jídle</strong>, vyšší riziko malignity (vždy biopsie!).</li>
+    </ul>
+    <p><strong>Komplikace:</strong> krvácení (nejčastější), perforace (náhlá břišní příhoda, pneumoperitoneum), penetrace a stenóza pyloru.</p>
+  `,
+  quiz: [
+    {
+      question: "Jaký je hlavní mechanismus, kterým nesteroidní antirevmatika (NSAID) poškozují sliznici žaludku?",
+      options: [
+        "Přímá neutralizace žaludeční kyseliny",
+        "Zvýšení produkce hlenu a bikarbonátu",
+        "Blokáda COX-1 s poklesem prostaglandinů",
+        "Stimulace n. vagus k uvolnění inzulínu"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. NSAID kyselinu neneutralizují.",
+        "Nesprávně. Hlen a bikarbonát jsou protektivní složky, které NSAID naopak tlumí.",
+        "Správně! Inhibice COX-1 snižuje cytoprotektivní prostaglandiny (PGE₂, PGI₂) → klesá hlen, bikarbonát i slizniční prokrvení.",
+        "Nesprávně. To není mechanismus gastropatie po NSAID."
+      ]
+    },
+    {
+      question: "Která bakterie způsobuje chronickou antrální gastritidu a většinu ne-lékových duodenálních vředů?",
+      type: "type-in",
+      correct: ["Helicobacter pylori", "H. pylori"],
+      explanation: "Helicobacter pylori produkuje ureázu (neutralizuje kyselinu v okolí), vyvolává zánět a snižuje produkci somatostatinu v antru."
+    },
+    {
+      question: "Která komplikace vředové choroby se na RTG břicha vstoje projeví srpkem volného vzduchu pod bránicí?",
+      options: [
+        "Perforace vředu",
+        "Chronická stenóza pyloru",
+        "Povrchová eroze sliznice",
+        "Chronické skryté krvácení"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Průnik plynu z trávicí trubice do peritoneální dutiny vytváří pneumoperitoneum (srpek pod bránicí).",
+        "Nesprávně. Stenóza pyloru se projevuje zvracením a dilatací žaludku.",
+        "Nesprávně. Eroze nepřesahuje muscularis mucosae.",
+        "Nesprávně. Okultní krvácení způsobuje sideropenickou anémii."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-2"], {
+  additionalInfo: `
+    <h4>Hlavní typy močových kamenů</h4>
+    <ul>
+      <li><strong>Oxalátové (nejčastější, ~75 %):</strong> RTG kontrastní, hyperkalciurie, hyperoxalurie.</li>
+      <li><strong>Urátové:</strong> RTG nekontrastní (radiolucentní), kyselé pH moči (&lt; 5,5), dna, metabolický syndrom.</li>
+      <li><strong>Struvitové (infekční):</strong> bakterie štěpící ureu (<em>Proteus</em>, <em>Klebsiella</em>) → <strong>alkalické pH moči</strong>, odlitkové kameny pánvičky.</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Který typ močových kamenů vzniká v alkalické moči při infekci bakteriemi produkujícími ureázu (např. Proteus)?",
+      options: [
+        "Urátové kameny",
+        "Struvitové kameny",
+        "Cystinové kameny",
+        "Xantinové kameny"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Urátové kameny vznikají v kyselém prostředí (pH < 5,5).",
+        "Správně! Ureáza štěpí močovinu na amoniak, čímž alkalizuje moč a způsobuje precipitaci fosforečnanu hořečnato-amonného.",
+        "Nesprávně. Cystinové kameny jsou důsledkem dědičné poruchy tubulárního transportu.",
+        "Nesprávně. Xantinové kameny jsou vzácnou metabolickou formou."
+      ]
+    },
+    {
+      question: "Které kameny bývají na prostém RTG snímku břicha radiolucentní (neviditelné)?",
+      type: "type-in",
+      correct: ["urátové", "kyselina močová", "urátový"],
+      explanation: "Kameny z kyseliny močové neobsahují vápník, proto jsou na klasickém RTG nekontrastní (dobře je ukáže ultrazvuk nebo CT)."
+    },
+    {
+      question: "Proč vzniká kolikovitá bolest při zaklínění kamene v močovodu?",
+      options: [
+        "Pokles hydrostatického tlaku v pánvičce",
+        "Roztažení pánvičky a spasmus hladké svaloviny",
+        "Přímé podráždění nervových vláken v močovém měchýři",
+        "Akutní ischemie kůry nadledvin"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Tlak nad překážkou naopak výrazně stoupá.",
+        "Správně! Akutní obstrukce zvyšuje tlak v dutém systému a spouští bolestivé peristaltické vlny ureteru.",
+        "Nesprávně. Kolika vzniká převážně z proximálního úseku ureteru a pánvičky.",
+        "Nesprávně. Nadledviny se na renální kolice nepodílejí."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-3"], {
+  additionalInfo: `
+    <h4>Život ohrožující endokrinní urgence</h4>
+    <ul>
+      <li><strong>Tyreotoxická krize:</strong> horečka, těžká tachykardie/AFib, agitovanost/kóma, srdeční selhání.</li>
+      <li><strong>Myxedémové kóma:</strong> hypotermie, bradykardie, hypoventilace, hyponatrémie, porucha vědomí.</li>
+      <li><strong>Addisonská krize:</strong> refrakterní šok, hyponatrémie, hyperkalémie, hypoglykémie (nutný okamžitý hydrokortizon!).</li>
+      <li><strong>Hyperkalcemická krize &amp; feochromocytomová krize.</strong></li>
+    </ul>
+  `,
+  ekgDemos: [
+    {
+      rhythmId: "hyperkalemia",
+      caption: "Hyperkalémie u addisonské krize",
+      badge: "Endokrinní urgence",
+      note: "Deficit aldosteronu vede k retenci K⁺ a ztrátám Na⁺; hrotnaté vlny T a rozšiřování QRS vyžadují okamžitý zásah.",
+      heartRate: 56
+    }
+  ],
+  quiz: [
+    {
+      question: "Která iontová a metabolická kombinace je klasickým vodítkem pro akutní addisonskou krizi?",
+      options: [
+        "Hypernatrémie, hypokalémie a hyperglykémie",
+        "Hyperkalcémie, hypofosfatémie a alkalóza",
+        "Hyponatrémie, hyperkalémie a hypoglykémie",
+        "Hypokalcémie, hypomagnezémie a hypertenze"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. To spíše připomíná hyperkortizolismus/hyperaldosteronismus.",
+        "Nesprávně. To odpovídá hyperparatyreóze.",
+        "Správně! Chybí aldosteron (↓ Na⁺, ↑ K⁺) i kortizol (↓ glukoneogeneze → hypoglykémie, vazoplegie → šok).",
+        "Nesprávně. Hypokalcémie patří k hypoparatyreóze."
+      ]
+    },
+    {
+      question: "Který kortikosteroid je lékem první volby v akutní léčbě addisonské krize?",
+      type: "type-in",
+      correct: ["hydrokortizon", "hydrocortison"],
+      explanation: "Hydrokortizon má jak glukokortikoidní, tak dostatečný mineralokortikoidní účinek (nahrazuje kortizol i aldosteron)."
+    },
+    {
+      question: "Jaký je typický obraz myxedémového kómatu u dekompenzované hypotyreózy?",
+      options: [
+        "Vysoká horečka, tachykardie a pocení",
+        "Hypotermie, bradykardie a hypoventilace",
+        "Hypertenzní krize s tremorovou aktivitou",
+        "Těžká polyurie s hypernatrémií"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. To je obraz tyreotoxické krize.",
+        "Správně! Těžký deficit hormonů štítné žlázy zpomaluje metabolismus, termogenezi, srdeční činnost i ventilaci.",
+        "Nesprávně. Jde o příznaky nadbytku katecholaminů.",
+        "Nesprávně. Myxedémové kóma provází spíše dilutivní hyponatrémie."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-4"], {
+  additionalInfo: `
+    <h4>Epidurální vs. subdurální hematom</h4>
+    <ul>
+      <li><strong>Epidurální:</strong> arteriální krvácení (nejčastěji <em>a. meningea media</em>), bikonvexní (čočkovitý) tvar na CT, nepřekračuje lebeční švy, klasický <strong>lucidní interval</strong>.</li>
+      <li><strong>Subdurální:</strong> venózní krvácení (přemosťující žíly), srpkovitý (konkávní) tvar na CT, překračuje švy, častější u starších osob s atrofií mozku a alkoholiků.</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Která céva je nejčastěji zdrojem akutního epidurálního hematomu při zlomenině spánkové kosti?",
+      options: [
+        "Přemosťující kortikální žíly",
+        "Arteria meningea media",
+        "Aneurysma přední komunikanty",
+        "Sinus sagittalis superior"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Přemosťující žíly jsou typickým zdrojem subdurálního hematomu.",
+        "Správně! Poranění a. meningea media vytváří vysokotlaké arteriální krvácení mezi kost a tvrdou plenu.",
+        "Nesprávně. Prasknutí aneurysmatu způsobuje subarachnoidální krvácení.",
+        "Nesprávně. Žilní splav není typickým zdrojem klasického temporálního epidurálního hematomu."
+      ]
+    },
+    {
+      question: "Jaký tvar má akutní subdurální hematom na CT vyšetření mozku?",
+      options: [
+        "Bikonvexní čočka omezená švy",
+        "Kulaté ložisko v thalamu",
+        "Srpkovitý útvar přesahující švy",
+        "Symetrický otok obou hemisfér"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. Čočkovitý (bikonvexní) tvar odpovídá epidurálnímu hematomu.",
+        "Nesprávně. To je obraz parenchymového krvácení.",
+        "Správně! Krev se volně šíří v subdurálním prostoru pod tvrdou plenou podél hemisféry.",
+        "Nesprávně. To je difuzní edém mozku."
+      ]
+    },
+    {
+      question: "Jak se nazývá dočasné období jasného vědomí mezi úrazem a následným zhoršením u epidurálního hematomu (dvě slova)?",
+      type: "type-in",
+      correct: ["lucidní interval"],
+      explanation: "Po přechodném otřesu může být pacient krátce při vědomí, než rostoucí arteriální hematom zvýší ICP a způsobí herniaci."
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-5"], {
+  additionalInfo: `
+    <h4>Periferní vs. centrální vestibulární syndrom</h4>
+    <ul>
+      <li><strong>Periferní (vnitřní ucho, n. VIII):</strong> náhlé prudké rotační vertigo, horizontálně-rotační nystagmus směrem <strong>ke zdravé straně</strong>, harmonický obraz (pády k postižené straně).</li>
+      <li><strong>Centrální (kmen, mozeček):</strong> mírnější/nejasné vertigo, vertikální nebo směrově se měnící nystagmus, dysharmonický nález, další kmenové či mozečkové příznaky (dysartrie, ataxie, diplopie).</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Který příznak je typický pro lézi mozečkové hemisféry?",
+      options: [
+        "Ipsilaterální intenční tremor a dysdiadochokineza",
+        "Kontralaterální spastická hemiparéza",
+        "Ztráta citlivosti pro bolest na tváři",
+        "Vymizení zornicového fotoreflexu"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Mozeček řídí koordinaci stejnostranné poloviny těla, takže jeho léze vyvolává ipsilaterální ataxii, dysmetrii a intenční tremor.",
+        "Nesprávně. To je znak léze kortikospinální dráhy nad křížením.",
+        "Nesprávně. To svědčí pro lézi n. trigeminus nebo kmene.",
+        "Nesprávně. To je léze mesencefala nebo n. oculomotorius."
+      ]
+    },
+    {
+      question: "Kam směřuje rychlá složka nystagmu u akutní jednostranné periferní vestibulární léze?",
+      options: [
+        "Vždy vertikálně dolů",
+        "K postiženému uchu",
+        "Ke zdravé straně",
+        "Různě podle směru pohledu"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. Vertikální nystagmus ukazuje na centrální lézi.",
+        "Nesprávně. Pacient padá a stáčí se k postižené straně, ale rychlá fáze nystagmu bije od ní.",
+        "Správně! Relativní převaha zdravého labyrintu vytváří pomalý tah k nemocné straně a korekční rychlou fázi ke zdravé.",
+        "Nesprávně. Směr měnící se podle pohledu je znakem centrálního nystagmu."
+      ]
+    },
+    {
+      question: "Jak se nazývá porucha plynulé koordinace pohybů při lézi mozečku nebo zadních provazců?",
+      type: "type-in",
+      correct: ["ataxie"],
+      explanation: "Ataxie představuje ztrátu koordinace a rovnováhy (rozeznáváme cerebelární, vestibulární a senzorickou ataxii)."
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-6"], {
+  additionalInfo: `
+    <h4>Klasifikace endokrinních poruch podle úrovně</h4>
+    <ul>
+      <li><strong>Primární:</strong> porucha přímo v periferní žláze (např. hypotyreóza: ↓ fT4, ↑ TSH vlivem ztráty negativní zpětné vazby).</li>
+      <li><strong>Sekundární:</strong> porucha na úrovni adenohypofýzy (např. ↓ TSH → ↓ fT4).</li>
+      <li><strong>Terciární:</strong> porucha na úrovni hypotalamu (např. ↓ TRH → ↓ TSH → ↓ fT4).</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Který laboratorní profil odpovídá primární hypotyreóze podle principu negativní zpětné vazby?",
+      options: [
+        "Nízký TSH a nízký fT4",
+        "Vysoký TSH a vysoký fT4",
+        "Vysoký TSH a nízký fT4",
+        "Nízký TSH a vysoký fT4"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. To je obraz centrální (sekundární/terciární) hypotyreózy.",
+        "Nesprávně. To je vzácný TSH-produkující adenom hypofýzy.",
+        "Správně! Při selhání štítné žlázy chybí zpětnovazebná brzda, takže hypofýza produkuje nadbytek TSH.",
+        "Nesprávně. To je typický obraz primární hypertyreózy."
+      ]
+    },
+    {
+      question: "Jak se nazývá mechanismus, kterým zvýšená hladina periferního hormonu tlumí uvolňování nadřazených hormonů v hypotalamu a hypofýze (tři nebo dvě slova)?",
+      type: "type-in",
+      correct: ["zpětná vazba", "negativní zpětná vazba"],
+      explanation: "Negativní zpětná vazba udržuje stabilní hladiny hormonů napříč osami HHT, HHA a HHG."
+    },
+    {
+      question: "Která z těchto poruch je příkladem sekundární endokrinní insuficience?",
+      options: [
+        "Autoimunitní destrukce štítné žlázy",
+        "Poškození hypofýzy při Sheehanově syndromu",
+        "Nádor kůry nadledvin produkující kortizol",
+        "Zánět pankreatu se zánikem B-buněk"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Jde o primární poruchu periferní žlázy.",
+        "Správně! Nekróza hypofýzy způsobí výpadek tropních hormonů (sekundární hypotyreóza, hypokortikalismus, hypogonadismus).",
+        "Nesprávně. Jde o primární hyperfunkci.",
+        "Nesprávně. Jde o primární poruchu endokrinního pankreatu."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-7"], {
+  additionalInfo: `
+    <h4>Preeklampsie – Eklampsie – HELLP</h4>
+    <p>Základem patogeneze je <strong>chybná remodelace spirálních arterií placenty</strong> → placentární ischemie → uvolňování antiangiogenních faktorů (sFlt-1) → generalizovaná <strong>endoteliální dysfunkce</strong>, vazokonstrikce, hypertenze a mikroangiopatické poškození orgánů.</p>
+    <p><strong>HELLP syndrom:</strong> Hemolysis, Elevated Liver enzymes, Low Platelets.</p>
+  `,
+  quiz: [
+    {
+      question: "Co je hlavní příčinou vzniku generalizované endoteliální dysfunkce a hypertenze u preeklampsie?",
+      options: [
+        "Deficit inzulínu během druhého trimestru",
+        "Porucha remodelace spirálních arterií placenty",
+        "Akutní infekce močových cest ve 30. týdnu",
+        "Nedostatek železa a kyseliny listové"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. To souvisí s gestačním diabetem.",
+        "Správně! Hypoperfundovaná placenta uvolňuje antiangiogenní mediátory (sFlt-1), které poškozují endotel matky.",
+        "Nesprávně. Infekce močových cest není primární příčinou preeklampsie.",
+        "Nesprávně. Anémie nevede k rozvoji preeklampsie."
+      ]
+    },
+    {
+      question: "Které tři složky definuje zkratka HELLP syndromu?",
+      options: [
+        "Hypertenze, edém, leukocytóza a proteinurie",
+        "Hemolýza, zvýšené jaterní enzymy a trombocytopenie",
+        "Hypoglykémie, encefalopatie a lipémie",
+        "Hemateméza, eosinofilie a lymfadenopatie"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Neodpovídá zkratce HELLP.",
+        "Správně! HELLP = Hemolysis, Elevated Liver enzymes, Low Platelets — závažná forma preeklampsie.",
+        "Nesprávně. Neodpovídá zkratce HELLP.",
+        "Nesprávně. Neodpovídá zkratce HELLP."
+      ]
+    },
+    {
+      question: "Jak se nazývá rozvoj generalizovaných křečí u těhotné ženy s preeklampsií?",
+      type: "type-in",
+      correct: ["eklampsie"],
+      explanation: "Eklampsie je život ohrožující komplikace preeklampsie; lékem volby k prevenci i léčbě křečí je i.v. síran hořečnatý."
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-8"], {
+  additionalInfo: `
+    <h4>Tubulointersticiální nefritida (TIN) a tubulopatie</h4>
+    <p>Poškození intersticia a tubulů se na rozdíl od glomerulonefritid projevuje <strong>nízkou proteinurií (&lt; 1,5 g/den)</strong>, ztrátou koncentrační schopnosti (nykturie, polyurie), sterilení leukocyturií a poruchami elektrolytů či ABR. Nejčastější příčinou akutní TIN je <strong>alergická reakce na léky</strong> (NSAID, beta-laktamy, PPI).</p>
+  `,
+  quiz: [
+    {
+      question: "Který nález je nejtypičtější pro tubulointersticiální nefritidu oproti glomerulonefritidě?",
+      options: [
+        "Masivní nefrotická proteinurie nad 5 g/den",
+        "Dysmorfní erytrocyty s erytrocytárními válci",
+        "Nízká proteinurie, leukocyturie a polyurie",
+        "Náhlý vzestup cholesterolu v séru"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. Masivní proteinurie svědčí pro poškození glomerulu.",
+        "Nesprávně. Glomerulární hematurie je typická pro nefritický syndrom.",
+        "Správně! Porucha tubulů zhoršuje koncentrační schopnost a zpětné vstřebávání malých proteinů i iontů.",
+        "Nesprávně. Hyperlipidémie provází nefrotický syndrom."
+      ]
+    },
+    {
+      question: "Co bývá nejčastější příčinou akutní intersticiální nefritidy (AIN)?",
+      options: [
+        "Imunitně podmíněná reakce na léky",
+        "Chronický nedostatek vitaminu C",
+        "Izolovaná hypertenzní krize",
+        "Urolitiáza bez přítomnosti infekce"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Léková hypersenzitivita (antibiotika, NSAID, inhibitory protonové pumpy) je nejčastějším spouštěčem AIN.",
+        "Nesprávně. Deficit vitaminu C způsobuje kurděje.",
+        "Nesprávně. Hypertenze působí nefrosklerózu.",
+        "Nesprávně. Kameny samy působí postrenální obstrukci."
+      ]
+    },
+    {
+      question: "Jak se jmenuje syndrom generalizované poruchy proximálního tubulu (glykosurie, fosfaturie, aminoacidurie, bikarbonáturie)?",
+      type: "type-in",
+      correct: ["Fanconiho", "Fanconiho syndrom"],
+      explanation: "Fanconiho syndrom způsobuje ztrátu řady látek normálně vstřebávaných v proximálním tubulu včetně vzniku proximální RTA."
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-9"], {
+  additionalInfo: `
+    <h4>Klíčové autoprotilátky u systémových autoimunitních nemocí</h4>
+    <ul>
+      <li><strong>Revmatoidní artritida (RA):</strong> revmatoidní faktor (RF) a <strong>anti-CCP</strong> (vyšší specificita).</li>
+      <li><strong>SLE (lupus):</strong> <strong>ANA</strong> (senzitivita), <strong>anti-dsDNA</strong> a anti-Sm (specificita).</li>
+      <li><strong>Systémová sklerodermie:</strong> anti-Scl-70 (difuzní), anticentromerové (limitovaná / CREST).</li>
+      <li><strong>Sjögrenův syndrom:</strong> anti-SS-A (Ro), anti-SS-B (La).</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Které autoprotilátky mají nejvyšší specificitu pro diagnózu revmatoidní artritidy?",
+      options: [
+        "Anti-CCP protilátky",
+        "Antinukleární protilátky (ANA)",
+        "Protilátky anti-dsDNA",
+        "Anticentromerové protilátky"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Anti-CCP (proti citrulinovaným peptidům) jsou pro RA výrazně specifičtější než revmatoidní faktor.",
+        "Nesprávně. ANA jsou vysoce senzitivní screening pro SLE a další kolagenózy.",
+        "Nesprávně. Anti-dsDNA jsou specifické pro systémový lupus erytematodes.",
+        "Nesprávně. Anticentromerové protilátky provázejí limitovanou sklerodermii."
+      ]
+    },
+    {
+      question: "Jaký imunopatologický mechanismus stojí v pozadí orgánového poškození (např. lupusové nefritidy) u SLE?",
+      options: [
+        "Anafylaxe zprostředkovaná IgE protilátkami",
+        "Ukládání imunokomplexů a aktivace komplementu",
+        "Přímý nedostatek všech B-lymfocytů",
+        "Těžký deficit železa v erytrocytech"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Jde o III. typ hypersenzitivity, ne I. typ (IgE).",
+        "Správně! Cirkulující imunokomplexy se ukládají do stěn cév a glomerulů a spouštějí komplementový zánět.",
+        "Nesprávně. U SLE je naopak nadměrná aktivace B-buněk s tvorbou autoprotilátek.",
+        "Nesprávně. To není mechanismus lupusové nefritidy."
+      ]
+    },
+    {
+      question: "Který syndrom charakterizuje sicca komplex (xeroftalmie a xerostomie) s autoimunitním poškozením exokrinních žláz?",
+      type: "type-in",
+      correct: ["Sjögrenův", "Sjögrenův syndrom", "Sjogrenov"],
+      explanation: "Sjögrenův syndrom poškozuje slzné a slinné žlázy lymfocytární infiltrací (typicky anti-SSA/Ro a anti-SSB/La)."
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-10"], {
+  additionalInfo: `
+    <h4>Obstrukční spánková apnoe (OSA) – kaskáda následků</h4>
+    <p>Opakovaný kolaps horních dýchacích cest během spánku → epizody hypoxémie a hyperkapnie → mikroprobuzení (fragmentace spánku → denní spavost) + noční sympatické výboje → <strong>sekundární hypertenze</strong>, plicní hypertenze, vyšší riziko <strong>fibrilace síní</strong> a CMP.</p>
+  `,
+  ekgDemos: [
+    {
+      rhythmId: "afib",
+      caption: "Arytmické riziko u obstrukční spánkové apnoe",
+      badge: "Noční hypoxie a sympatikus",
+      note: "Neléčená OSA je častým modifikovatelným rizikovým faktorem rezistentní hypertenze i recidivující fibrilace síní.",
+      heartRate: 108
+    }
+  ],
+  quiz: [
+    {
+      question: "Proč neléčená obstrukční spánková apnoe (OSA) vede k rezistentní arteriální hypertenzi?",
+      options: [
+        "V noci klesá hladina všech katecholaminů na nulu",
+        "Opakovaná hypoxie aktivuje sympatikus a RAAS",
+        "Dochází k trvalému rozšíření periferních tepen",
+        "Spánková apnoe vyvolává chronickou hypoglykémii"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Naopak dochází k nočním sympatickým výbojům.",
+        "Správně! Intermitentní hypoxie a mikroprobuzení trvale zvyšují sympatický tonus, oxidativní stres a cévní rezistenci.",
+        "Nesprávně. Cévní odpor se zvyšuje.",
+        "Nesprávně. Hypoglykémie není hlavní příčinou hypertenze u OSA."
+      ]
+    },
+    {
+      question: "Které vyšetření je zlatým standardem pro diagnostiku obstrukční spánkové apnoe?",
+      type: "type-in",
+      correct: ["polysomnografie"],
+      explanation: "Polysomnografie simultánně zaznamenává EEG, EOG, EMG, dýchání, saturaci O₂ i EKG během spánku a určuje AHI index."
+    },
+    {
+      question: "Jaký hlavní rys odlišuje centrální spánkovou apnoi od obstrukční?",
+      options: [
+        "U centrální chybí dechové úsilí hrudníku",
+        "U obstrukční se nikdy nevyskytuje chrápání",
+        "Centrální se léčí pouze operací nosní přepážky",
+        "Obstrukční nikdy nesnižuje saturaci kyslíkem"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! U centrální apnoe selhává impuls z dechového centra, zatímco u obstrukční se hrudník snaží dýchat proti uzavřenému hltanu.",
+        "Nesprávně. Hlasité chrápání je pro OSA velmi typické.",
+        "Nesprávně. U centrální apnoe jde o regulaci v CNS (např. při srdečním selhání).",
+        "Nesprávně. Obě formy vedou k desaturacím."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-11"], {
+  additionalInfo: `
+    <h4>Poruchy sluchu a zraku – základní rozlišení</h4>
+    <ul>
+      <li><strong>Převodní nedoslýchavost:</strong> porucha zevního/středního ucha (Weber lateralizuje do <strong>nemocného</strong> ucha).</li>
+      <li><strong>Percepční (senzorineurální):</strong> porucha hlemýždě/n. VIII (Weber lateralizuje do <strong>zdravého</strong> ucha).</li>
+      <li><strong>Zrakové dráhy:</strong> léze před chiazmatem → monokulární slepota; léze chiazmatu (adenom hypofýzy) → <strong>bitemporální hemianopsie</strong>; léze za chiazmatem → homonymní hemianopsie.</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Jaký výpadek zorného pole nejčastěji způsobuje velký adenom hypofýzy utlačující chiasma opticum?",
+      options: [
+        "Slepota na jednom oku",
+        "Bitemporální hemianopsie",
+        "Stejnostranná homonymní hemianopsie",
+        "Izolovaný centrální skotom"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Monokulární slepota vzniká lézí před chiazmatem (n. opticus).",
+        "Správně! Kříží se nazální vlákna sítnice (snímající zevní/temporální pole), proto tlak ve středu chiazmatu vyřadí obě temporální poloviny.",
+        "Nesprávně. Homonymní hemianopsie vzniká až při lézi za chiazmatem (tractus opticus, radiatio, kůra).",
+        "Nesprávně. Centrální skotom je typický pro makulární léze nebo optickou neuritidu."
+      ]
+    },
+    {
+      question: "Do kterého ucha lateralizuje Weberova zkouška u jednostranné převodní nedoslýchavosti?",
+      type: "type-in",
+      correct: ["nemocného", "postiženého", "do nemocného", "do postiženého"],
+      explanation: "U převodní poruchy nejsou rušeny zvuky vzdušného vedení, takže kostní vedení je na nemocné straně vnímáno hlasitěji."
+    },
+    {
+      question: "Který akutní oftalmologický stav vzniká náhlým zvýšením nitroočního tlaku při uzávěru komorového úhlu?",
+      options: [
+        "Katarakta (šedý zákal)",
+        "Akutní glaukomový záchvat",
+        "Makulární degenerace",
+        "Alergická konjunktivitida"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Katarakta je chronické zakalení čočky.",
+        "Správně! Uzávěr úhlu blokuje odtok komorové vody, způsobuje prudkou bolest, zčervenání a riziko nevratného poškození zrakového nervu.",
+        "Nesprávně. Makulární degenerace nezvyšuje akutně nitrooční tlak.",
+        "Nesprávně. Jde o nezávažný zánět spojivky."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-12"], {
+  additionalInfo: `
+    <h4>Základní poruchy osy hypotalamus–hypofýza–ovarium (HHO)</h4>
+    <ul>
+      <li><strong>Hyperprolaktinémie:</strong> prolaktin tlumí pulsatilní sekreci GnRH → anovulace, amenorea, galaktorea.</li>
+      <li><strong>Syndrom polycystických ovarií (PCOS):</strong> inzulínová rezistence, nadbytek androgenů, zvýšený poměr LH/FSH, anovulace.</li>
+      <li><strong>Funkční hypotalamická amenorea:</strong> stres, nadměrná fyzická zátěž, nízká tělesná hmotnost → útlum GnRH.</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Jakým mechanismem způsobuje prolaktinom (hyperprolaktinémie) amenoreu a neplodnost?",
+      options: [
+        "Přímo ničí ovariální folikuly v pánvi",
+        "Tlumí pulsatilní uvolňování GnRH v hypotalamu",
+        "Zvyšuje hladinu progesteronu na maximum",
+        "Blokuje receptory pro štítnou žlázu"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Prolaktin neničí samotnou tkáň ovarií.",
+        "Správně! Útlum pulsatilní sekrece GnRH snižuje LH a FSH, což vede k anovulaci a sekundární amenoree.",
+        "Nesprávně. Progesteron je při anovulaci nízký.",
+        "Nesprávně. Nejde o blokádu receptorů pro T3/T4."
+      ]
+    },
+    {
+      question: "Který příznak definuje úplnou nepřítomnost menstruačního krvácení?",
+      type: "type-in",
+      correct: ["amenorea", "amenorrhoea"],
+      explanation: "Rozlišujeme primární amenoreu (menstruace se nikdy nedostavila) a sekundární (vymizení po předchozích cyklech)."
+    },
+    {
+      question: "Který endokrinní rys je charakteristický pro syndrom polycystických ovarií (PCOS)?",
+      options: [
+        "Těžký deficit androgenů a nízký inzulín",
+        "Hyperandrogenismus a inzulínová rezistence",
+        "Vymizení LH a extrémní nadbytek progesteronu",
+        "Primární selhání nadledvin s hypotenzí"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. U PCOS jsou androgeny i inzulín zvýšené.",
+        "Správně! Inzulínová rezistence podporuje produkci ovariálních androgenů a poruchu vyzrávání folikulů.",
+        "Nesprávně. Poměr LH/FSH bývá u PCOS zvýšený.",
+        "Nesprávně. Nejde o Addisonovu chorobu."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-13"], {
+  additionalInfo: `
+    <h4>Osteoporóza vs. Osteomalacie</h4>
+    <ul>
+      <li><strong>Osteoporóza:</strong> <strong>úbytek množství</strong> jinak normálně mineralizované kostní tkáně (porucha poměru osteoblasty vs. osteoklasty). Laboratorně jsou Ca²⁺, P i ALP normální!</li>
+      <li><strong>Osteomalacie (u dětí rachitida):</strong> <strong>porucha mineralizace</strong> nově tvořeného osteoidu (nejčastěji deficit vitaminu D) → nízký Ca/P, vysoká ALP, vysoký PTH.</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Jaký je zásadní patofyziologický rozdíl mezi osteoporózou a osteomalacií?",
+      options: [
+        "U osteoporózy je narušena pouze chrupavka kloubů",
+        "Osteomalacie má nedostatečnou mineralizaci osteoidu",
+        "Osteoporóza vzniká výhradně z nadbytku vitaminu D",
+        "Osteomalacie zvyšuje pevnost a hustotu kostí"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Poškození kloubní chrupavky definuje artrózu.",
+        "Správně! U osteoporózy klesá množství normálně mineralizované kosti, zatímco u osteomalacie zůstává osteoid nemineralizovaný (měkké kosti).",
+        "Nesprávně. Nadbytek vitaminu D způsobuje hyperkalcémii, ne osteoporózu.",
+        "Nesprávně. Kosti jsou naopak měkké a deformují se."
+      ]
+    },
+    {
+      question: "Jak se nazývá porucha mineralizace kosti u rostoucích dětí při deficitu vitaminu D?",
+      type: "type-in",
+      correct: ["rachitida", "křivice"],
+      explanation: "Rachitida (křivice) je dětským ekvivalentem osteomalacie — postihuje i růstové ploténky a vede k deformitám dlouhých kostí."
+    },
+    {
+      question: "Jaký bývá rutinní nález vápníku, fosfátů a ALP v séru u nekomplikované postmenopauzální osteoporózy?",
+      options: [
+        "Výrazná hypokalcémie a extrémní ALP",
+        "Všechny tři hodnoty bývají v normě",
+        "Těžká hyperkalcémie s nízkým PTH",
+        "Vysoké fosfáty a nízká kostní ALP"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. To je obraz osteomalacie.",
+        "Správně! U primární osteoporózy zůstává složení krve normální; diagnózu určuje denzitometrie (DXA).",
+        "Nesprávně. To by spíše odpovídalo malignitě nebo hyperparatyreóze.",
+        "Nesprávně. To neodpovídá osteoporóze."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-14"], {
+  additionalInfo: `
+    <h4>Cholecystolitiáza a její komplikace</h4>
+    <p>Nejčastější jsou <strong>cholesterolové kameny</strong> (supersaturace žluči cholesterolem, hypomotilita žlučníku, nukleace). Mezi hlavní komplikace patří akutní cholecystitida, choledocholitiáza s obstrukčním ikterem, <strong>akutní cholangoitida</strong> (Charcotova triáda: horečka, bolest v pravém podžebří, ikterus) a biliární pankreatitida.</p>
+  `,
+  quiz: [
+    {
+      question: "Která trojice příznaků tvoří klasickou Charcotovu triádu akutní cholangoitidy?",
+      options: [
+        "Horečka, bolest v pravém podžebří a ikterus",
+        "Průjem, flush a bronchospasmus",
+        "Hypotenze, bradykardie a oligurie",
+        "Kašel, hemoptýza a dušnost"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Infekce nad překážkou ve žlučových cestách způsobuje septickou horečku, bolest a obstrukční žloutenku.",
+        "Nesprávně. To je karcinoidový syndrom.",
+        "Nesprávně. Nejde o Charcotovu triádu.",
+        "Nesprávně. To jsou respirační příznaky."
+      ]
+    },
+    {
+      question: "Jak se označuje stav, při kterém žlučové kameny způsobují zánět stěny žlučníku (většinou při zaklínění v d. cysticus)?",
+      type: "type-in",
+      correct: ["cholecystitida", "akutní cholecystitida"],
+      explanation: "Akutní cholecystitida vzniká stagnací žluči, chemickým podrážděním sliznice a následnou bakteriální superinfekcí."
+    },
+    {
+      question: "Jaký typ žlučových kamenů je v evropské populaci nejčastější?",
+      options: [
+        "Čistě bilirubinové černé kameny",
+        "Cholesterolové kameny",
+        "Cystinové kameny",
+        "Hnědé parazitární kameny"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Pigmentové černé kameny jsou méně časté (provází chronickou hemolýzu).",
+        "Správně! Cholesterolové (a smíšené) kameny tvoří kolem 80 % případů (riziko: Female, Forty, Fertile, Fat).",
+        "Nesprávně. Cystinové kameny jsou typem urolitiázy.",
+        "Nesprávně. Hnědé kameny jsou vzácnější a souvisejí s infekcí žlučovodů."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-15"], {
+  additionalInfo: `
+    <h4>Endokrinní funkce ledvin</h4>
+    <ul>
+      <li><strong>Renin:</strong> z juxtaglomerulárních buněk při poklesu perfuze nebo NaCl v macula densa → RAAS.</li>
+      <li><strong>Erytropoetin (EPO):</strong> z peritubulárních intersticiálních buněk při hypoxii.</li>
+      <li><strong>Kalcitriol (1,25-(OH)₂D₃):</strong> aktivace vitaminu D v proximálním tubulu pomocí 1α-hydroxylázy.</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Které tři hlavní endokrinní látky či hormony produkují / aktivují ledviny?",
+      options: [
+        "Inzulín, glukagon a somatostatin",
+        "Renin, erytropoetin a kalcitriol",
+        "Tiroxin, kortizol a aldosteron",
+        "Prolaktin, oxytocin a vazopresin"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Tyto hormony tvoří pankreas.",
+        "Správně! Ledviny regulují TK (renin), erytropoézu (EPO) i kalciofosfátový metabolismus (kalcitriol).",
+        "Nesprávně. Jde o produkty štítné žlázy a nadledvin.",
+        "Nesprávně. Jde o hormony hypofýzy a hypotalamu."
+      ]
+    },
+    {
+      question: "Jaký hlavní enzym uvolňovaný z juxtaglomerulárního aparátu štěpí angiotenzinogen na angiotenzin I?",
+      type: "type-in",
+      correct: ["renin"],
+      explanation: "Renin je startovacím enzymem systému RAAS a uvolňuje se při hypoperfuzi, sympatické stimulaci a nízké dodávce NaCl."
+    },
+    {
+      question: "Jaký přímý klinický důsledek má ztráta tvorby kalcitriolu v selhávajících ledvinách?",
+      options: [
+        "Snížená resorpce vápníku ve střevě",
+        "Zvýšená tvorba červených krvinek",
+        "Nadměrná eliminace draslíku do moči",
+        "Prudký vzestup hladiny glukózy v krvi"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Bez aktivního vitaminu D klesá střevní vstřebávání Ca²⁺, což vyvolává hypokalcémii a sekundární hyperparatyreózu.",
+        "Nesprávně. K tomu by byla potřeba nadprodukce EPO.",
+        "Nesprávně. Selhávající ledviny draslík spíše zadržují.",
+        "Nesprávně. Kalcitriol přímo nezvyšuje glykémii."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-16"], {
+  additionalInfo: `
+    <h4>Parkinsonova nemoc – patofyziologie bazálních ganglií</h4>
+    <p>Ztráta <strong>dopaminergních neuronů v substantia nigra pars compacta</strong> s ukládáním α-synukleinu (Lewyho tělíska) → nerovnováha přímé a nepřímé dráhy → převaha inhibičního výstupu z GPi/SNr na thalamus → hypokineze.</p>
+    <p>Klasická triáda: <strong>bradykineze</strong>, <strong>rigidita</strong> (ozubené kolo) a <strong>klidový tremor</strong> (+ posturální instabilita).</p>
+  `,
+  quiz: [
+    {
+      question: "Která struktura mozku podléhá primární degeneraci u Parkinsonovy nemoci?",
+      options: [
+        "Přední rohy míšní",
+        "Substantia nigra pars compacta",
+        "Hipokampální formace",
+        "Kůra okcipitálního laloku"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Přední rohy míšní postihuje např. ALS nebo poliomyelitida.",
+        "Správně! Zánik dopaminergních neuronů v substantia nigra způsobuje deficit dopaminu ve striatu.",
+        "Nesprávně. Hipokampus je časně postižen u Alzheimerovy choroby.",
+        "Nesprávně. Okcipitální kůra zpracovává zrak."
+      ]
+    },
+    {
+      question: "Jaký hlavní neurotransmiter chybí ve striatu při Parkinsonově nemoci?",
+      type: "type-in",
+      correct: ["dopamin"],
+      explanation: "Úbytek dopaminu narušuje rovnováhu ve prospěch acetylcholinu a tlumí motorickou iniciaci z kůry."
+    },
+    {
+      question: "Který typ třesu je pro Parkinsonovu nemoc nejtypičtější?",
+      options: [
+        "Intenční třes při cíleném pohybu",
+        "Klidový tremor (počítání mincí)",
+        "Třes pouze při mluvení",
+        "Třes dolních končetin jen vleže"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Intenční tremor je znakem mozečkové léze.",
+        "Správně! Klidový tremor o frekvenci 4–6 Hz se při cíleném pohybu typicky zmírňuje.",
+        "Nesprávně. Nejde o typický znak Parkinsonovy nemoci.",
+        "Nesprávně. Nejčastěji začíná asymetricky na horní končetině."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-17"], {
+  additionalInfo: `
+    <h4>Míšní šok vs. pozdní fáze transverzální míšní léze</h4>
+    <ul>
+      <li><strong>Akutní fáze (míšní šok):</strong> pod úrovní léze nastává <strong>chabá plegie</strong>, areflexie, ztráta citlivosti i sfinkterů (u lézí nad Th6 navíc <strong>neurogenní šok</strong>: hypotenze + bradykardie).</li>
+      <li><strong>Chronická fáze:</strong> vrací se a zesilují míšní reflexy → <strong>spastická paréza/plegie</strong>, hyperreflexie, pozitivní Babinski.</li>
+    </ul>
+  `,
+  ekgDemos: [
+    {
+      rhythmId: "bradykardie",
+      caption: "Bradykardie u neurogenního šoku (vysoká míšní léze)",
+      badge: "Ztráta sympatiku",
+      note: "Při přerušení míchy nad Th4–Th6 vypadne sympatická inervace srdce i cév; neoponovaný n. vagus způsobuje bradykardii.",
+      heartRate: 46
+    }
+  ],
+  quiz: [
+    {
+      question: "Jaký motorický obraz nacházíme bezprostředně pod úrovní poranění během akutního míšního šoku?",
+      options: [
+        "Spastická plegie s výraznou hyperreflexií",
+        "Chabá plegie s areflexií pod lézí",
+        "Izolovaný intenční tremor horních končetin",
+        "Pouze mírná slabost bez poruchy reflexů"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Spasticita a hyperreflexie se vyvíjejí až v pozdní (chronické) fázi po odeznění míšního šoku.",
+        "Správně! Náhlá ztráta sestupných usnadňujících drah přechodně vyřadí míšní reflexy.",
+        "Nesprávně. To odpovídá mozečkové lézi.",
+        "Nesprávně. V míšním šoku jsou reflexy vyhaslé."
+      ]
+    },
+    {
+      question: "Jak se nazývá typická porucha při jednostranném přerušení poloviny míchy (stejnostranná plegie + ztráta hlubokého čití, druhostranná ztráta bolesti a teploty)?",
+      type: "type-in",
+      correct: ["Brown-Séquardův", "Brown-Sequard", "Brown-Séquardův syndrom"],
+      explanation: "Brown-Séquardův syndrom je klasickým obrazem hemisekce míchy odrážejícím rozdílnou úroveň křížení míšních drah."
+    },
+    {
+      question: "Proč při vysokém poranění míchy (krční/horní hrudní úsek) hrozí neurogenní šok s bradykardií?",
+      options: [
+        "Přerušení sympatických drah při neoponovaném vagu",
+        "Masivní vyplavení adrenalinu do krevního oběhu",
+        "Zúžení koronárních arterií vlivem chladu",
+        "Akutní uzávěr obou jugulárních žil"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Ztráta sympatického tonu způsobí vazoplegii (hypotenzi) a převahu vagu (bradykardii).",
+        "Nesprávně. Nadbytek adrenalinu by způsobil hypertenzi a tachykardii.",
+        "Nesprávně. Není to mechanismus neurogenního šoku.",
+        "Nesprávně. Není příčinou neurogenního šoku."
+      ]
+    }
+  ]
+});
+
+// --- WAVE 3B: SPECIAL_2 (spec-2-18 až spec-2-34) ---
+Object.assign(SPECIAL_2_DETAILS["spec-2-18"], {
+  additionalInfo: `
+    <h4>Alzheimerova choroba – neuropatologické znaky</h4>
+    <ul>
+      <li><strong>Extracelulární β-amyloidové (senilní) plaky.</strong></li>
+      <li><strong>Intracelulární neurofibrilární klubka (hyperfosforylovaný tau protein).</strong></li>
+      <li>Časný zánik cholinergních neuronů (nucleus basalis Meynerti) a atrofie hipokampu → porucha krátkodobé paměti.</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Které dva proteinové agregáty jsou neuropatologickým znakem Alzheimerovy choroby?",
+      options: [
+        "α-synuklein a prionový protein",
+        "β-amyloidové plaky a tau klubka",
+        "Fibrinové tromby a kyselina močová",
+        "Kolagen IV a haptoglobinové komplexy"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. α-synuklein tvoří Lewyho tělíska u Parkinsonovy nemoci.",
+        "Správně! Extracelulární plaky β-amyloidu a intracelulární neurofibrilární klubka hyperfosforylovaného tau vedou ke ztrátě synapsí.",
+        "Nesprávně. Nejde o neuropatologický znak Alzheimerovy choroby.",
+        "Nesprávně. Tyto proteiny nevytvářejí demenci."
+      ]
+    },
+    {
+      question: "Který neurotransmiter je u Alzheimerovy choroby nejvýrazněji snížen v důsledku degenerace nucleus basalis Meynerti?",
+      type: "type-in",
+      correct: ["acetylcholin", "ACh"],
+      explanation: "Deficit acetylcholinu je cílem symptomatické terapie inhibitory acetylcholinesterázy (donepezil, rivastigmin)."
+    },
+    {
+      question: "Která struktura mozku je u Alzheimerovy choroby postižena jako jedna z prvních (porucha ukládání nových vzpomínek)?",
+      options: [
+        "Prodloužená mícha",
+        "Mozečkový vermis",
+        "Hipokampus",
+        "Corpus callosum"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. Prodloužená mícha řídí vitální funkce.",
+        "Nesprávně. Vermis řídí trupovou rovnováhu.",
+        "Správně! Časná atrofie hipokampu a entorinální kůry vysvětluje ztrátu episodické krátkodobé paměti.",
+        "Nesprávně. Nejde o primární ložisko paměťové poruchy."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-19"], {
+  additionalInfo: `
+    <h4>Hemoragické CMP – dva hlavní typy</h4>
+    <ul>
+      <li><strong>Intracerebrální krvácení (ICH):</strong> nejčastěji chronická hypertenze (mikroaneurysmata Charcot-Bouchardova v bazálních gangliích, putamen, pons, mozeček).</li>
+      <li><strong>Subarachnoidální krvácení (SAK):</strong> nejčastěji ruptura vakovitého (berry) aneurysmatu na Willisově okruhu → „thunderclap“ bolest hlavy (nejhorší v životě), meningeální syndrom, vazospasmy.</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Co je nejčastější příčinou netraumatického subarachnoidálního krvácení (SAK)?",
+      options: [
+        "Ruptura vakovitého aneurysmatu Willisova okruhu",
+        "Uzávěr karotidy aterosklerotickým plátem",
+        "Chronická hypotenze při dehydrataci",
+        "Deficit vitaminu B₁₂ v potravě"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Prasknutí sakulárního aneurysmatu zaplaví likvorové prostory krví a prudce zvýší intrakraniální tlak.",
+        "Nesprávně. To způsobuje ischemickou CMP.",
+        "Nesprávně. Hypotenze nevede k ruptuře cév.",
+        "Nesprávně. Nemá vztah k SAK."
+      ]
+    },
+    {
+      question: "Jaká je nejvýznamnější dlouhodobá příčina spontánního intracerebrálního krvácení do bazálních ganglií?",
+      type: "type-in",
+      correct: ["hypertenze", "arteriální hypertenze"],
+      explanation: "Dlouhodobá hypertenze poškozuje stěnu malých penetrujících tepen (lipohyalinóza, mikroaneurysmata) a vede k jejich ruptuře."
+    },
+    {
+      question: "Která nebezpečná sekundární komplikace hrozí u subarachnoidálního krvácení typicky mezi 4. a 14. dnem?",
+      options: [
+        "Akutní hypoglykémie z nadbytku inzulínu",
+        "Arteriální vazospasmus s ischemií mozku",
+        "Spontánní resorpce celé lebeční kosti",
+        "Náhlý pokles krevního tlaku v plicnici"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Nejde o typickou pozdní komplikaci SAK.",
+        "Správně! Produkty rozpadu krve v subarachnoidálním prostoru dráždí tepny a vyvolávají opožděnou ischemii mozku (prevence nimodipinem).",
+        "Nesprávně. K tomu nedochází.",
+        "Nesprávně. Nemá souvislost se SAK."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-20"], {
+  additionalInfo: `
+    <h4>Crohnova choroba (CD) vs. Ulcerózní kolitida (UC)</h4>
+    <ul>
+      <li><strong>Crohnova choroba:</strong> kterýkoli úsek GIT (nejčastěji terminální ileum), <strong>segmentální</strong> (skip lesions), <strong>transmurální</strong> zánět → píštěle, stenózy, granulomy.</li>
+      <li><strong>Ulcerózní kolitida:</strong> výhradně tlusté střevo od rekta proximálně, <strong>kontinuální</strong> postižení, omezené na <strong>sliznici a submukózu</strong> → krvavé průjmy, toxické megakolon.</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Který histopatologický rys jasně odlišuje Crohnovu chorobu od ulcerózní kolitidy?",
+      options: [
+        "Postižení pouze rekta bez skip lézí",
+        "Zánět omezený výhradně na epitel",
+        "Transmurální zánět s píštělemi a granulomy",
+        "Absence jakéhokoli rizika kolorektálního karcinomu"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. Kontinuální šíření od rekta je znakem ulcerózní kolitidy.",
+        "Nesprávně. Povrchový slizniční zánět odpovídá ulcerózní kolitidě.",
+        "Správně! Hluboký zánět celé stěny u Crohnovy choroby způsobuje vředy, striktury, píštěle a nekaseózní granulomy.",
+        "Nesprávně. Dlouhodobé zánětlivé postižení u obou IBD zvyšuje riziko karcinomu."
+      ]
+    },
+    {
+      question: "Která akutní život ohrožující komplikace těžké ulcerózní kolitidy se projevuje výraznou dilatací tlustého střeva a sepsí (dvě slova)?",
+      type: "type-in",
+      correct: ["toxické megakolon"],
+      explanation: "Toxické megakolon vzniká šířením těžkého zánětu do svalové vrstvy s paralýzou peristaltiky a hrozící perforací."
+    },
+    {
+      question: "Který neinvazivní fekální marker spolehlivě pomáhá sledovat aktivitu střevního zánětu u IBD?",
+      options: [
+        "Fekální kalprotektin",
+        "Albumin v moči",
+        "Amyláza v séru",
+        "Troponin I v krvi"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Kalprotektin uvolňovaný neutrofily ve stolici dobře rozlišuje organický zánět (IBD) od funkčních poruch (IBS).",
+        "Nesprávně. Mikroalbuminurie hodnotí poškození ledvin.",
+        "Nesprávně. Amyláza je markerem pankreatitidy.",
+        "Nesprávně. Troponin odráží poškození myokardu."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-21"], {
+  additionalInfo: `
+    <h4>Refluxní choroba jícnu (GERD) a dysfagie</h4>
+    <p>Hlavním mechanismem GERD jsou <strong>přechodné relaxace dolního jícnového svěrače (LES)</strong> a hiátová hernie. Chronický kyselý reflux vede ke <strong>zánětu, strikturám a Barrettovu jícnu</strong> (intestinální metaplazie → riziko adenokarcinomu).</p>
+  `,
+  quiz: [
+    {
+      question: "Jaká prekancerózní změna sliznice distálního jícnu vzniká při dlouhodobé refluxní chorobě (GERD)?",
+      type: "type-in",
+      correct: ["Barrettův jícen", "Barrettuv jicen", "Barrettův"],
+      explanation: "Barrettův jícen představuje intestinální metaplazii dlaždicového epitelu na cylindrický se zvýšeným rizikem adenokarcinomu."
+    },
+    {
+      question: "Co je nejčastějším funkčním mechanismem gastroezofageálního refluxu?",
+      options: [
+        "Trvalý spasmus dolního jícnového svěrače",
+        "Přechodné relaxace dolního jícnového svěrače",
+        "Úplný nedostatek žaludeční kyseliny",
+        "Nadměrná produkce hlenu v jícnu"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Spasmus/nerelaxace LES je znakem achalázie.",
+        "Správně! Časté neadekvátní relaxace LES umožňují návrat kyselého obsahu do jícnu.",
+        "Nesprávně. Achlorhydrie nevede ke klasické kyselé ezofagitidě.",
+        "Nesprávně. Hlen sliznici naopak chrání."
+      ]
+    },
+    {
+      question: "Jaký histologický děj definuje přeměnu dlaždicového epitelu jícnu na cylindrický u Barrettova jícnu?",
+      options: [
+        "Hypertrofie",
+        "Aplazie",
+        "Metaplazie",
+        "Nekróza"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. Hypertrofie je zvětšení objemu buněk.",
+        "Nesprávně. Aplazie je nevyvinutí tkáně.",
+        "Správně! Jde o adaptivní náhradu jednoho zralého epitelu jiným vlivem chronického dráždění.",
+        "Nesprávně. Nekróza je buněčná smrt."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-22"], {
+  additionalInfo: `
+    <h4>Rhabdomyolýza – nebezpečná triáda a komplikace</h4>
+    <p>Rozpad příčně pruhovaného svalstva (crush syndrom, dlouhá imobilizace, statiny, epileptický status) uvolňuje do krve <strong>myoglobin, CK, draslík a fosfáty</strong>. Hlavními ohroženími jsou <strong>akutní poškození ledvin (ATN)</strong> a <strong>hyperkalémie</strong> s rizikem arytmií.</p>
+  `,
+  ekgDemos: [
+    {
+      rhythmId: "hyperkalemia",
+      caption: "Hyperkalémie z masivního rozpadu svalů",
+      badge: "Rhabdomyolýza",
+      note: "Z buněk svalů se rychle uvolňuje intracelulární draslík — nutné sledovat EKG a zahájit časnou hydrataci.",
+      heartRate: 60
+    }
+  ],
+  quiz: [
+    {
+      question: "Které dva život ohrožující stavy nejvíce provázejí rozsáhlou rhabdomyolýzu?",
+      options: [
+        "Hypokalémie a spontánní pneumotorax",
+        "Hyperkalémie a akutní poškození ledvin",
+        "Hypertenzní krize a osteomalacie",
+        "Hypoglykémie a jaterní cirhóza"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Draslík se ze svalů uvolňuje do krve, takže stoupá.",
+        "Správně! Uvolnění K⁺ způsobuje arytmie a myoglobinurie vyvolává akutní tubulární nekrózu (AKI).",
+        "Nesprávně. Nejde o typické komplikace rhabdomyolýzy.",
+        "Nesprávně. Nemají souvislost s akutním rozpadem svalů."
+      ]
+    },
+    {
+      question: "Který svalový enzym výrazně stoupá (často > 5–10× nad normu) a potvrzuje rozpad svalové tkáně (zkratka)?",
+      type: "type-in",
+      correct: ["CK", "kreatinkináza", "kreatinfosfokináza"],
+      explanation: "Kreatinkináza (CK) je nejcitlivějším laboratorním markerem rhabdomyolýzy a slouží k monitoraci jejího průběhu."
+    },
+    {
+      question: "Proč má moč pacientů s těžkou rhabdomyolýzou tmavé červenohnědé zabarvení při nepřítomnosti erytrocytů v sedimentu?",
+      options: [
+        "Vylučuje se volný hemoglobin z destiček",
+        "Do moči přechází uvolněný svalový myoglobin",
+        "Ledviny nadměrně tvoří bilirubin",
+        "Moč obsahuje vysokou hladinu glukózy"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Destičky neobsahují hemoglobin.",
+        "Správně! Pozitivní chemický test na krev (papírek) při negativním mikroskopickém nálezu erytrocytů je typický pro myoglobinurii.",
+        "Nesprávně. Bilirubin nebarví test na krev.",
+        "Nesprávně. Glukóza nezpůsobuje hnědé zbarvení."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-23"], {
+  additionalInfo: `
+    <h4>Horní vs. dolní krvácení do GIT (hranice: Treitzova řasa)</h4>
+    <ul>
+      <li><strong>Horní GIT (nad lig. Treitzi):</strong> <em>hemateméza</em> (jasná krev / kávová sedlina), <em>meléna</em> (černá dehtovitá stolice). Zdroje: vřed, jícnové varixy, Mallory-Weiss, eroze.</li>
+      <li><strong>Dolní GIT (pod lig. Treitzi):</strong> <em>enteroragie / hematochezie</em> (jasně červená krev). Zdroje: divertikly, nádor, hemoroidy, IBD, angiodysplazie.</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Která anatomická struktura odděluje horní a dolní krvácení do gastrointestinálního traktu?",
+      options: [
+        "Bauhinova chlopeň",
+        "Treitzova řasa (lig. Treitzi)",
+        "Dolní jícnový svěrač",
+        "Vaterská papila"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Bauhinova chlopeň odděluje ileum a tračník.",
+        "Správně! Ligamentum Treitzi (duodenojejunální ohyb) je klasickou anatomickou hranicí mezi horním a dolním GIT.",
+        "Nesprávně. Leží až na přechodu jícnu a žaludku.",
+        "Nesprávně. Jde o vyústění žlučovodu a pankreatu."
+      ]
+    },
+    {
+      question: "Jak se nazývá černá, lesklá, dehtovitá a silně zapáchající stolice vznikající natrávením krve v horním GIT?",
+      type: "type-in",
+      correct: ["meléna", "melena"],
+      explanation: "Hemoglobin je působením žaludeční HCl a bakterií přeměněn na černý hematin."
+    },
+    {
+      question: "Proč při masivním horním krvácení z vředu může někdy odcházet i jasně červená krev konečníkem?",
+      options: [
+        "Rychlý průchod velkého objemu nestihne natrávit krev",
+        "Krev se vstřebává a znovu vylučuje v rektu",
+        "Žaludeční kyselina se okamžitě vypne při hypotenzi",
+        "Střevní bakterie mění hemoglobin zpět na jasně červený"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Krev působí jako projímadlo a při velmi rychlé ztrátě z horního GIT se nestihne změnit na melénu.",
+        "Nesprávně. Takový proces neexistuje.",
+        "Nesprávně. Nejde o vypnutí žaludeční sekrece.",
+        "Nesprávně. Bakterie krev naopak rozkládají."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-24"], {
+  additionalInfo: `
+    <h4>Poruchy vědomí a mozková smrt</h4>
+    <ul>
+      <li><strong>Kóma:</strong> nepřítomnost bdělosti i vědomého obsahu (GCS ≤ 8). Příčina: léze ARAS (mozkový kmen / thalamus) nebo difuzní poškození obou hemisfér.</li>
+      <li><strong>Vegetativní stav:</strong> zachovaný cyklus spánku a bdění (funkční kmen), chybí vědomé vnímání sebe i okolí.</li>
+      <li><strong>Locked-in syndrom:</strong> plné vědomí, ale kvadruplegie a anartrie (léze ventrálního pontu) — zachován vertikální pohyb očí a mrkání.</li>
+      <li><strong>Smrt mozku:</strong> ireverzibilní zánik funkcí celého mozku včetně kmene.</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Který syndrom charakterizuje plně zachovalé vědomí při úplné kvadruplegii a neschopnosti mluvit (zachováno mrkání a vertikální pohled)?",
+      type: "type-in",
+      correct: ["locked-in", "locked-in syndrom", "locked in"],
+      explanation: "Locked-in syndrom vzniká lézí ventrálního pontu (např. trombóza a. basilaris); retikulární formace (vědomí) zůstává neporušena."
+    },
+    {
+      question: "Co jasně odlišuje vegetativní stav od hlubokého kómatu?",
+      options: [
+        "Plná schopnost plynulé řeči",
+        "Přítomnost cyklu spánku a bdění",
+        "Normální pohyb všech čtyř končetin",
+        "Dokonalá orientace v čase a prostoru"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Pacient ve vegetativním stavu nekomunikuje.",
+        "Správně! Pacient otevírá oči a má zachovány kmenové reflexy i autonomní funkce, ale chybí vědomé prožívání.",
+        "Nesprávně. Cílené volní pohyby chybí.",
+        "Nesprávně. Pacient není orientovaný."
+      ]
+    },
+    {
+      question: "Která část mozku musí být poškozena nebo oboustranně odpojena, aby vzniklo kóma?",
+      options: [
+        "Ascendentní retikulární aktivační systém (ARAS)",
+        "Pouze primární zraková kůra",
+        "Jednostranná hemisféra mozečku",
+        "Hlavové jádro lícního nervu"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! ARAS v kmeni a thalamu udržuje bdělost mozkové kůry.",
+        "Nesprávně. Poškození zrakové kůry vede k slepotě, ne ke kómatu.",
+        "Nesprávně. Mozečková léze nezpůsobuje sama o sobě kóma.",
+        "Nesprávně. Jde o periferní motorické jádro."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-25"], {
+  additionalInfo: `
+    <h4>Ischemická cévní mozková příhoda (iCMP)</h4>
+    <p>Kolem nevratně poškozeného <strong>jádra infarktu</strong> se nachází <strong>ischemická penumbra</strong> — hypoperfundovaná, ale dosud životaschopná tkáň, kterou lze zachránit rychlou reperfuzí (i.v. trombolýza do 4,5 h, mechanická trombektomie při uzávěru velké tepny).</p>
+    <p>Hlavní příčiny: aterotrombóza (karotidy), <strong>kardioembolie</strong> (nejčastěji fibrilace síní!), lakunární infarkty (malé cévy u hypertenze).</p>
+  `,
+  ekgDemos: [
+    {
+      rhythmId: "afib",
+      caption: "Fibrilace síní – hlavní zdroj kardioembolické CMP",
+      badge: "Prevence CMP",
+      note: "Stáza krve v oušku levé síně při AFib vytváří tromby, které embolizují do mozkových tepen. Indikace k antikoagulaci (CHA₂DS₂-VA).",
+      heartRate: 112
+    }
+  ],
+  quiz: [
+    {
+      question: "Jak se nazývá oblast kolem jádra mozkového infarktu, která je funkčně vyřazena, ale lze ji ještě zachránit rychlou reperfuzí?",
+      type: "type-in",
+      correct: ["penumbra", "ischemická penumbra"],
+      explanation: "Záchrana penumbry je hlavním cílem moderní akutní léčby iCMP (trombolýza, mechanická trombektomie)."
+    },
+    {
+      question: "Která arytmie je nejčastější příčinou kardioembolické ischemické CMP?",
+      ekgConfig: { rhythmType: "afib", heartRate: 115, voltageScaling: 1.0, hasArtifacts: false },
+      options: [
+        "Sinusová bradykardie",
+        "AV blokáda I. stupně",
+        "Fibrilace síní",
+        "Ojedinělá síňová extrasystola"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. Sinusová bradykardie sama netvoří síňové tromby.",
+        "Nesprávně. AV blok I. st. není zdrojem embolie.",
+        "Správně! Neefektivní kontrakce síní vede ke stáze krve v oušku LS a vzniku trombů.",
+        "Nesprávně. Izolované extrasystoly nezpůsobují kardioembolii."
+      ]
+    },
+    {
+      question: "Proč dochází v akutním stadiu ischemické CMP k uvolnění nadměrného množství glutamátu (excitotoxicita)?",
+      options: [
+        "Selhání ATP a iontových pump způsobí vstup Ca²⁺",
+        "Stoupá hladina inzulínu v mozkomíšním moku",
+        "Kyselina mléčná stimuluje růst nových axonů",
+        "Hyperventilace rychle vypudí veškerý dusík"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Energetický deficit vyvolá depolarizaci, masivní uvolnění glutamátu a toxický přísun vápníku aktivující apoptózu/nekrózu.",
+        "Nesprávně. Nejde o mechanismus excitotoxicity.",
+        "Nesprávně. Acidóza neurony spíše poškozuje.",
+        "Nesprávně. Dusík není mediátorem ischemického poškození."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-26"], {
+  additionalInfo: `
+    <h4>Monro-Kellieho doktrína a Cushingova triáda</h4>
+    <p>Lebka tvoří pevný prostor pro <strong>mozkovou tkáň, krev a likvor</strong>. Vzestup jedné složky (krvácení, edém, tumor, hydrocefalus) musí být kompenzován úbytkem jiných, jinak prudce stoupá <strong>ICP (&gt; 20 mmHg)</strong> a klesá mozkový perfuzní tlak (<strong>CPP = MAP − ICP</strong>).</p>
+    <p><strong>Cushingova triáda</strong> (pozdní varovné znamení herniace): hypertenze, bradykardie a nepravidelné dýchání.</p>
+  `,
+  quiz: [
+    {
+      question: "Který vzorec vyjadřuje mozkový perfuzní tlak (CPP)?",
+      options: [
+        "CPP = ICP − MAP",
+        "CPP = MAP − ICP",
+        "CPP = MAP + ICP",
+        "CPP = CVP − ICP"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Přesný rozdíl je obráceně.",
+        "Správně! Perfuzní tlak mozku je dán rozdílem středního arteriálního tlaku (MAP) a intrakraniálního tlaku (ICP).",
+        "Nesprávně. Vyšší ICP perfuzi snižuje, nikoli nezvyšuje.",
+        "Nesprávně. CVP není hlavním hnacím tlakem."
+      ]
+    },
+    {
+      question: "Které tři příznaky tvoří Cushingovu triádu při těžké intrakraniální hypertenzi?",
+      options: [
+        "Hypotenze, tachykardie a tiché ozvy",
+        "Hypertenze, bradykardie a porucha dýchání",
+        "Horečka, ikterus a bolest v podžebří",
+        "Cyanóza, kašel a exspirační pískoty"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. To je Beckova triáda tamponády.",
+        "Správně! Ischemie kmene vyvolá masivní sympatickou vazokonstrikci (hypertenzi), na kterou baroreceptory reagují bradykardií; útlak centra naruší dýchání.",
+        "Nesprávně. To je Charcotova triáda cholangoitidy.",
+        "Nesprávně. Jde o respirační příznaky."
+      ]
+    },
+    {
+      question: "Jak se jmenuje doktrína vyjadřující konstantní součet objemů mozku, krve a likvoru v pevné lebce?",
+      type: "type-in",
+      correct: ["Monro-Kellieho", "Monro-Kellie", "Monroova-Kellieho"],
+      explanation: "Monro-Kellieho doktrína vysvětluje, proč i malé rozšíření expanzivního procesu rychle vyčerpá kompenzační rezervy a zvýší ICP."
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-27"], {
+  additionalInfo: `
+    <h4>Důsledky chronického selhání jater (cirhózy)</h4>
+    <ul>
+      <li><strong>Snížená syntéza:</strong> hypoalbuminémie (otoky/ascites), koagulopatie (↑ INR).</li>
+      <li><strong>Snížená detoxikace:</strong> vzestup <strong>amoniaku</strong> → jaterní encefalopatie (asterixis / flapping tremor).</li>
+      <li><strong>Hepatorenální syndrom (HRS):</strong> funkční selhání ledvin při splanchnické vazodilataci a extrémní renální vazokonstrikci (ledviny jsou morfologicky zdravé!).</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Jaký je hlavní patofyziologický mechanismus hepatorenálního syndromu (HRS) u pokročilé cirhózy?",
+      options: [
+        "Akutní imunitní destrukce glomerulární membrány",
+        "Splanchnická vazodilatace a renální vazokonstrikce",
+        "Oboustranná obstrukce močovodů bilirubinem",
+        "Přímé toxické poškození tubulů albuminem"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Ledviny jsou u HRS histologicky téměř normální.",
+        "Správně! Pokles efektivního arteriálního objemu aktivuje RAAS a sympatikus, což způsobí těžkou vazokonstrikci v ledvinách.",
+        "Nesprávně. Nejde o postrenální obstrukci.",
+        "Nesprávně. Albumin je při cirhóze nízký."
+      ]
+    },
+    {
+      question: "Jaká dusíkatá látka se hromadí v krvi při selhání močovinového cyklu v játrech a významně přispívá k jaterní encefalopatii?",
+      type: "type-in",
+      correct: ["amoniak", "NH3", "NH4+"],
+      explanation: "Amoniak proniká do astrocytů v CNS, mění se na glutamin a způsobuje osmotický otok a poruchu neurotransmise."
+    },
+    {
+      question: "Jaký nález na kůži u jaterní cirhózy souvisí s poruchou odbourávání estrogenů v játrech?",
+      options: [
+        "Pavoučkovité névy a palmární erytém",
+        "Rozsáhlé petechie pouze na lýtkách",
+        "Tmavé skvrny v podpaží (acanthosis)",
+        "Typické motýlovité zarudnutí tváří"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Relativní hyperestrogenismus u cirhózy vyvolává pavoučkovité névy, palmární erytém a gynekomastii.",
+        "Nesprávně. Petechie svědčí hlavně pro trombocytopenii.",
+        "Nesprávně. Acanthosis nigricans souvisí s inzulínovou rezistencí.",
+        "Nesprávně. Motýlovitý exantém je znakem SLE."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-28"], {
+  additionalInfo: `
+    <h4>Chronická pankreatitida – exokrinní a endokrinní selhání</h4>
+    <p>Opakovaný zánět vede k fibróze a ztrátě acinů (deficienci lipázy → <strong>steatorea</strong> a malabsorpce vitaminů <strong>A, D, E, K</strong>) i pozdní ztrátě ostrůvků (sekundární pankreatogenní diabetes typu 3c). Nejčastější příčinou je dlouhodobý abúzus <strong>alkoholu</strong>.</p>
+  `,
+  quiz: [
+    {
+      question: "Jak se označuje objemná, mastná, lesklá a obtížně splachovatelná stolice typická pro exokrinní insuficienci pankreatu?",
+      type: "type-in",
+      correct: ["steatorea"],
+      explanation: "Steatorea vzniká při ztrátě více než 90 % sekrece pankreatické lipázy — tuky zůstávají nestrávené ve stolici."
+    },
+    {
+      question: "Která skupina vitaminů je při chronické pankreatitidě se steatoreou nejvíce deficitní?",
+      options: [
+        "Vitaminy skupiny B",
+        "Vitamin C a kyselina listová",
+        "Vitaminy rozpustné v tucích (A, D, E, K)",
+        "Výhradně vitamin B₁₂"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. B vitaminy jsou rozpustné ve vodě.",
+        "Nesprávně. Vitamin C nevyžaduje trávení tuků.",
+        "Správně! Porucha štěpení a vstřebávání tuků brání resorpci liposolubilních vitaminů A, D, E a K.",
+        "Nesprávně. Vitamin B₁₂ závisí hlavně na vnitřním faktoru žaludku."
+      ]
+    },
+    {
+      question: "Co je nejčastější příčinou chronické pankreatitidy v rozvinutých zemích?",
+      options: [
+        "Chronický nadměrný příjem alkoholu",
+        "Krátkodobá virová gastroenteritida",
+        "Nedostatek vitaminu K v potravě",
+        "Akutní zánět močového měchýře"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Alkohol způsobuje precipitaci proteinových zátek v drobných vývodech, zánět a progresivní fibrózu.",
+        "Nesprávně. Virové infekce jsou vzácnou příčinou akutního, ne chronického zánětu.",
+        "Nesprávně. Není příčinou pankreatitidy.",
+        "Nesprávně. Nemá souvislost s pankreatem."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-29"], {
+  additionalInfo: `
+    <h4>Hypotyreóza – nejčastější příčina a projevy</h4>
+    <p>Ve většině rozvinutých zemí je nejčastější příčinou primární hypotyreózy chronická autoimunitní <strong>Hashimotova tyreoiditida</strong> (anti-TPO, anti-TG). Typicky zpomaluje metabolismus: zimomřivost, únava, zácpa, přírůstek hmotnosti, suchá kůže, <strong>bradykardie</strong>, elevace cholesterolu a myxedém.</p>
+  `,
+  ekgDemos: [
+    {
+      rhythmId: "bradykardie",
+      caption: "Sinusová bradykardie u hypotyreózy",
+      badge: "Zpomalený metabolismus",
+      note: "Nedostatek T3/T4 snižuje citlivost β-receptorů i frekvenci SA uzlu; často je přítomna i nízká voltáž QRS.",
+      heartRate: 48
+    }
+  ],
+  quiz: [
+    {
+      question: "Co je nejčastější příčinou primární hypotyreózy v oblastech s dostatkem jodu?",
+      type: "type-in",
+      correct: ["Hashimotova", "Hashimotova tyreoiditida", "Hashimoto"],
+      explanation: "Hashimotova tyreoiditida je autoimunitní destrukce folikulů štítné žlázy (protilátky anti-TPO a anti-TG)."
+    },
+    {
+      question: "Jaký srdeční rytmus a laboratorní změna lipidů typicky provázejí neléčenou hypotyreózu?",
+      ekgConfig: { rhythmType: "bradykardie", heartRate: 48, voltageScaling: 0.8, hasArtifacts: false },
+      options: [
+        "Tachykardie a nízký cholesterol",
+        "Bradykardie a hypercholesterolémie",
+        "Flutter síní a hypoglykémie",
+        "Komorová tachykardie a hypokalémie"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Tachykardie a pokles cholesterolu provázejí hypertyreózu.",
+        "Správně! Nedostatek hormonů štítné žlázy zpomaluje SA uzel a snižuje expresi LDL receptorů v játrech.",
+        "Nesprávně. Nejde o typický nález hypotyreózy.",
+        "Nesprávně. Neodpovídá hypotyreóze."
+      ]
+    },
+    {
+      question: "Jaké laboratorní hodnoty TSH a volného T4 (fT4) očekáváme u rozvinuté primární hypotyreózy?",
+      options: [
+        "Zvýšený TSH a snížený fT4",
+        "Snížený TSH a zvýšený fT4",
+        "Snížený TSH a snížený fT4",
+        "Zvýšený TSH a zvýšený fT4"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Ztráta zpětné vazby zvyšuje sekreci TSH z adenohypofýzy.",
+        "Nesprávně. To je primární hypertyreóza.",
+        "Nesprávně. To je centrální (sekundární) hypotyreóza.",
+        "Nesprávně. To je vzácný TSH-om."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-30"], {
+  additionalInfo: `
+    <h4>Adenohypofýza vs. neurohypofýza</h4>
+    <ul>
+      <li><strong>Adenohypofýza:</strong> GH, ACTH, TSH, LH, FSH, prolaktin. Výpadek → panhypopituitarismus (např. poporodní nekróza – <strong>Sheehanův syndrom</strong>).</li>
+      <li><strong>Neurohypofýza:</strong> uvolňuje <strong>ADH (vazopresin)</strong> a <strong>oxytocin</strong>. Deficit ADH → <strong>diabetes insipidus</strong> (polyurie, polydipsie, hypernatrémie). Nadbytek ADH → <strong>SIADH</strong> (dilutivní hyponatrémie).</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Který syndrom vzniká při nadměrném, neadekvátním uvolňování antidiuretického hormonu (ADH) a vede k dilutivní hyponatrémii?",
+      type: "type-in",
+      correct: ["SIADH"],
+      explanation: "SIADH způsobuje retenci volné vody při normálním objemu tekutiny → nízká osmolalita séra, vysoká osmolalita moči."
+    },
+    {
+      question: "Jaký je hlavní laboratorní obraz neléčeného centrálního diabetes insipidus (deficit ADH)?",
+      options: [
+        "Nízká osmolalita séra a tmavá moč",
+        "Polyurie, zředěná moč a hypernatrémie",
+        "Těžká glykosurie při hyperglykémii",
+        "Oligurie a výrazná hyperkalémie"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. To odpovídá SIADH.",
+        "Správně! Bez ADH nelze v sběrném kanálku vstřebávat vodu → vzniká velké množství hypotonické moči a dehydratace s ↑ Na⁺.",
+        "Nesprávně. Diabetes insipidus nesouvisí s glukózou.",
+        "Nesprávně. Typická je naopak polyurie."
+      ]
+    },
+    {
+      question: "Co způsobuje akromegalii u dospělých jedinců (po uzavření růstových štěrbin)?",
+      options: [
+        "Deficit TSH v dětství",
+        "Nadbytek kortizolu z nadledvin",
+        "Nadprodukce růstového hormonu (GH)",
+        "Úplné vymizení oxytocinu"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. Deficit TSH zpomaluje růst.",
+        "Nesprávně. Nadbytek kortizolu působí Cushingův syndrom.",
+        "Správně! Nejčastěji jde o adenom adenohypofýzy produkující GH → růst akrálních částí, orgánů a inzulínová rezistence přes IGF-1.",
+        "Nesprávně. Oxytocin nezpůsobuje akromegalii."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-31"], {
+  additionalInfo: `
+    <h4>Patogeneze akutní pankreatitidy</h4>
+    <p>Předčasná aktivace <strong>trypsinogenu na trypsin</strong> přímo v acinárních buňkách spouští <strong>autodigesci (samotrávení)</strong> pankreatu. Dvě nejčastější příčiny (~80 %): <strong>žlučové kameny (biliární)</strong> a <strong>alkohol</strong>. Závažné komplikace: nekrotizující pankreatitida, šok, ARDS, <strong>hypokalcémie</strong> (zmýdelnění vápníku s tuky).</p>
+  `,
+  quiz: [
+    {
+      question: "Které dvě příčiny dohromady vyvolávají přibližně 80 % všech případů akutní pankreatitidy?",
+      options: [
+        "Virová infekce a léková alergie",
+        "Žlučové kameny a nadměrný alkohol",
+        "Autoimunitní zánět a hyperkalémie",
+        "Poranění břicha a deficit vitaminu D"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Tyto příčiny jsou vzácné.",
+        "Správně! Biliární obstrukce (Vaterská papila) a toxicita alkoholu jsou hlavními spouštěči předčasné aktivace enzymů.",
+        "Nesprávně. Autoimunitní pankreatitida je vzácná.",
+        "Nesprávně. Trauma způsobuje jen menší část případů."
+      ]
+    },
+    {
+      question: "Který enzym se při vzniku akutní pankreatitidy předčasně aktivuje uvnitř acinárních buněk a spouští autodigesci?",
+      type: "type-in",
+      correct: ["trypsin", "trypsinogen"],
+      explanation: "Aktivovaný trypsin spouští kaskádu dalších pankreatických proteáz, fosfolipázy i elastázy, které ničí žlázu i okolní cévy."
+    },
+    {
+      question: "Proč u těžké nekrotizující pankreatitidy často klesá hladina vápníku v séru (hypokalcémie)?",
+      options: [
+        "Vápník se váže na mastné kyseliny (zmýdelnění)",
+        "Ledviny náhle ztrácejí veškerý vápník do moči",
+        "Štítná žláza uvolňuje obrovské množství kalcitoninu",
+        "Játra blokují vstřebávání vápníku ze žluči"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Lipáza štěpí okolní tukovou tkáň a volné mastné kyseliny vyvazují Ca²⁺ do tukových nekróz (saponifikace).",
+        "Nesprávně. To není hlavní příčinou hypokalcémie u pankreatitidy.",
+        "Nesprávně. Kalcitonin zde nehraje hlavní roli.",
+        "Nesprávně. Nejde o jaterní blokádu."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-32"], {
+  additionalInfo: `
+    <h4>Hypertyreóza – Graves-Basedowova choroba</h4>
+    <p>Nejčastější příčinou je <strong>Graves-Basedowova nemoc</strong>: stimulační protilátky proti <strong>TSH receptoru (TRAK)</strong>. Další příčiny: toxický uzel / polynodózní struma, subakutní tyreoiditida. Srdeční důsledky: zvýšená exprese β-receptorů → <strong>sinusová tachykardie, fibrilace síní</strong> a riziko hyperkinetického srdečního selhání.</p>
+  `,
+  ekgDemos: [
+    {
+      rhythmId: "afib",
+      caption: "Fibrilace síní u hypertyreózy",
+      badge: "Klasická komplikace",
+      note: "U každého pacienta s nově zjištěnou fibrilací síní se rutinně kontroluje TSH k vyloučení tyreotoxikózy.",
+      heartRate: 132
+    }
+  ],
+  quiz: [
+    {
+      question: "Jaký je imunopatologický mechanismus vzniku Graves-Basedowovy choroby?",
+      options: [
+        "T-lymfocyty ničí folikuly štítné žlázy",
+        "Stimulační protilátky aktivují TSH receptor",
+        "Ukládání amyloidu v cévách štítné žlázy",
+        "Nedostatek jodu blokuje syntézu tyroxinu"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. To je mechanismus Hashimotovy tyreoiditidy (hypotyreózy).",
+        "Správně! Protilátky TRAK napodobují účinek TSH a trvale stimulují štítnou žlázu i mimo zpětnou vazbu.",
+        "Nesprávně. Amyloidóza způsobuje spíše hypotyreózu.",
+        "Nesprávně. Deficit jodu nevede k Gravesově nemoci."
+      ]
+    },
+    {
+      question: "Kterou supraventrikulární arytmii vyvolává tyreotoxikóza nejčastěji (dvě slova)?",
+      type: "type-in",
+      correct: ["fibrilace síní", "fibrilaci síní", "AFib"],
+      explanation: "Nadbytek T3/T4 zvyšuje citlivost myokardu na katecholaminy a zkracuje refrakterní periodu síní → vysoké riziko AFib."
+    },
+    {
+      question: "Jaký profil TSH a volného T4 (fT4) nalézáme u primární hypertyreózy?",
+      options: [
+        "Nízký TSH a zvýšený fT4",
+        "Vysoký TSH a snížený fT4",
+        "Nízký TSH a snížený fT4",
+        "Normální TSH a snížený fT4"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Nadbytek T4/T3 zpětnovazebně silně tlumí produkci TSH v adenohypofýze.",
+        "Nesprávně. To je primární hypotyreóza.",
+        "Nesprávně. To je centrální hypotyreóza.",
+        "Nesprávně. Neodpovídá hypertyreóze."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-33"], {
+  additionalInfo: `
+    <h4>Primární hyperparatyreóza</h4>
+    <p>Nejčastěji solitární <strong>adenom příštítného tělíska</strong>. Nadbytek PTH zvyšuje resorpci kosti (osteoklasty), zpětné vstřebávání vápníku v ledvinách, vylučování fosfátů a tvorbu kalcitriolu → <strong>↑ Ca²⁺, ↓ P, ↑ PTH</strong>.</p>
+    <p>Klinická mnemotechnika: <em>„stones, bones, groans, psychiatric overtones“</em> (urolitiáza, kostní bolest/fraktury, zácpa/vředy, deprese/zmatenost).</p>
+  `,
+  quiz: [
+    {
+      question: "Jaký typický biochemický nález v séru potvrzuje primární hyperparatyreózu?",
+      options: [
+        "Hypokalcémie, hyperfosfatémie a nízký PTH",
+        "Hyperkalcémie, hypofosfatémie a vysoký PTH",
+        "Hyperkalcémie a zcela potlačený PTH",
+        "Hypokalcémie a výrazná hyperkalémie"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. To odpovídá hypoparatyreóze.",
+        "Správně! Autonomní nadprodukce PTH zvyšuje vápník a snižuje fosfáty inhibicí jejich zpětné resorpce v proximálním tubulu.",
+        "Nesprávně. Hyperkalcémie s potlačeným PTH svědčí spíše pro malignitu (PTHrP) nebo předávkování vitaminem D.",
+        "Nesprávně. Neodpovídá poruše PTH."
+      ]
+    },
+    {
+      question: "Jaký je nejčastější anatomický podklad primární hyperparatyreózy?",
+      type: "type-in",
+      correct: ["adenom", "adenom příštítného tělíska"],
+      explanation: "Přibližně 80–85 % případů primární hyperparatyreózy je způsobeno jediným benigním adenomem příštítného tělíska."
+    },
+    {
+      question: "Jak ovlivňuje závažná hyperkalcémie délku intervalu QT na EKG?",
+      options: [
+        "Výrazně prodlužuje interval QT",
+        "Zkracuje interval QT",
+        "Způsobuje pilovité vlny F",
+        "Zcela odstraňuje všechny vlny P"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. QT prodlužuje hypokalcémie, hypokalémie a hypomagnezémie.",
+        "Správně! Vyšší hladina vápníku urychluje repolarizaci, což zkracuje úsek ST a interval QT.",
+        "Nesprávně. Pilovité vlny jsou znakem flutteru síní.",
+        "Nesprávně. Absence P vln je znakem fibrilace síní."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-34"], {
+  additionalInfo: `
+    <h4>Cushingův syndrom vs. Cushingova nemoc</h4>
+    <ul>
+      <li><strong>Cushingův syndrom:</strong> obecně jakýkoli chronický nadbytek glukokortikoidů (nejčastěji <strong>iatrogenní</strong> podávání kortikoidů!).</li>
+      <li><strong>Cushingova nemoc:</strong> konkrétní ACTH-dependentní forma způsobená <strong>adenomem hypofýzy produkujícím ACTH</strong>.</li>
+    </ul>
+    <p>Projevy: centrální obezita, měsíčkovitý obličej, fialové strie, hypertenze, steroidní diabetes, osteoporóza, proximální myopatie a snadná tvorba modřin.</p>
+  `,
+  quiz: [
+    {
+      question: "Co je celkově nejčastější příčinou Cushingova syndromu v běžné klinické praxi?",
+      options: [
+        "Dlouhodobé podávání kortikoidů (iatrogenní)",
+        "Ektoplazmatická sekrece ACTH plicním nádorem",
+        "Oboustranný feochromocytom nadledvin",
+        "Autoimunitní zánět celé kůry nadledvin"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Exogenní léčba glukokortikoidy (např. u revmatických či plicních nemocí) je zdaleka nejčastější příčinou.",
+        "Nesprávně. Ektopický ACTH je vzácnější endogenní příčina.",
+        "Nesprávně. Feochromocytom produkuje katecholaminy, ne kortizol.",
+        "Nesprávně. To způsobuje Addisonovu chorobu (deficit)."
+      ]
+    },
+    {
+      question: "Jaký hlavní příznak na kůži břicha vzniká při hyperkortizolismu v důsledku katabolismu kolagenu?",
+      type: "type-in",
+      correct: ["strie", "fialové strie", "lividní strie"],
+      explanation: "Široké lividní (purpurové) strie vznikají ztenčením kůže a prosvítáním podkožních cév vlivem nadbytku kortizolu."
+    },
+    {
+      question: "Co přesně označuje pojem „Cushingova nemoc“ na rozdíl od obecného Cushingova syndromu?",
+      options: [
+        "Adenom kůry nadledvin tvořící kortizol",
+        "Adenom hypofýzy produkující ACTH",
+        "Deficit aldosteronu s hyperkalémií",
+        "Vrozenou absenci nadledvin u novorozence"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. To je ACTH-independentní forma Cushingova syndromu.",
+        "Správně! Cushingova nemoc je vyhrazený název pro centrální (hypofyzární) nadprodukci ACTH.",
+        "Nesprávně. To je deficit mineralokortikoidů.",
+        "Nesprávně. To neodpovídá Cushingově nemoci."
+      ]
+    }
+  ]
+});
+
+// --- WAVE 3C: SPECIAL_2 (spec-2-35 až spec-2-50) ---
+Object.assign(SPECIAL_2_DETAILS["spec-2-35"], {
+  additionalInfo: `
+    <h4>Primární hyperaldosteronismus (Connův syndrom)</h4>
+    <p>Nejčastěji bilaterální hyperplazie nebo jednostranný adenom zona glomerulosa kůry nadledvin. <strong>Laboratorní obraz:</strong> ↑ aldosteron, <strong>↓ (potlačený) renin</strong> → vysoký poměr ARR, <strong>hypokalémie + metabolická alkalóza</strong> a rezistentní hypertenze.</p>
+  `,
+  ekgDemos: [
+    {
+      rhythmId: "hypokalemia",
+      caption: "Hypokalémie u Connova syndromu",
+      badge: "Oploštění T + vlna U",
+      note: "Ztráty K⁺ v distálním nefronu působí svalovou slabost a charakteristické změny na EKG se zvýšeným rizikem arytmií.",
+      heartRate: 78
+    }
+  ],
+  quiz: [
+    {
+      question: "Jaký je typický vztah aldosteronu a reninu u primárního hyperaldosteronismu (Connova syndromu)?",
+      options: [
+        "Nízký aldosteron a vysoký renin",
+        "Vysoký aldosteron a potlačený renin",
+        "Vysoký aldosteron a vysoký renin",
+        "Nízký aldosteron a nízký renin"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. To odpovídá spíše Addisonově chorobě.",
+        "Správně! Autonomní nadprodukce aldosteronu zadržuje Na⁺ a vodu, což zpětnovazebně silně tlumí sekreci reninu.",
+        "Nesprávně. Vysoký renin i aldosteron provázejí sekundární hyperaldosteronismus (např. stenózu a. renalis, cirhózu).",
+        "Nesprávně. To neodpovídá Connovu syndromu."
+      ]
+    },
+    {
+      question: "Která změna acidobazické rovnováhy typicky provází nadbytek aldosteronu?",
+      type: "type-in",
+      correct: ["metabolická alkalóza", "alkalóza"],
+      explanation: "Aldosteron stimuluje sekreci H⁺ a K⁺ v interkalárních buňkách sběrného kanálku, čímž vzniká metabolická alkalóza a hypokalémie."
+    },
+    {
+      question: "Jaká změna na EKG může upozornit na závažnou hypokalémii u Connova syndromu?",
+      ekgConfig: { rhythmType: "hypokalemia", heartRate: 76, voltageScaling: 1.0, hasArtifacts: false },
+      options: [
+        "Oploštěná vlna T a výrazná vlna U",
+        "Vysoké symetrické špičaté vlny T",
+        "Výrazné zkrácení intervalu QT",
+        "Konvexní elevace ST ve V1–V4"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Hypokalémie zpomaluje repolarizaci a vyvolává oploštění/inverzi T vln s prominentní vlnou U.",
+        "Nesprávně. Špičaté vlny T značí hyperkalémii.",
+        "Nesprávně. Zkrácení QT je znakem hyperkalcémie.",
+        "Nesprávně. Elevace ST odpovídají STEMI."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-36"], {
+  additionalInfo: `
+    <h4>Dělení ileu (střevní neprůchodnosti)</h4>
+    <ul>
+      <li><strong>Mechanický (obstrukční / strangulační):</strong> srůsty (nejčastější v tenkém střevě), nádor (nejčastější v tlustém střevě), kýla, volvulus. U <strong>strangulace</strong> je přerušeno i cévní zásobení → rychlá ischemie a nekróza!</li>
+      <li><strong>Funkční (paralytický / spastický):</strong> zástava peristaltiky bez překážky (po operaci, peritonitida, hypokalémie, ischemie).</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Co je celkově nejčastější příčinou mechanického ileu tenkého střeva u dospělých?",
+      options: [
+        "Pooperační srůsty (adheze)",
+        "Vrozená atrézie duodena",
+        "Akutní hemoroidální krvácení",
+        "Izolovaná celiakie"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Intraabdominální adheze po předchozích operacích tvoří většinu mechanických uzávěrů tenkého střeva.",
+        "Nesprávně. Vrozená atrézie se projeví hned po porodu.",
+        "Nesprávně. Hemoroidy nezpůsobují ileus tenkého střeva.",
+        "Nesprávně. Celiakie způsobuje malabsorpci, nikoli mechanický ileus."
+      ]
+    },
+    {
+      question: "Jak se označuje nebezpečný typ mechanického ileu, při kterém je kromě průsvitu střeva uzavřeno i cévní zásobení mezenteria?",
+      type: "type-in",
+      correct: ["strangulační", "strangulační ileus", "strangulace"],
+      explanation: "Strangulační ileus rychle vede k žilní stáze, ischemii, nekróze a perforaci střevní stěny — vyžaduje urgentní chirurgický zásah."
+    },
+    {
+      question: "Který poslechový nález na břiše je charakteristický pro rozvinutý paralytický ileus?",
+      options: [
+        "Bouřlivá kovově zvučná peristaltika",
+        "Úplné mrtvé ticho bez šelestů",
+        "Hlasitý systolický šelest nad aortou",
+        "Pravidelný pískot při každém nádechu"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Kovově zvučná („šplíchavá“) peristaltika je typická pro časný mechanický ileus.",
+        "Správně! U paralytického ileu ustává koordinovaná svalová aktivita střeva, proto je břicho tiché.",
+        "Nesprávně. Nejde o znak paralytického ileu.",
+        "Nesprávně. Jde o respirační fenomen."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-37"], {
+  additionalInfo: `
+    <h4>MEN syndromy a Zollinger-Ellisonův syndrom</h4>
+    <ul>
+      <li><strong>MEN 1 (3× P):</strong> <em>Parathyroid</em> (hyperparatyreóza), <em>Pituitary</em> (adenom hypofýzy), <em>Pancreas</em> (gastrinom/inzulinom).</li>
+      <li><strong>MEN 2A:</strong> medulární karcinom štítné žlázy (MTC), <strong>feochromocytom</strong>, hyperparatyreóza (mutace <strong>RET</strong>).</li>
+      <li><strong>Zollinger-Ellisonův syndrom:</strong> nádor produkující <strong>gastrin (gastrinom)</strong> → masivní sekrece HCl, mnohočetné refrakterní vředy a průjmy.</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Která klasická triáda příznaků doprovází záchvat u pacienta s feochromocytomem?",
+      options: [
+        "Bolest hlavy, palpitace a pocení",
+        "Horečka, ikterus a bolest v podžebří",
+        "Otoky, hypotenze a oligurie",
+        "Zácpa, zimomřivost a bradykardie"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Náhlé vyplavení katecholaminů vyvolává paroxysmální hypertenzi s bolestí hlavy, bušením srdce a profuzním pocením.",
+        "Nesprávně. To je Charcotova triáda cholangoitidy.",
+        "Nesprávně. Neodpovídá feochromocytomu.",
+        "Nesprávně. To odpovídá hypotyreóze."
+      ]
+    },
+    {
+      question: "Nadprodukce kterého hormonu způsobuje mnohočetné refrakterní žaludeční a duodenální vředy u Zollinger-Ellisonova syndromu?",
+      type: "type-in",
+      correct: ["gastrin", "gastrinu"],
+      explanation: "Gastrinom (neuroendokrinní nádor pankreatu nebo duodena) autonomně sekretuje gastrin a vede k extrémní hypersekreci HCl."
+    },
+    {
+      question: "Proč je při předoperační přípravě feochromocytomu nezbytné nasadit nejprve α-blokátor a až poté β-blokátor?",
+      options: [
+        "Samotný β-blokátor vede k neoponované α-vazokonstrikci",
+        "α-blokátor zabraňuje okamžitému vzniku diabetu",
+        "β-blokátory zcela blokují syntézu adrenalinu v dřeni",
+        "Současné podání obou léků vyvolává teoretickou anafylaxi"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Zablokování vazodilatačních β₂-receptorů bez předchozí α-blokády by vyvolalo extrémní hypertenzní krizi z neoponované α₁-vazokonstrikce.",
+        "Nesprávně. Není to důvod pořadí léčby.",
+        "Nesprávně. Syntézu blokují jiné látky (metyrosin).",
+        "Nesprávně. Nejde o anafylaxi."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-38"], {
+  additionalInfo: `
+    <h4>Patofyziologie epileptického záchvatu</h4>
+    <p>Záchvat vzniká v důsledku <strong>náhlé, nadměrné a synchronizované elektrické aktivity</strong> neuronální sítě — nerovnováha mezi zvýšenou excitací (<strong>glutamát</strong>, Na⁺/Ca²⁺ kanály) a oslabenou inhibicí (<strong>GABA</strong>, Cl⁻ kanály). Rozlišujeme záchvaty <strong>fokální</strong> (jedna hemisféra) a <strong>generalizované</strong> (současně obě hemisféry).</p>
+  `,
+  quiz: [
+    {
+      question: "Jaká nerovnováha neurotransmiterů stojí v základě vzniku epileptického výboje?",
+      options: [
+        "Převaha glutamátu nad tlumivou GABA",
+        "Úplná absence sodíku v mozkomíšním moku",
+        "Nadbytek serotoninu při nedostatku kyslíku",
+        "Zánik všech acetylcholinových receptorů"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Nadbytek excitačního glutamátu a oslabení inhibiční GABA vyvolávají paroxysmální depolarizační posuny.",
+        "Nesprávně. Nízký sodík sice může záchvat vyvolat, ale nejde o základní neurotransmiterovou rovnováhu.",
+        "Nesprávně. Neodpovídá základnímu mechanismu epilepsie.",
+        "Nesprávně. To není příčinou epileptických výbojů."
+      ]
+    },
+    {
+      question: "Jak se označuje život ohrožující stav trvajícího epileptického záchvatu (nad 5 minut) nebo opakovaných záchvatů bez nabytí vědomí (dvě slova)?",
+      type: "type-in",
+      correct: ["status epilepticus"],
+      explanation: "Status epilepticus vyžaduje okamžité přerušení benzodiazepiny i.v., protože rychle vede k excitotoxickému poškození mozku, acidóze a rhabdomyolýze."
+    },
+    {
+      question: "Které funkční vyšetření je zásadní pro zachycení epileptiformní aktivity mozkové kůry?",
+      options: [
+        "Elektroencefalografie (EEG)",
+        "Transtorakální echokardiografie",
+        "Elektromyografie periferních nervů",
+        "Denzitometrie bederní páteře"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! EEG zachycuje hroty, ostré vlny a komplexy hrot–vlna typické pro epileptické sítě.",
+        "Nesprávně. Echo vyšetřuje srdce.",
+        "Nesprávně. EMG vyšetřuje svaly a periferní nervy.",
+        "Nesprávně. DXA měří hustotu kostí."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-39"], {
+  additionalInfo: `
+    <h4>Tři hlavní typy edému mozku</h4>
+    <ul>
+      <li><strong>Cytotoxický (intracelulární):</strong> selhání Na⁺/K⁺-ATPázy (<strong>ischemie, hypoxie</strong>) → voda vstupuje dovnitř buněk (glií/neuronů). Hematoencefalická bariéra je zpočátku zachována.</li>
+      <li><strong>Vazogenní (extracelulární):</strong> porucha hematoencefalické bariéry (<strong>nádor, absces, trauma, zánět</strong>) → únik plazmy a proteinů do bílé hmoty.</li>
+      <li><strong>Intersticiální (periventrikulární):</strong> přetlak likvoru u obstrukčního <strong>hydrocefalu</strong>.</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Který typ edému mozku dominuje v prvních hodinách po akutní ischemické CMP v důsledku selhání Na⁺/K⁺-ATPázy?",
+      options: [
+        "Cytotoxický edém",
+        "Vazogenní edém",
+        "Intersticiální edém",
+        "Lymfatický edém"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Deficit ATP zastaví iontové pumpy → Na⁺ a voda se hromadí přímo uvnitř neuronů a astrocytů.",
+        "Nesprávně. Vazogenní edém je typický pro tumory a abscesy (porucha BBB).",
+        "Nesprávně. Intersticiální edém provází obstrukční hydrocefalus.",
+        "Nesprávně. Nejde o hlavní typ mozkového edému."
+      ]
+    },
+    {
+      question: "Jaký typ mozkového edému je nejtypičtější pro mozkový nádor nebo absces s poruchou hematoencefalické bariéry?",
+      type: "type-in",
+      correct: ["vazogenní", "vazogenní edém"],
+      explanation: "Porušená hematoencefalická bariéra propouští plazmatické proteiny a vodu do extracelulárního prostoru; dobře reaguje na kortikoidy."
+    },
+    {
+      question: "Které osmoticky aktivní diuretikum se akutně používá k rychlému snížení intrakraniálního tlaku při edému mozku?",
+      options: [
+        "Manitol",
+        "Inzulín",
+        "Metformin",
+        "Warfarin"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Manitol (nebo hypertonický NaCl) vytváří osmotický gradient a přesouvá vodu z mozkového intersticia zpět do cév.",
+        "Nesprávně. Inzulín snižuje glykémii.",
+        "Nesprávně. Metformin je perorální antidiabetikum.",
+        "Nesprávně. Warfarin je antikoagulans."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-40"], {
+  additionalInfo: `
+    <h4>Diabetes mellitus 1. typu vs. 2. typu</h4>
+    <ul>
+      <li><strong>DM 1. typu:</strong> autoimunitní destrukce β-buněk pankreatu (protilátky anti-GAD, anti-IA2, anti-ZnT8) → <strong>absolutní deficit inzulínu</strong>, riziko ketoacidózy (DKA), nízký C-peptid.</li>
+      <li><strong>DM 2. typu:</strong> kombinace <strong>inzulínové rezistence</strong> (játra, sval, tuk) a postupného vyčerpávání sekrece β-buněk; silná vazba na obezitu a metabolický syndrom.</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Který laboratorní parametr nejlépe odráží vlastní endogenní sekreci inzulínu z β-buněk pankreatu?",
+      type: "type-in",
+      correct: ["C-peptid", "C peptid"],
+      explanation: "C-peptid se štěpí z proinzulínu v ekvimolárním množství s inzulínem, ale není ovlivněn podaným exogenním inzulínem."
+    },
+    {
+      question: "Co je primární patofyziologickou příčinou rozvoje diabetu mellitu 1. typu?",
+      options: [
+        "Těžká periferní rezistence svalů na glukagon",
+        "Autoimunitní destrukce β-buněk Langerhansových ostrůvků",
+        "Chronická nadprodukce somatostatinu v žaludku",
+        "Zvýšená citlivost tukové tkáně k inzulínu"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Nejde o hlavní mechanismus DM1.",
+        "Správně! T-buněčně zprostředkovaná autoimunita (anti-GAD, anti-IA2) vede k absolutnímu nedostatku inzulínu.",
+        "Nesprávně. Somatostatin ze žaludku neničí β-buňky.",
+        "Nesprávně. Tuková tkáň je při DM2 spíše rezistentní."
+      ]
+    },
+    {
+      question: "Která hodnota glykovaného hemoglobinu (HbA₁c) v jednotkách IFCC odpovídá diagnostickému prahu pro diabetes mellitus?",
+      options: [
+        "≥ 28 mmol/mol",
+        "≥ 38 mmol/mol",
+        "≥ 48 mmol/mol",
+        "≥ 88 mmol/mol"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. 28 mmol/mol je hluboko v normě.",
+        "Nesprávně. 38 mmol/mol je normální hodnota (prediabetes je 39–47 mmol/mol).",
+        "Správně! Hranice diabetu je HbA₁c ≥ 48 mmol/mol (6,5 % podle DCCT).",
+        "Nesprávně. 88 mmol/mol už svědčí pro velmi špatnou kompenzaci."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-41"], {
+  additionalInfo: `
+    <h4>DKA (ketoacidóza) vs. HHS (hyperosmolární syndrom)</h4>
+    <ul>
+      <li><strong>DKA (častěji DM1):</strong> absolutní deficit inzulínu → lipolýza a ketogeneze → <strong>metabolická acidóza se zvýšeným anion gapem</strong> (pH &lt; 7,3), Kussmaulovo dýchání, acetonový zápach.</li>
+      <li><strong>HHS (častěji starší DM2):</strong> minimální zbytkový inzulín brání ketóze, ale nebrání extrémní <strong>hyperglykémii (&gt; 33 mmol/l)</strong> a těžké dehydrataci / hyperosmolalitě (&gt; 320 mOsm/kg).</li>
+    </ul>
+  `,
+  ekgDemos: [
+    {
+      rhythmId: "hyperkalemia",
+      caption: "Pseudohyperkalémie/shift K⁺ při DKA",
+      badge: "Pozor na léčbu inzulínem!",
+      note: "Acidóza a nedostatek inzulínu přesouvají K⁺ ven z buněk (sérum bývá vysoké), i když je celkový tělesný K⁺ snížený. Inzulín K⁺ rychle vrátí do buněk!",
+      heartRate: 106
+    }
+  ],
+  quiz: [
+    {
+      question: "Proč při léčbě diabetické ketoacidózy (DKA) inzulínem hrozí nebezpečná hypokalémie, přestože vstupní hladina K⁺ v séru může být zvýšená?",
+      ekgConfig: { rhythmType: "hyperkalemia", heartRate: 108, voltageScaling: 1.0, hasArtifacts: false },
+      options: [
+        "Inzulín a úprava acidózy ženou K⁺ zpět do buněk",
+        "Inzulín přímo rozkládá draslík v krevní plazmě",
+        "Kyslík z infuzí sráží draslík v ledvinách",
+        "Ketolátky se mění na čistý chlorid sodný"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Celková zásoba K⁺ v těle je kvůli osmotické diuréze vyčerpaná; jakmile inzulín přesune K⁺ intracelulárně, sérová hladina prudce klesá.",
+        "Nesprávně. Chemický prvek nelze rozložit.",
+        "Nesprávně. Neexistuje takový mechanismus.",
+        "Nesprávně. To je nesmyslný děj."
+      ]
+    },
+    {
+      question: "Jak se nazývá hluboké, pravidelné a usilovné dýchání kompenzující metabolickou acidózu u diabetické ketoacidózy?",
+      type: "type-in",
+      correct: ["Kussmaulovo", "Kussmaulovo dýchání", "Kussmaul"],
+      explanation: "Kussmaulovo dýchání snižuje PaCO₂ vydechováním oxidu uhličitého a snaží se tak zmírnit pokles pH krve."
+    },
+    {
+      question: "Který rys nejlépe odlišuje hyperosmolární hyperglykemický syndrom (HHS) od DKA?",
+      options: [
+        "Přítomnost masivního množství ketolátek v krvi",
+        "Extrémní hyperglykémie bez významné ketoacidózy",
+        "Nízká osmolalita séra pod 260 mOsm/kg",
+        "Výhradní výskyt u malých dětí s DM1"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Těžká ketoacidóza je znakem DKA.",
+        "Správně! Malé množství zbytkového inzulínu u HHS stačí potlačit ketogenezi, ale nezabrání extrémní glykémii a osmotické dehydrataci.",
+        "Nesprávně. Osmolalita je u HHS výrazně zvýšená (> 320 mOsm/kg).",
+        "Nesprávně. HHS typicky postihuje starší pacienty s DM2."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-42"], {
+  additionalInfo: `
+    <h4>Roztroušená skleróza (RS) – klíčové znaky</h4>
+    <p>Autoimunitní <strong>demyelinizace výhradně v CNS</strong> (oligodendrocyty), diseminovaná v <strong>čase i prostoru</strong>. Typické projevy: retrobulbární optická neuritida (bolest oka + porucha barevného vidění), citlivostní poruchy, slabost, ataxie. V likvoru nacházíme <strong>oligoklonální pásy IgG</strong> (intratékální syntéza).</p>
+  `,
+  quiz: [
+    {
+      question: "Který nález v mozkomíšním moku je nejtypičtější pro roztroušenou sklerózu (RS)?",
+      options: [
+        "Tisíce neutrofilů a velmi nízká glukóza",
+        "Oligoklonální pásy IgG při intratékální syntéze",
+        "Vysoké množství krevního bilirubinu",
+        "Přítomnost gramnegativních diplokoků"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. To je obraz hnisavé bakteriální meningitidy.",
+        "Správně! Izoelektrická fokusace odhaluje oligoklonální pásy IgG přítomné v likvoru, nikoli v séru.",
+        "Nesprávně. Xantochromie/bilirubin značí proběhlé subarachnoidální krvácení.",
+        "Nesprávně. To odpovídá meningokokové meningitidě."
+      ]
+    },
+    {
+      question: "Které gliové buňky tvoří myelin v centrálním nervovém systému a jsou cílem autoimunitního útoku u RS?",
+      type: "type-in",
+      correct: ["oligodendrocyty", "oligodendrocyt"],
+      explanation: "Na rozdíl od periferního nervstva (Schwannovy buňky) zajišťují myelinizaci v CNS oligodendrocyty."
+    },
+    {
+      question: "Proč se při zvýšení tělesné teploty (horká koupel, horečka) u pacientů s RS dočasně zhoršují příznaky (Uhthoffův fenomén)?",
+      options: [
+        "Teplo zhoršuje vedení vzruchu demyelinizovaným axonem",
+        "Zvýšená teplota vyvolává akutní krvácení do mozku",
+        "Dochází k okamžitému zničení mozkových tepen",
+        "Horko spouští úplnou zástavu tvorby likvoru"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Vyšší teplota zkracuje otevření sodíkových kanálů a zvyšuje riziko bloku vedení v poškozených axonech.",
+        "Nesprávně. Nedochází ke krvácení.",
+        "Nesprávně. Nejde o vaskulární destrukci.",
+        "Nesprávně. Tvorba likvoru tímto způsobem nekončí."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-43"], {
+  additionalInfo: `
+    <h4>CMP vs. TIA</h4>
+    <ul>
+      <li><strong>Tranzitorní ischemická ataka (TIA):</strong> přechodný neurologický deficit z fokální ischemie bez průkazu akutního infarktu na zobrazování (obvykle odezní do 1 hodiny). Je to <strong>urgentní varování</strong> před velkou CMP!</li>
+      <li><strong>Zásadní první krok v diagnostice akutní CMP:</strong> nekontrastní <strong>CT mozku</strong> k vyloučení krvácení před podáním trombolýzy.</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Co je nezbytným prvním zobrazovacím vyšetřením u pacienta s podezřením na akutní cévní mozkovou příhodu?",
+      options: [
+        "Nekontrastní CT mozku (vyloučení krvácení)",
+        "RTG lebky ve dvou projekcích",
+        "Ultrazvuk břišních orgánů",
+        "Koronarografie na katetrizačním sále"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Klinicky nelze spolehlivě odlišit ischemii od krvácení; CT okamžitě vyloučí hemoragii před podáním trombolýzy.",
+        "Nesprávně. RTG lebky neukáže parenchym ani krvácení.",
+        "Nesprávně. Není to první krok při CMP.",
+        "Nesprávně. Koronarografie hodnotí srdeční tepny."
+      ]
+    },
+    {
+      question: "Jaká třípísmenná zkratka označuje přechodný neurologický deficit z mozkové ischemie bez trvalého infarktu tkáně?",
+      type: "type-in",
+      correct: ["TIA"],
+      explanation: "TIA (tranzitorní ischemická ataka) vyžaduje stejně urgentní vyšetření příčiny (karotidy, AFib) jako dokonaná CMP."
+    },
+    {
+      question: "Jaký je hlavní podíl ischemických oproti hemoragickým CMP v dospělé populaci?",
+      options: [
+        "Přibližně 80–85 % je ischemických",
+        "Přibližně 90 % je hemoragických",
+        "Přesně polovina na polovinu",
+        "Ischemické tvoří méně než 10 %"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Většina CMP (~80–85 %) je ischemických, zbývajících ~15–20 % tvoří krvácení (ICH a SAK).",
+        "Nesprávně. Hemoragické tvoří menší část.",
+        "Nesprávně. Nejsou rozděleny rovným dílem.",
+        "Nesprávně. Ischemické výrazně převažují."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-44"], {
+  additionalInfo: `
+    <h4>Centrální vs. Periferní paréza (horní vs. dolní motoneuron)</h4>
+    <ul>
+      <li><strong>Centrální (horní motoneuron):</strong> hypertonie (<strong>spasticita</strong>), <strong>hyperreflexie</strong>, přítomné pyramidové jevy (<strong>Babinski +</strong>), bez fascikulací a časných atrofií.</li>
+      <li><strong>Periferní (dolní motoneuron):</strong> hypotonie (<strong>chabá paréza</strong>), <strong>hypo-/areflexie</strong>, časné výrazné <strong>atrofie</strong> a <strong>fascikulace</strong>, Babinski negativní.</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Který soubor nálezů jednoznačně svědčí pro lézi dolního (periferního) motoneuronu?",
+      options: [
+        "Spasticita, hyperreflexie a Babinski pozitivní",
+        "Chabá paréza, areflexie, atrofie a fascikulace",
+        "Rigidita typu ozubeného kola a klidový třes",
+        "Intenční třes a výrazná ataxie při chůzi"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. To je obraz centrální léze (horního motoneuronu).",
+        "Správně! Ztráta přímé inervace svalu ruší míšní reflexy, snižuje tonus a způsobuje denervační atrofii s fascikulacemi.",
+        "Nesprávně. To odpovídá parkinsonskému syndromu.",
+        "Nesprávně. To je mozečkový syndrom."
+      ]
+    },
+    {
+      question: "Jak se jmenuje nejznámější patologický pyramidový reflex na plosce nohy svědčící pro centrální parézu (extenze palce)?",
+      type: "type-in",
+      correct: ["Babinski", "Babinského", "Babinského příznak"],
+      explanation: "Pozitivní Babinského reflex (dorzální flexe palce a roztažení prstů) je znakem poškození kortikospinální dráhy."
+    },
+    {
+      question: "Proč u centrální (supranukleární) parézy nevznikají časné výrazné svalové atrofie?",
+      options: [
+        "Sval zůstává troficky řízen intaktním dolním motoneuronem",
+        "Centrální nervový systém produkuje dvojnásobek inzulínu",
+        "Poškození kůry zvyšuje přívod krve do všech svalů",
+        "Spastické svaly ztrácejí veškerá nervová zakončení"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Intaktní alfa-motoneuron v předním rohu míšním udržuje základní trofiku svalu (časem vzniká jen lehká atrofie z nečinnosti).",
+        "Nesprávně. Nejde o hormonální efekt.",
+        "Nesprávně. Není příčinou zachované svalové hmoty.",
+        "Nesprávně. Nervová zakončení zůstávají zachována."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-45"], {
+  additionalInfo: `
+    <h4>Sympatikus vs. Parasympatikus – rychlý přehled</h4>
+    <p><strong>Sympatikus (fight or flight):</strong> mydriáza, tachykardie, bronchodilatace, útlum peristaltiky, glykogenolýza. <strong>Parasympatikus (rest and digest):</strong> mióza, bradykardie, bronchokonstrikce, zvýšená peristaltika a sekrece žláz.</p>
+    <p><strong>Hornerův syndrom</strong> (léze krčního sympatiku): <em>ptóza, mióza, enoftalmus/anhidróza</em>.</p>
+  `,
+  quiz: [
+    {
+      question: "Která klasická trojice očních příznaků charakterizuje Hornerův syndrom při lézi sympatiku?",
+      options: [
+        "Mydriáza, exoftalmus a tachykardie",
+        "Ptóza, mióza a anhidróza obličeje",
+        "Diplopie, strabismus a fotofobie",
+        "Nystagmus, katarakta a blefarospasmus"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. To spíše odpovídá hypertyreóze nebo aktivaci sympatiku.",
+        "Správně! Výpadek sympatické inervace způsobí pokles víčka (ptózu), zúžení zornice (miózu) a poruchu pocení stejnostranné poloviny obličeje.",
+        "Nesprávně. Neodpovídá Hornerovu syndromu.",
+        "Nesprávně. Neodpovídá Hornerovu syndromu."
+      ]
+    },
+    {
+      question: "Který hlavní mediátor uvolňují postgangliová vlákna parasympatiku na cílových orgánech?",
+      type: "type-in",
+      correct: ["acetylcholin", "ACh"],
+      explanation: "Acetylcholin působí přes muskarinové receptory (M) a vyvolává např. bradykardii, bronchokonstrikci a zvýšenou motilitu GIT."
+    },
+    {
+      question: "Co je nejčastějším důsledkem těžké diabetické autonomní neuropatie v kardiovaskulárním systému?",
+      options: [
+        "Klidová tachykardie a ortostatická hypotenze",
+        "Izolovaná plicní hypertenze bez příčiny",
+        "Náhlý vznik arteriálního aneurysmatu",
+        "Výrazný vzestup ejekční frakce nad 85 %"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Časná ztráta vagové kontroly zvyšuje klidový tep a porucha sympatické vazokonstrikce vyvolává ortostatickou hypotenzi.",
+        "Nesprávně. Není typickým důsledkem neuropatie.",
+        "Nesprávně. Aneurysma nesouvisí s autonomní neuropatií.",
+        "Nesprávně. EF není takto ovlivněna."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-46"], {
+  additionalInfo: `
+    <h4>Osteoartróza – degenerativní kloubní onemocnění</h4>
+    <p>Nerovnováha mezi mechanickou zátěží a regenerací kloubní chrupavky → degradace proteoglykanů a kolagenu II → <strong>zúžení kloubní štěrbiny</strong>, <strong>subchondrální skleróza</strong>, kostní cysty a <strong>osteofyty</strong>. Na rozdíl od revmatoidní artritidy je ranní ztuhlost krátká (&lt; 30 min) a bolest je <strong>námahová</strong> (v klidu ustupuje).</p>
+  `,
+  quiz: [
+    {
+      question: "Který soubor RTG znaků je klasicky přítomen u pokročilé osteoartrózy?",
+      options: [
+        "Symetrické eroze a periartikulární osteoporóza",
+        "Zúžení štěrbiny, skleróza, cysty a osteofyty",
+        "Úplná kalcifikace celé dlouhé kosti",
+        "Náhlá resorpce všech obratlových těl"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Eroze a periartikulární osteoporóza patří k revmatoidní artritidě.",
+        "Správně! Klasická čtveřice degenerativních změn odráží úbytek chrupavky a přestavbu okolní kosti.",
+        "Nesprávně. Není znakem artrózy.",
+        "Nesprávně. Neodpovídá osteoartróze."
+      ]
+    },
+    {
+      question: "Jak se nazývají okrajové kostní výrůstky vznikající v důsledku přestavby kloubu u osteoartrózy?",
+      type: "type-in",
+      correct: ["osteofyty", "osteofyt"],
+      explanation: "Osteofyty zvětšují zatíženou plochu kloubu, ale zároveň omezují jeho hybnost a mohou dráždit okolní měkké tkáně."
+    },
+    {
+      question: "Jaká charakteristika bolesti a ranní ztuhlosti pomáhá odlišit artrózu od zánětlivé revmatoidní artritidy?",
+      options: [
+        "Ranní ztuhlost do 30 min a zátěžová bolest",
+        "Ranní ztuhlost nad 2 hodiny a noční bolest",
+        "Vysoká horečka se symetrickým otokem prstů",
+        "Výrazné zlepšení bolesti při běhu"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Mechanická (námahová) bolest a krátká startovací ztuhlost do 30 minut jsou typické pro degenerativní artrózu.",
+        "Nesprávně. Dlouhá ranní ztuhlost a klidová/noční bolest svědčí pro zánět (RA).",
+        "Nesprávně. Systémové příznaky k prosté artróze nepatří.",
+        "Nesprávně. Velká zátěž bolest u artrózy naopak zhoršuje."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-47"], {
+  additionalInfo: `
+    <h4>Akutní selhání jater (ALF)</h4>
+    <p>Rychlá nekróza hepatocytů u pacienta <strong>bez předchozí cirhózy</strong> definovaná kombinací <strong>koagulopatie (INR ≥ 1,5)</strong> a <strong>jaterní encefalopatie</strong>. Nejčastější polékovou příčinou je předávkování <strong>paracetamolem</strong> (toxický metabolit NAPQI vyčerpává glutathion; antidotum: <strong>N-acetylcystein</strong>).</p>
+  `,
+  quiz: [
+    {
+      question: "Které specifické antidotum doplňuje zásoby glutathionu při otravě paracetamolem?",
+      type: "type-in",
+      correct: ["N-acetylcystein", "NAC", "acetylcystein"],
+      explanation: "N-acetylcystein neutralizuje toxický metabolit paracetamolu NAPQI a brání rozsáhlé centrilobulární nekróze jater."
+    },
+    {
+      question: "Které dvě klíčové podmínky definují syndrom akutního selhání jater (ALF) u pacienta bez předchozí cirhózy?",
+      options: [
+        "Elevace ALT a zvýšený cholesterol",
+        "Koagulopatie (INR ≥ 1,5) a encefalopatie",
+        "Těžká hyperglykémie a leukocytóza",
+        "Pouze izolovaný ikterus bez poruchy vědomí"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Vysoká ALT sama o sobě ukazuje jen na nekrózu, ne na funkční selhání.",
+        "Správně! Selhání syntézy faktorů (INR ≥ 1,5) a detoxikace (encefalopatie) definují život ohrožující ALF.",
+        "Nesprávně. Při selhání jater hrozí naopak hypoglykémie.",
+        "Nesprávně. Bez encefalopatie jde o akutní poškození jater, nikoli plně rozvinuté ALF."
+      ]
+    },
+    {
+      question: "Proč u těžkého akutního selhání jater hrozí smrt na edém mozku?",
+      options: [
+        "Amoniak se v astrocytech mění na osmotický glutamin",
+        "Játra začnou produkovat nadbytek antidiuretického hormonu",
+        "Krevní tlak v hlavě klesá pod 20 mmHg",
+        "Dochází k rychlému uzavření obou karotid"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Akutní vzestup amoniaku vede k otoku astrocytů, rychlému růstu intrakraniálního tlaku a riziku herniace.",
+        "Nesprávně. ADH produkují neurony v hypotalamu.",
+        "Nesprávně. Nejde o primární příčinu edému mozku u ALF.",
+        "Nesprávně. Karotidy se u ALF neuzavírají."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-48"], {
+  additionalInfo: `
+    <h4>Hypoparatyreóza a hypokalcemická tetanie</h4>
+    <p>Nejčastější příčinou je <strong>iatrogenní poškození/odstranění příštítných tělísek po operaci štítné žlázy</strong>. Obraz: <strong>↓ PTH, ↓ Ca²⁺, ↑ P</strong>, neuromuskulární dráždivost (parestezie, <strong>Chvostkův</strong> a <strong>Trousseauův příznak</strong>, laryngospasmus) a <strong>prodloužení intervalu QT</strong> na EKG.</p>
+  `,
+  ekgDemos: [
+    {
+      rhythmId: "qt_prolongation",
+      caption: "Prodloužení QT intervalu u hypokalcémie",
+      badge: "Hypoparatyreóza",
+      note: "Nízká hladina ionizovaného vápníku prodlužuje fázi 2 (plateau) akčního potenciálu, a tím prodlužuje úsek ST i interval QT.",
+      heartRate: 68
+    }
+  ],
+  quiz: [
+    {
+      question: "Co je nejčastější příčinou získané hypoparatyreózy v dospělosti?",
+      options: [
+        "Poškození tělísek při operaci štítné žlázy",
+        "Dlouhodobý nadbytek vitaminu D v potravě",
+        "Chronická arteriální hypertenze",
+        "Vysoký příjem mléčných výrobků"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Tyreoidektomie je nejčastější příčinou přechodné či trvalé hypoparatyreózy.",
+        "Nesprávně. Nadbytek vitaminu D vede k hyperkalcémii.",
+        "Nesprávně. Nemá souvislost s hypoparatyreózou.",
+        "Nesprávně. Příjem vápníku nezpůsobuje hypoparatyreózu."
+      ]
+    },
+    {
+      question: "Jaký hlavní příznak na obličeji vyvoláme poklepem na n. facialis před uchem při latentní hypokalcemické tetanii?",
+      type: "type-in",
+      correct: ["Chvostkův", "Chvostkův příznak", "Chvostek"],
+      explanation: "Chvostkův příznak (záškub mimických svalů) odráží zvýšenou nervosvalovou dráždivost způsobenou sníženým ionizovaným vápníkem."
+    },
+    {
+      question: "Jakou změnu vidíme na EKG při výrazné hypokalcémii?",
+      ekgConfig: { rhythmType: "qt_prolongation", heartRate: 66, voltageScaling: 1.0, hasArtifacts: false },
+      options: [
+        "Prodloužení intervalu QT (delší úsek ST)",
+        "Výrazné zkrácení intervalu QT",
+        "Pilovité síňové vlny F v poměru 3:1",
+        "Hluboké patologické Q vlny ve V1–V4"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Hypokalcémie prodlužuje plateau fázi repolarizace a riziko polymorfních komorových arytmií.",
+        "Nesprávně. Zkrácení QT vyvolává hyperkalcémie.",
+        "Nesprávně. To je flutter síní.",
+        "Nesprávně. Patologické Q svědčí pro jizvu po infarktu."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-49"], {
+  additionalInfo: `
+    <h4>Přehled virových hepatitid (A–E)</h4>
+    <ul>
+      <li><strong>HAV a HEV:</strong> fekálně-orální přenos, obvykle <strong>akutní</strong> bez přechodu do chronicity (HEV je nebezpečná u těhotných!).</li>
+      <li><strong>HBV, HCV, HDV:</strong> parenterální/sexuální přenos, riziko přechodu do <strong>chronické hepatitidy, cirhózy a hepatocelulárního karcinomu (HCC)</strong>.</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Které dva typy virových hepatitid se přenášejí fekálně-orální cestou a typicky nepřecházejí do chronicity?",
+      options: [
+        "Hepatitida B a C",
+        "Hepatitida A a E",
+        "Hepatitida B a D",
+        "Hepatitida C a D"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. HBV i HCV jsou krví přenosné s vysokým rizikem chronicity (hlavně HCV).",
+        "Správně! HAV a HEV se přenášejí kontaminovanou vodou či potravou a probíhají většinou akutně.",
+        "Nesprávně. HBV i HDV se přenášejí parenterálně.",
+        "Nesprávně. HCV i HDV jsou chronické krví přenosné viry."
+      ]
+    },
+    {
+      question: "Který typ hepatitidy vyžaduje pro svou replikaci současnou přítomnost viru hepatitidy B (HBV)?",
+      type: "type-in",
+      correct: ["HDV", "hepatitida D", "delta", "D"],
+      explanation: "Virus hepatitidy D (delta) je defektní RNA virus, který potřebuje obalový antigen HBsAg viru HBV."
+    },
+    {
+      question: "Proč u akutní virové hepatitidy výrazně stoupají sérové hladiny aminotransferáz (ALT, AST)?",
+      options: [
+        "Dochází k akutnímu rozpadu a nekróze hepatocytů",
+        "Ledviny zastavují vylučování všech bílkovin",
+        "Žlučové kameny přímo vyrábějí tyto enzymy",
+        "Srdce uvolňuje ALT jako marker tachykardie"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Cytolýza hepatocytů zprostředkovaná cytotoxickými T-lymfocyty uvolňuje intracelulární ALT a AST do oběhu.",
+        "Nesprávně. ALT a AST nevypovídají primárně o ledvinách.",
+        "Nesprávně. Enzymy pocházejí z poškozených jaterních buněk.",
+        "Nesprávně. ALT je výrazně specifičtější pro játra."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_2_DETAILS["spec-2-50"], {
+  additionalInfo: `
+    <h4>Primární vs. sekundární adrenokortikální insuficience</h4>
+    <ul>
+      <li><strong>Primární (Addisonova choroba):</strong> destrukce kůry nadledvin (nejčastěji autoimunitní) → chybí <strong>kortizol i aldosteron</strong>, vysoký ACTH způsobuje <strong>hyperpigmentaci</strong> kůže a sliznic.</li>
+      <li><strong>Sekundární:</strong> deficit ACTH (hypofýza / náhlé vysazení dlouhodobých kortikoidů) → chybí jen kortizol (RAAS/aldosteron bývá zachován!), <strong>bez hyperpigmentace</strong>.</li>
+    </ul>
+  `,
+  ekgDemos: [
+    {
+      rhythmId: "hyperkalemia",
+      caption: "Hyperkalémie u Addisonovy choroby",
+      badge: "Deficit aldosteronu",
+      note: "Ztráta účinku aldosteronu způsobuje retenci K⁺ a ztráty Na⁺; v krizi hrozí arytmie a refrakterní hypotenze.",
+      heartRate: 54
+    }
+  ],
+  quiz: [
+    {
+      question: "Proč u primární adrenokortikální insuficience (Addisonovy choroby) vzniká typická hyperpigmentace kůže a sliznic?",
+      options: [
+        "Vysoký ACTH (a MSH z POMC) stimuluje melanocyty",
+        "Nadbytek kortizolu ukládá bilirubin do epidermis",
+        "Nízký aldosteron přímo mění hemoglobin na melanin",
+        "Hypoglykémie aktivuje krevní destičky v kapilárách"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Ztráta negativní zpětné vazby zvyšuje štěpení proopiomelanokortinu (POMC) na ACTH a MSH, které stimulují pigmentaci.",
+        "Nesprávně. Kortizol je při Addisonově chorobě naopak nízký.",
+        "Nesprávně. Takový proces neexistuje.",
+        "Nesprávně. Nejde o účinek destiček."
+      ]
+    },
+    {
+      question: "Který klinický projev jasně odlišuje primární adrenální insuficienci od sekundární (z vysazení kortikoidů)?",
+      type: "type-in",
+      correct: ["hyperpigmentace", "pigmentace"],
+      explanation: "U sekundární insuficience je ACTH nízký, proto nedochází k hyperpigmentaci a většinou ani k těžké hyperkalémii."
+    },
+    {
+      question: "Jaká je nejčastější příčina akutní sekundární insuficience nadledvin v běžné medicíně?",
+      options: [
+        "Náhlé vysazení dlouhodobé léčby kortikoidy",
+        "Autoimunitní zánět štítné žlázy",
+        "Akutní virová hepatitida A",
+        "Krátkodobé užívání antibiotik"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Exogenní kortikoidy tlumí osu HHA; po jejich náhlém vysazení atrofovaná kůra nestačí rychle obnovit tvorbu kortizolu.",
+        "Nesprávně. To způsobuje hypotyreózu.",
+        "Nesprávně. Hepatitida A nezpůsobuje sekundární insuficienci nadledvin.",
+        "Nesprávně. Neodpovídá patogenezi."
+      ]
+    }
+  ]
+});
+
 function mergeSpecial2Details() {
   const completeList = window.COMPLETE_QUESTIONS || [];
   
@@ -2503,6 +5070,8 @@ function mergeSpecial2Details() {
             </div>
           `;
         }
+        q.additionalInfo = rich.additionalInfo || "";
+        q.ekgDemos = Array.isArray(rich.ekgDemos) ? rich.ekgDemos : [];
         q.quiz = rich.quiz;
       } else {
         q.detailContent = getExtendedSpecial2Content(q);

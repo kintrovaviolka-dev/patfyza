@@ -1900,8 +1900,8 @@ const SPECIAL_1_DETAILS = {
         "Neuromuskulární onemocnění (ALS, dystrofie)."
       ],
       pathogenesis: [
-        "Typ I (hypoxemické): porucha ventilačně-perfuzního poměru a difúze vede k hypoxémii ($paO_2 < 8\text{ kPa}$). Hladina $paCO_2$ je normální nebo nízká z důvodu kompenzační hyperventilace.",
-        "Typ II (globální / hyperkapnické): selhání dechové pumpy a unavenost svalů znemožňuje adekvátní alveolární ventilaci. Dochází k retenci $CO_2$ ($paCO_2 > 6.7\text{ kPa}$) doprovázené hypoxií.",
+        "Typ I (hypoxemické): porucha ventilačně-perfuzního poměru a difúze vede k hypoxémii ($paO_2 < 8\\text{ kPa}$). Hladina $paCO_2$ je normální nebo nízká z důvodu kompenzační hyperventilace.",
+        "Typ II (globální / hyperkapnické): selhání dechové pumpy a unavenost svalů znemožňuje adekvátní alveolární ventilaci. Dochází k retenci $CO_2$ ($paCO_2 > 6.7\\text{ kPa}$) doprovázené hypoxií.",
         "Kompenzace: ledviny zadržují hydrogenuhličitany ($HCO_3^-$) k udržení normálního pH (kompenzovaná respirační acidóza)."
       ],
       clinicalManifestation: [
@@ -2744,6 +2744,2916 @@ function getExtendedSpecial1Content(q) {
   `;
 }
 
+// --- WAVE 1: KARDIOVASKULÁRNÍ, ARYTMICKÁ A EKG TÉMATA (11 témat) ---
+// Doplňující podrobnosti, interaktivní EKG demonstrace a revidovaný active recall (vyvážené MCQ + 1–2slovné type-in)
+Object.assign(SPECIAL_1_DETAILS["spec-1-1"], {
+  additionalInfo: `
+    <h4>Diferenciace rytmů srdeční zástavy (ALS)</h4>
+    <ul>
+      <li><strong>Defibrilovatelné rytmy:</strong> komorová fibrilace (VF) a bezpulsová komorová tachykardie (pVT) — prioritou je okamžitý výboj a kvalitní KPR.</li>
+      <li><strong>Nedefibrilovatelné rytmy:</strong> asystolie a bezpulsová elektrická aktivita (PEA) — podává se adrenalin a cíleně se hledají reverzibilní příčiny (4H a 4T).</li>
+    </ul>
+    <h4>Reverzibilní příčiny zástavy (4H &amp; 4T)</h4>
+    <ul>
+      <li><strong>4H:</strong> Hypoxie, Hypovolémie, Hypo-/hyperkalémie (a metabolické poruchy), Hypotermie.</li>
+      <li><strong>4T:</strong> Tenzní pneumotorax, Tamponáda srdce, Toxiny, Tromboembolie (masivní plicní embolie / koronární trombóza).</li>
+    </ul>
+    <h4>Časová dynamika hypoxie CNS</h4>
+    <p>Bezvědomí nastává do ~10–15 s od zástavy oběhu, irreverzibilní poškození mozkové kůry začíná přibližně po 3–5 minutách bez resuscitace (při normotermii).</p>
+  `,
+  ekgDemos: [
+    {
+      rhythmId: "vfib",
+      caption: "Fibrilace komor (VF)",
+      badge: "Defibrilovatelný",
+      note: "Chaotické, nepravidelné výchylky bez rozeznatelných vln P, QRS komplexů či vln T. Efektivní srdeční výdej je nulový.",
+      heartRate: 300
+    },
+    {
+      rhythmId: "vt",
+      caption: "Setrvalá komorová tachykardie (VT)",
+      badge: "Defibrilovatelný bez pulzu",
+      note: "Pravidelný sled širokých QRS komplexů (> 120 ms) s frekvencí typicky 150–250/min a AV disociací.",
+      heartRate: 185
+    },
+    {
+      rhythmId: "asystole",
+      caption: "Asystolie",
+      badge: "Nedefibrilovatelný",
+      note: "Chybí jakákoli komorová aktivita (izoelektrická linie). Vždy je nutné vyloučit technickou chybu nebo jemnovlnnou VF.",
+      heartRate: 0
+    },
+    {
+      rhythmId: "pea",
+      caption: "Bezpulsová elektrická aktivita (PEA)",
+      badge: "Nedefibrilovatelný",
+      note: "Organizovaný elektrický záznam na monitoru, ale bez hmatného pulzu. Často důsledek tamponády, tenzního PNO nebo masivní PE.",
+      heartRate: 65
+    }
+  ],
+  quiz: [
+    {
+      question: "Které dva rytmy na zobrazeném monitoru v rámci srdeční zástavy patří mezi defibrilovatelné?",
+      ekgConfig: { rhythmType: "vfib", heartRate: 280, voltageScaling: 1.0, hasArtifacts: false },
+      options: [
+        "Asystolie a bezpulsová elektrická aktivita",
+        "Komorová fibrilace a bezpulsová komorová tachykardie",
+        "Sinusová bradykardie a kompletní AV blokáda",
+        "Flutter síní 3:1 a fibrilace síní s rychlou odpovědí"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Asystolie i PEA jsou nedefibrilovatelné rytmy; výboj by nepomohl a přerušil by komprese hrudníku.",
+        "Správně! Pouze VF a bezpulsová VT reagují na časnou defibrilaci, protože existuje nekoordinovaná či reentry aktivita myokardu.",
+        "Nesprávně. Jde o bradyarytmie, které se řeší léčbou příčiny, případně kardiostimulací.",
+        "Nesprávně. Supraventrikulární tachyarytmie samy o sobě nejsou rytmy srdeční zástavy pro ALS defibrilaci."
+      ]
+    },
+    {
+      question: "Na EKG je organizovaný sinusový rytmus s úzkými QRS, ale pacient nemá hmatný pulz ani měřitelný TK. Jaký je nejpravděpodobnější patofyziologický mechanismus tohoto stavu?",
+      ekgConfig: { rhythmType: "pea", heartRate: 68, voltageScaling: 1.0, hasArtifacts: false },
+      options: [
+        "Závažná porucha mechanické kontrakce nebo plnění komor (např. tamponáda)",
+        "Úplné vyhasnutí automatismu sinusového uzlu i převodního systému",
+        "Spontánní synchronizace všech kardiomyocytů do jedné refrakterní vlny",
+        "Přechodný vagový reflex vedoucí ke krátké sinusové pauze"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! U PEA elektrická depolarizace probíhá, ale srdce nevytváří dostatečný tlak ani výdej (např. tamponáda, hypovolémie, PE, tenzní PNO).",
+        "Nesprávně. Při vyhasnutí automatismu by vznikla asystolie (izoelektrická linie), nikoli organizovaný rytmus.",
+        "Nesprávně. Synchronizace refrakterních period by neodpovídala mechanickému selhání při normálním QRS.",
+        "Nesprávně. Vagový reflex způsobuje bradykardii či krátkou synkopu, ne bezpulsovou elektrickou aktivitu."
+      ]
+    },
+    {
+      question: "Jak se označuje stav, při kterém je na monitoru vidět organizovaná elektrická aktivita srdce bez hmatného pulzu (zkratka)?",
+      type: "type-in",
+      correct: ["PEA", "EMD", "bezpulsová elektrická aktivita", "elektromechanická disociace"],
+      explanation: "PEA (Pulseless Electrical Activity, dříve EMD – elektromechanická disociace) vyžaduje KPR, podání adrenalinu a okamžité pátrání po 4H a 4T."
+    },
+    {
+      question: "Která z následujících příčin srdeční zástavy patří do skupiny „4T“ podle ALS algoritmu?",
+      options: [
+        "Těžká hypoxémie při aspiraci",
+        "Závažná hyperkalémie při renálním selhání",
+        "Tenzní pneumotorax",
+        "Náhodná hypotermie pod 28 °C"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. Hypoxie patří mezi 4H.",
+        "Nesprávně. Hypo-/hyperkalémie patří mezi 4H.",
+        "Správně! Tenzní pneumotorax utlačuje velké žíly i srdce (obstrukční šok) a patří mezi 4T spolu s tamponádou, toxiny a tromboembolií.",
+        "Nesprávně. Hypotermie patří mezi 4H."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-7"], {
+  additionalInfo: `
+    <h4>Klasifikace mechanismů tachyarytmií</h4>
+    <ul>
+      <li><strong>Reentry (krouživý vzruch):</strong> vyžaduje dvě dráhy s rozdílnou rychlostí vedení a refrakterní periodou + jednosměrnou blokádu. Nejčastější mechanismus SVT, flutteru i VT po infarktu.</li>
+      <li><strong>Zvýšená automaticita:</strong> zrychlená spontánní diastolická depolarizace (např. při nadbytku katecholaminů, ischemii, hypokalémii).</li>
+      <li><strong>Spouštěná (triggered) aktivita:</strong> časné následné depolarizace (EAD → Torsades de Pointes u dlouhého QT) a pozdní následné depolarizace (DAD → toxicita digitalisu).</li>
+    </ul>
+    <h4>ESC 2024 – praktické rozlišení AFib vs. Flutter</h4>
+    <p>U <strong>fibrilace síní</strong> chybí organizované vlny P a RR intervaly jsou zcela nepravidelné (absolutní arytmie). U <strong>typického flutteru síní</strong> jsou patrné pravidelné „pilovité“ vlny F (~300/min), nejčastěji s blokádou 2:1 (tep ~150/min) nebo 3:1.</p>
+  `,
+  ekgDemos: [
+    {
+      rhythmId: "afib",
+      caption: "Fibrilace síní (arrhythmia absoluta)",
+      badge: "SVT • nepravidelná",
+      note: "Absence vln P, jemné fibrilační vlny f a zcela nepravidelné R–R intervaly.",
+      heartRate: 125
+    },
+    {
+      rhythmId: "flutter",
+      caption: "Flutter síní s blokádou 3:1",
+      badge: "SVT • makroreentry",
+      note: "Typické pilovité vlny F (cca 300/min) převáděné pravidelně v poměru 3:1 na komory.",
+      heartRate: 100
+    },
+    {
+      rhythmId: "vt",
+      caption: "Monomorfní komorová tachykardie",
+      badge: "Širokokomplexová",
+      note: "Široké QRS komplexy (> 120 ms), vysoká frekvence, riziko hemodynamického kolapsu i přechodu do VF.",
+      heartRate: 175
+    }
+  ],
+  quiz: [
+    {
+      question: "Jaký hlavní rys na zobrazeném EKG záznamu nejlépe odlišuje fibrilaci síní od sinusové tachykardie?",
+      ekgConfig: { rhythmType: "afib", heartRate: 130, voltageScaling: 1.0, hasArtifacts: false },
+      options: [
+        "Pravidelný sled širokých QRS komplexů nad 160 ms",
+        "Přítomnost pilovitých vln F v poměru 2:1 ke QRS",
+        "Chybějící vlny P a zcela nepravidelné intervaly R–R",
+        "Prodloužený interval PR stabilně nad 200 ms"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. Široké pravidelné QRS svědčí spíše pro komorovou tachykardii nebo SVT s raménkovou blokádou.",
+        "Nesprávně. Pilovité vlny F jsou charakteristické pro flutter síní, nikoli fibrilaci.",
+        "Správně! Chaotická síňová aktivita ruší sinusovou vlnu P a AV uzel převádí impulsy náhodně – vzniká absolutní arytmie.",
+        "Nesprávně. Prodloužený interval PR je známkou AV blokády I. stupně."
+      ]
+    },
+    {
+      question: "Které tři elektrofyziologické podmínky jsou nezbytné pro udržení klasického reentry mechanismu?",
+      options: [
+        "Dvě dráhy s různými vlastnostmi, jednosměrný blok a pomalé vedení",
+        "Zúžení koronární tepny, hyperkalémie a zvýšený vagový tonus",
+        "Homogenní rychlost vedení, krátká refrakterita a blokáda SA uzlu",
+        "Zvýšená koncentrace vápníku, absence P vln a dilatace levé síně"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Funkčně odlišné dráhy, jednosměrný blok a zpomalené vedení umožní vzruchu vrátit se do původního místa po odeznění refrakterní periody.",
+        "Nesprávně. Jde o spouštěcí nebo modulační faktory, ne o samotnou elektrofyziologickou triádu reentry.",
+        "Nesprávně. Homogenní rychlé vedení znemožňuje návrat vzruchu mimo refrakterní periodu.",
+        "Nesprávně. Tato kombinace není podmínkou reentry okruhu."
+      ]
+    },
+    {
+      question: "Jak se nazývá patologická akcesorní dráha charakterizovaná krátkým PQ intervalem, delta vlnou a rizikem preexcitované tachyarytmie (zkratka syndromu)?",
+      type: "type-in",
+      correct: ["WPW", "Wolff-Parkinson-White", "Wolff Parkinson White"],
+      explanation: "WPW syndrom vzniká díky Kentově svazku, který obchází AV uzel. Na EKG vidíme krátké PQ (< 120 ms), delta vlnu a rozšířený QRS."
+    },
+    {
+      question: "U pacienta s WPW syndromem a fibrilací síní jsou blokátory AV uzlu (např. verapamil) kontraindikovány, protože:",
+      options: [
+        "Zpomalují vedení akcesorní dráhou a vyvolávají těžkou asystolii",
+        "Zvyšují dráždivost sinusového uzlu a prodlužují interval QT",
+        "Podporují vznik rozsáhlých intrakardiálních trombů v oušku",
+        "Umožní rychlý převod chaotických impulzů Kentovým svazkem až do VF"
+      ],
+      correct: 3,
+      explanations: [
+        "Nesprávně. Blokátory AV uzlu nebrzdí Kentův svazek.",
+        "Nesprávně. Hlavním rizikem není prodloužení QT ani excitace SA uzlu.",
+        "Nesprávně. Tromboembolie není akutním elektrofyziologickým důsledkem blokády AV uzlu u WPW.",
+        "Správně! Zablokování fyziologické brzdy (AV uzlu) přesměruje téměř všechny síňové impulsy na rychlou akcesorní dráhu, což může spustit fibrilaci komor."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-8"], {
+  additionalInfo: `
+    <h4>Akutní vs. chronické pravostranné selhání</h4>
+    <ul>
+      <li><strong>Akutní (akutní cor pulmonale):</strong> nejčastěji masivní plicní embolie, infarkt pravé komory nebo tenzní pneumotorax. Pravá komora nemá čas hypertrofovat → rychle dilatuje a utlačuje septum doleva (pokles plnění LK → šok).</li>
+      <li><strong>Chronické:</strong> CHOPN, plicní fibróza, chronická tromboembolická plicní hypertenze (CTEPH), dlouhodobé levostranné selhání (nejčastější příčina celkově).</li>
+    </ul>
+    <h4>Zkouškové rozlišení</h4>
+    <p>U izolovaného <strong>infarktu pravé komory</strong> je pacient extrémně citlivý na preload — nitráty a agresivní diuretika mohou způsobit prudký pokles TK, zatímco opatrné doplnění objemu často hemodynamiku zlepší.</p>
+  `,
+  ekgDemos: [
+    {
+      rhythmId: "rbbb",
+      caption: "Blokáda pravého raménka (RBBB)",
+      badge: "Přetížení / obraz PK",
+      note: "Široký QRS s tvarem rsR' ve V1 a širokým S v I, V6. Může provázet akutní i chronické zatížení pravé komory.",
+      heartRate: 92
+    }
+  ],
+  quiz: [
+    {
+      question: "Co je celkově nejčastější příčinou chronického pravostranného srdečního selhání?",
+      options: [
+        "Vrozená stenóza trikuspidální chlopně",
+        "Chronické levostranné srdeční selhání",
+        "Akutní zánět osrdečníku s výpotkem",
+        "Izolovaná arteriální hypotenze"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Stenóza trikuspidální chlopně je vzácná.",
+        "Správně! Zvýšený tlak v levé síni se zpětně přenáší do plicních žil a kapilár (postkapilární plicní hypertenze) a chronicky přetěžuje pravou komoru.",
+        "Nesprávně. Perikardiální výpotek způsobuje spíše poruchu plnění než typické chronické selhání PK.",
+        "Nesprávně. Hypotenze nevede k chronické tlakové zátěži pravé komory."
+      ]
+    },
+    {
+      question: "Proč u masivní plicní embolie dochází k rychlému poklesu srdečního výdeje levé komory?",
+      options: [
+        "Při akutním uzávěru plicnice stoupá preload levé síně nad normu",
+        "Pravá komora dilatuje, septum se vyklenuje doleva a klesá plnění LK",
+        "Embolus přímo ucpává kmen levé koronární tepny",
+        "Aktivace parasympatiku zastavuje kontraktilitu levé komory"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Přítok krve do levé síně z plicního řečiště naopak výrazně klesá.",
+        "Správně! Kombinace sníženého žilního návratu do levého srdce a posunu mezikomorového septa doleva (komorová interdependance) omezuje plnění LK.",
+        "Nesprávně. Plicní embolie je v malém (plicním) oběhu, nikoli v koronárním řečišti (vyjma vzácné paradoxní embolie).",
+        "Nesprávně. U masivní PE naopak dominuje sympatická aktivace a tachykardie."
+      ]
+    },
+    {
+      question: "Jak se latinsky označuje postižení (hypertrofie/selhání) pravé komory způsobené plicním onemocněním?",
+      type: "type-in",
+      correct: ["cor pulmonale", "plicní srdce"],
+      explanation: "Cor pulmonale označuje přetížení a selhání pravé komory vyvolané primární poruchou plicní cirkulace nebo plicního parenchymu (např. CHOPN, PE)."
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-9"], {
+  additionalInfo: `
+    <h4>Klasifikace srdečního selhání podle ejekční frakce (ESC)</h4>
+    <ul>
+      <li><strong>HFrEF (redukovaná EF):</strong> EF LK ≤ 40 % — dominuje systolická dysfunkce (např. po AIM, dilatační KMP).</li>
+      <li><strong>HFmrEF (mírně redukovaná EF):</strong> EF LK 41–49 %.</li>
+      <li><strong>HFpEF (zachovalá EF):</strong> EF LK ≥ 50 % — dominuje diastolická dysfunkce (tuhá hypertrofická komora, často hypertenze, obezita, diabetes).</li>
+    </ul>
+    <h4>Neurohumorální aktivace – bludný kruh</h4>
+    <p>Krátkodobě pomáhají <strong>sympatikus a RAAS</strong> udržet TK a perfuzi, dlouhodobě však vedou k retenci Na⁺/H₂O, vazokonstrikci (vyšší afterload), remodelaci a fibróze myokardu. Proti nim působí <strong>natriuretické peptidy (BNP, NT-proBNP)</strong>.</p>
+  `,
+  ekgDemos: [
+    {
+      rhythmId: "tachykardie",
+      caption: "Kompenzační sinusová tachykardie",
+      badge: "Sympatická aktivace",
+      note: "Častý průvodní nález u dekompenzovaného srdečního selhání — snaží se udržet minutový výdej (CO = SV × SF).",
+      heartRate: 112
+    }
+  ],
+  quiz: [
+    {
+      question: "Který neurohumorální systém v chronickém srdečním selhání působí vazodilatačně a natriureticky (tzn. protektivně proti RAAS)?",
+      options: [
+        "Natriuretické peptidy (ANP, BNP)",
+        "Systém renin–angiotenzin–aldosteron",
+        "Sympatoadrenální systém (noradrenalin)",
+        "Antidiuretický hormon (vazopresin)"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! ANP a BNP se uvolňují při roztažení síní a komor, podporují vazodilataci a vylučování sodíku a vody.",
+        "Nesprávně. RAAS zvyšuje vazokonstrikci, retenci sodíku a podporuje remodelaci myokardu.",
+        "Nesprávně. Sympatikus chronicky zvyšuje spotřebu kyslíku, afterload i riziko arytmií.",
+        "Nesprávně. ADH zvyšuje zpětné vstřebávání vody a prohlubuje dilutivní hyponatrémii."
+      ]
+    },
+    {
+      question: "Jaký je hlavní rozdíl mezi HFpEF a HFrEF podle ESC klasifikace srdečního selhání?",
+      options: [
+        "U HFpEF je ejekční frakce ≤ 35 % s výraznou dilatací komory",
+        "U HFrEF je porucha omezena pouze na plnění síní bez změny EF",
+        "U HFpEF je EF ≥ 50 % a dominuje porucha relaxace a poddajnosti LK",
+        "HFpEF se vyskytuje výlučně u akutních chlopenních regurgitací"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. Snížená EF a dilatace charakterizují HFrEF.",
+        "Nesprávně. HFrEF je definováno sníženou ejekční frakcí LK (≤ 40 %).",
+        "Správně! U HFpEF je globální systolická funkce (EF ≥ 50 %) zachována, ale tuhá komora má porušenou diastolickou relaxaci a vyšší plnicí tlaky.",
+        "Nesprávně. HFpEF typicky provází chronickou hypertenzi, obezitu, diabetes a starší věk."
+      ]
+    },
+    {
+      question: "Jaká je zkratka natriuretického peptidu uvolňovaného ze stěny srdečních komor, který je zlatým standardem pro vyloučení srdečního selhání?",
+      type: "type-in",
+      correct: ["BNP", "NT-proBNP", "NT proBNP"],
+      explanation: "BNP (mozkový/komorový natriuretický peptid) a stabilnější štěpný fragment NT-proBNP mají vysokou negativní prediktivní hodnotu pro srdeční selhání."
+    },
+    {
+      question: "V Frank-Starlingově mechanismu při pokročilém systolickém selhání platí, že:",
+      options: [
+        "Jakékoli zvýšení preloadu neomezeně zvyšuje tepový objem",
+        "Křivka se oplošťuje, takže další objemové přetížení zvyšuje hlavně městnání",
+        "Tepová frekvence automaticky klesá na polovinu pro úsporu ATP",
+        "Kontraktilita myokardu roste úměrně k hladině aldosteronu"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Na ploché (vyčerpané) části křivky už větší objem nevede k významnému růstu tepového objemu.",
+        "Správně! Selhávající komora pracuje na ploché části křivky – další retence tekutin nezvyšuje výdej, jen zhoršuje plicní či systémové městnání.",
+        "Nesprávně. V srdečním selhání frekvence kompenzačně stoupá.",
+        "Nesprávně. Aldosteron nefunguje jako pozitivní inotropikum a dlouhodobě poškozuje myokard."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-11"], {
+  additionalInfo: `
+    <h4>Přehled tří hlavních mechanismů arytmogeneze</h4>
+    <ul>
+      <li><strong>Poruchy tvorby vzruchu:</strong> změněná automaticita (fyziologická SA uzlu i ektopická) a spouštěná aktivita (EAD vs. DAD).</li>
+      <li><strong>Poruchy vedení vzruchu:</strong> zpomalení/blokáda (SA, AV, raménka) a reentry okruhy.</li>
+      <li><strong>Elektrolytové a lékové vlivy:</strong> hyperkalémie (hrotnaté T → široké QRS → sinusoida), hypokalémie (ploché T, vlna U), prodloužení QT → Torsades de Pointes.</li>
+    </ul>
+  `,
+  ekgDemos: [
+    {
+      rhythmId: "qt_prolongation",
+      caption: "Prodloužení intervalu QT",
+      badge: "Riziko EAD",
+      note: "Prodloužená repolarizace (QTc > 470 ms muži / > 480 ms ženy) predisponuje k časným následným depolarizacím.",
+      heartRate: 62
+    },
+    {
+      rhythmId: "torsades",
+      caption: "Torsades de Pointes (TdP)",
+      badge: "Polymorfní VT",
+      note: "Charakteristické „kroucení hrotů“ QRS komplexů kolem izoelektrické linie. Léčbou volby je i.v. magnesium.",
+      heartRate: 210
+    }
+  ],
+  quiz: [
+    {
+      question: "Jaký typ spouštěné aktivity vznikající během fáze 2 nebo 3 akčního potenciálu vede při dlouhém QT ke vzniku Torsades de Pointes?",
+      ekgConfig: { rhythmType: "torsades", heartRate: 210, voltageScaling: 1.0, hasArtifacts: false },
+      options: [
+        "Pozdní následné depolarizace (DAD) z přetížení vápníkem",
+        "Časné následné depolarizace (EAD) při opožděné repolarizaci",
+        "Fyziologická diastolická depolarizace sinusového uzlu",
+        "Izolovaný blok sodíkových kanálů v AV uzlu"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. DAD vznikají ve fázi 4 (po repolarizaci), typicky u toxicity digitalisu.",
+        "Správně! Prodloužená repolarizace (QT) umožňuje reaktivaci L-typu kalciových kanálů a vznik EAD → polymorfní VT (TdP).",
+        "Nesprávně. Spontánní depolarizace SA uzlu je normálním pacemakerovým dějem.",
+        "Nesprávně. AV uzel je závislý hlavně na kalciových kanálech a takový blok nespouští TdP."
+      ]
+    },
+    {
+      question: "Jaký je lék první volby u pacienta s recidivující Torsades de Pointes při prodlouženém intervalu QT?",
+      type: "type-in",
+      correct: ["magnesium", "MgSO4", "síran hořečnatý", "hořčík"],
+      explanation: "Intravenózní síran hořečnatý (MgSO4) stabilizuje membránu kardiomyocytů a potlačuje časné následné depolarizace (EAD)."
+    },
+    {
+      question: "Která iontová porucha je typicky spojena s oploštěním vlny T a objevením se výrazné vlny U na EKG?",
+      options: [
+        "Těžká hyperkalémie",
+        "Závažná hypokalémie",
+        "Výrazná hyperkalcémie",
+        "Hypermagnezémie"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Hyperkalémie tvoří vysoké, špičaté vlny T a rozšiřuje QRS.",
+        "Správně! Hypokalémie zpomaluje repolarizaci, snižuje amplitudu T a zviditelňuje vlnu U se zvýšeným rizikem TdP.",
+        "Nesprávně. Hyperkalcémie zkracuje interval QT.",
+        "Nesprávně. Hypermagnezémie prodlužuje PQ a QRS, ale vlnu U nezpůsobuje."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-30"], {
+  additionalInfo: `
+    <h4>Zpětné vs. dopředné projevy levostranného selhání</h4>
+    <ul>
+      <li><strong>Zpětné (městnání v plicích):</strong> námahová i klidová dušnost, ortopnoe, paroxysmální noční dušnost (PND), chrůpky při bázích, až kardiální plicní edém.</li>
+      <li><strong>Dopředné (nízký minutový výdej):</strong> únava, svalová slabost, oligurie (prerenální azotémie), chladná akra, poruchy vědomí v těžkých fázích.</li>
+    </ul>
+    <h4>EKG souvislost: dyssynchronie</h4>
+    <p>Nově vzniklá <strong>LBBB</strong> u pacienta s bolestí na hrudi je vysoce suspektní z akutního koronárního uzávěru; u chronického HFrEF znamená elektrickou i mechanickou dyssynchronii levé komory (indikace k srdeční resynchronizační terapii – CRT).</p>
+  `,
+  ekgDemos: [
+    {
+      rhythmId: "lbbb",
+      caption: "Blokáda levého raménka (LBBB)",
+      badge: "Dyssynchronie LK",
+      note: "Široký QRS (> 120 ms), hluboké S ve V1 a široké, rozštěpené R v I, aVL, V5–V6 bez Q kmitů.",
+      heartRate: 78
+    }
+  ],
+  quiz: [
+    {
+      question: "Proč u levostranného srdečního selhání vzniká paroxysmální noční dušnost a ortopnoe?",
+      options: [
+        "Vleže dochází k redistribuci tekutin do plicního řečiště a stoupá tlak v kapilárách",
+        "Vleže se reflexně uzavírá dýchací centrum v prodloužené míše",
+        "Během spánku mizí produkce natriuretických peptidů v levé komoře",
+        "V horizontální poloze se zrychluje glomerulární filtrace a vzniká dehydratace"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Zvýšený žilní návrat z dolních končetin v poloze vleže a resorpce otoků zatíží selhávající LK a zvýší hydrostatický tlak v plicních kapilárách.",
+        "Nesprávně. Dýchací centrum se při ortopnoi neuzavírá.",
+        "Nesprávně. Produkce BNP je naopak řízena roztažením komor, nikoli spánkem samotným.",
+        "Nesprávně. Vleže spíše stoupá návrat tekutin než vznik dehydratace."
+      ]
+    },
+    {
+      question: "Která z následujících změn na EKG ukazuje na blokádu levého raménka Tawarova (LBBB) s možnou mechanickou dyssynchronií LK?",
+      ekgConfig: { rhythmType: "lbbb", heartRate: 80, voltageScaling: 1.0, hasArtifacts: false },
+      options: [
+        "Úzké QRS komplexy pod 90 ms a vysoká R ve V1",
+        "Široký QRS (> 120 ms) s širokým rozštěpeným R ve V5–V6 a hlubokým S ve V1",
+        "Pilovité síňové vlny bez jasné aktivity v hrudních svodech",
+        "Extrémní zkrácení PQ intervalu pod 100 ms"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. To neodpovídá blokádě levého raménka.",
+        "Správně! Levá komora se depolarizuje opožděně zprava doleva, což vytváří široké QRS, hluboké S ve V1 a rozštěpené R v laterálních svodech.",
+        "Nesprávně. Pilovité vlny jsou znakem flutteru síní.",
+        "Nesprávně. Krátké PQ svědčí pro preexcitaci (např. WPW)."
+      ]
+    },
+    {
+      question: "Jak se nazývá nutnost zaujmout polohu vstoje či vsedě pro zmírnění dušnosti u levostranného srdečního selhání?",
+      type: "type-in",
+      correct: ["ortopnoe"],
+      explanation: "Ortopnoe je klasický příznak městnání v malém oběhu — vzpřímená poloha snižuje žilní návrat do plic a zlepšuje mechaniku bránice."
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-32"], {
+  additionalInfo: `
+    <h4>Klasifikace akutních koronárních syndromů (ESC)</h4>
+    <ul>
+      <li><strong>STEMI:</strong> akutní kompletní uzávěr koronární tepny → transmurální ischemie a elevace úseku ST (emergentní PCI!).</li>
+      <li><strong>NSTEMI:</strong> subtotální uzávěr / mikrotromby → subendokardiální nekróza (elevace hs-troponinu, bez ST elevací).</li>
+      <li><strong>Nestabilní angina pectoris (NAP):</strong> akutní ischemie bez měřitelné nekrózy (normální/stabilní hs-troponin).</li>
+    </ul>
+    <h4>Proč je subendokard nejzranitelnější?</h4>
+    <p>Během systoly je intramyokardiální tlak nejvyšší právě v subendokardu levé komory, což omezuje jeho perfuzi a činí ho nejcitlivějším na pokles koronární rezervy.</p>
+  `,
+  ekgDemos: [
+    {
+      rhythmId: "ischemia",
+      caption: "Subendokardiální ischemie / NSTEMI",
+      badge: "Deprese ST",
+      note: "Horizontální či descendentní deprese úseku ST a negativní vlny T při nerovnováze nabídky a poptávky kyslíku.",
+      heartRate: 96
+    },
+    {
+      rhythmId: "stemi",
+      caption: "Akutní STEMI (transmurální ischemie)",
+      badge: "Elevace ST",
+      note: "Výrazná konvexní elevace úseku ST (Pardeeho vlna) vyžadující okamžitou reperfuzi (primární PCI).",
+      heartRate: 92
+    }
+  ],
+  quiz: [
+    {
+      question: "Co přesně odlišuje NSTEMI od nestabilní anginy pectoris (NAP)?",
+      options: [
+        "Přítomnost typické stenokardie trvající déle než 10 minut",
+        "Pozitivní elevace kardiospecifických troponinů svědčící pro nekrózu",
+        "Přítomnost elevací úseku ST ve třech sousedních svodech",
+        "Anamnéza kouření a neléčené arteriální hypertenze"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Bolest na hrudi může být zcela totožná u NAP i NSTEMI.",
+        "Správně! Obě jednotky nemají elevace ST, ale NSTEMI provází nekróza kardiomyocytů s dynamickým vzestupem hs-troponinu.",
+        "Nesprávně. Přetrvávající elevace ST definují STEMI.",
+        "Nesprávně. Rizikové faktory nerozlišují akutní nekrózu od ischemie bez nekrózy."
+      ]
+    },
+    {
+      question: "Která vrstva stěny levé komory trpí ischemií při stenóze koronární tepny nejdříve?",
+      type: "type-in",
+      correct: ["subendokard", "subendokardiální"],
+      explanation: "Subendokard je vystaven nejvyššímu intramyokardiálnímu tlaku během systoly, takže má nejnižší rezervu koronární perfuze."
+    },
+    {
+      question: "Jaká změna na zobrazeném EKG záznamu je charakteristická pro subendokardiální ischemii (NSTEMI / stabilní AP při zátěži)?",
+      ekgConfig: { rhythmType: "ischemia", heartRate: 98, voltageScaling: 1.0, hasArtifacts: false },
+      options: [
+        "Vysoké symetrické špičaté vlny T se širokým QRS",
+        "Prodloužený interval PR s postupným vypadáváním QRS",
+        "Deprese úseku ST a případná inverze vln T",
+        "Chybějící vlny P s nepravidelnými R–R intervaly"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. To je obraz hyperkalémie.",
+        "Nesprávně. Jde o AV blokádu II. stupně typu Mobitz I.",
+        "Správně! Subendokardiální ischemie vychyluje ST vektor směrem k poškozené vnitřní vrstvě, což se na povrchovém EKG projeví depresí ST.",
+        "Nesprávně. To odpovídá fibrilaci síní."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-39"], {
+  additionalInfo: `
+    <h4>Klasické typy remodelace podle zátěže</h4>
+    <ul>
+      <li><strong>Tlakové přetížení (aortální stenóza, hypertenze):</strong> paralelní přidávání sarkomer → <strong>koncentrická hypertrofie</strong> (tlustší stěna, menší/normální dutina, porucha diastoly).</li>
+      <li><strong>Objemové přetížení (aortální či mitrální regurgitace):</strong> sériové přidávání sarkomer → <strong>excentrická hypertrofie a dilatace</strong> dutiny.</li>
+    </ul>
+    <h4>Hlavní kardiomyopatie</h4>
+    <p><strong>Dilatační (DKMP):</strong> systolické selhání + arytmie. <strong>Hypertrofická (HKMP):</strong> asymetrická hypertrofie septa, dynamická obstrukce výtokového traktu LK, riziko náhlé smrti u mladých. <strong>Restriktivní (RKMP):</strong> tuhý myokard (např. amyloidóza), těžká diastolická dysfunkce.</p>
+  `,
+  ekgDemos: [
+    {
+      rhythmId: "afib",
+      caption: "Fibrilace síní u chlopenní vady / KMP",
+      badge: "Dilatace levé síně",
+      note: "Mitrální vady i pokročilé kardiomyopatie vedou k dilataci a fibróze levé síně, což vyvolává AFib a riziko tromboembolie.",
+      heartRate: 118
+    }
+  ],
+  quiz: [
+    {
+      question: "Jaký typ remodelace myokardu levé komory vyvolává chronické tlakové přetížení (např. aortální stenóza)?",
+      options: [
+        "Excentrickou dilataci s výrazným ztenčením stěny",
+        "Koncentrickou hypertrofii s paralelním řazením sarkomer",
+        "Tukovou infiltraci výhradně volné stěny pravé komory",
+        "Okamžitou atrofii kardiomyocytů s poklesem EF"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Excentrická hypertrofie vzniká při objemovém přetížení (regurgitace).",
+        "Správně! Podle Laplaceova zákona zvyšuje komora tloušťku stěny paralelním přidáváním sarkomer, aby snížila nástěnné napětí.",
+        "Nesprávně. To připomíná arytmogenní kardiomyopatii pravé komory (ARVC).",
+        "Nesprávně. Na tlakovou zátěž myokard reaguje hypertrofií, nikoli okamžitou atrofií."
+      ]
+    },
+    {
+      question: "Která klasická triáda symptomů je typická pro pokročilou symptomatickou aortální stenózu?",
+      options: [
+        "Cyanóza, paličkovité prsty a hemoptýza",
+        "Otoky kotníků, ascites a ikterus",
+        "Angina pectoris, synkopa a dušnost",
+        "Horizontální nystagmus, ataxie a diplopie"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. To je obraz chronické hypoxémie a pravolevozkratových vad nebo plicních nemocí.",
+        "Nesprávně. To popisuje spíše pokročilé pravostranné selhání či jaterní cirhózu.",
+        "Správně! Fixovaná obstrukce brání zvýšení výdeje při námaze → dušnost, synkopa a relativní ischemie hypertrofované LK (angina pectoris).",
+        "Nesprávně. Jde o neurologické příznaky."
+      ]
+    },
+    {
+      question: "Který typ kardiomyopatie je nejčastější genetickou příčinou náhlé srdeční smrti u mladých sportovců?",
+      type: "type-in",
+      correct: ["HKMP", "HCM", "hypertrofická kardiomyopatie", "hypertrofická"],
+      explanation: "Hypertrofická kardiomyopatie (HKMP/HCM) způsobuje poruchu uspořádání kardiomyocytů (disarray), fibrózu a riziko maligních komorových arytmií při zátěži."
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-41"], {
+  additionalInfo: `
+    <h4>Beckova triáda srdeční tamponády</h4>
+    <ul>
+      <li><strong>Hypotenze</strong> (pokles srdečního výdeje v důsledku komprese komor).</li>
+      <li><strong>Zvýšená náplň krčních žil</strong> (zhoršený žilní návrat do pravého srdce).</li>
+      <li><strong>Tiché srdeční ozvy</strong> (tlumení vrstvou perikardiální tekutiny).</li>
+    </ul>
+    <h4>Pulsus paradoxus</h4>
+    <p>Pokles systolického TK v inspiriu o více než <strong>10 mmHg</strong> — při nádechu se více plní PK, septum se vyklenuje doleva a v pevném perikardiálním vaku utlačuje LK.</p>
+  `,
+  ekgDemos: [
+    {
+      rhythmId: "tachykardie",
+      caption: "Kompenzační sinusová tachykardie",
+      badge: "Tamponáda / myokarditida",
+      note: "U tamponády srdce udržuje výdej téměř jen vysokou frekvencí při malém tepovém objemu; typická je i nízká voltáž QRS.",
+      heartRate: 128
+    }
+  ],
+  quiz: [
+    {
+      question: "Která trojice nálezů tvoří klasickou Beckovu triádu u akutní srdeční tamponády?",
+      options: [
+        "Hypertenze, bradykardie a nepravidelné dýchání",
+        "Hypotenze, zvýšená náplň krčních žil a tiché srdeční ozvy",
+        "Horečka, bolest kloubů a nový diastolický šelest",
+        "Hemoptýza, pleuritická bolest a asymetrický otok lýtka"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. To je Cushingova triáda nitrolební hypertenze.",
+        "Správně! Rychle hromadící se perikardiální tekutina omezuje diastolické plnění všech oddílů srdce.",
+        "Nesprávně. To připomíná revmatickou horečku nebo infekční endokarditidu.",
+        "Nesprávně. To jsou klasické známky plicní embolie."
+      ]
+    },
+    {
+      question: "Proč při srdeční tamponádě vzniká tzv. pulsus paradoxus (pokles systolického TK v inspiriu > 10 mmHg)?",
+      options: [
+        "V inspiriu dochází ke krátké kompresi aorty bránicí",
+        "Zvýšené plnění PK tlačí septum doleva a omezuje plnění LK",
+        "Během nádechu se zastavuje elektrická aktivita AV uzlu",
+        "Vysoký nitrohrudní tlak v nádechu zvyšuje afterload pravé komory"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Aorta není při tamponádě komprimována bránicí.",
+        "Správně! V neroztažitelném perikardiálním vaku větší inspiratorní návrat do PK mechanicky utlačuje levou komoru a snižuje tepový objem.",
+        "Nesprávně. AV uzel se při inspiriu neblokuje.",
+        "Nesprávně. V nádechu nitrohrudní tlak naopak klesá."
+      ]
+    },
+    {
+      question: "Jak se nazývá pokles systolického krevního tlaku o více než 10 mmHg během normálního nádechu (dvě slova)?",
+      type: "type-in",
+      correct: ["pulsus paradoxus"],
+      explanation: "Pulsus paradoxus je zvýrazněním fyziologického poklesu STK v inspiriu; je typický pro tamponádu srdce a těžký astmatický záchvat."
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-43"], {
+  additionalInfo: `
+    <h4>Přehled AV blokád a jejich prognózy</h4>
+    <ul>
+      <li><strong>AV blok I. st.:</strong> konstantně prodloužený interval PR (&gt; 200 ms), všechny vlny P se převádějí.</li>
+      <li><strong>AV blok II. st. Mobitz I (Wenckebach):</strong> postupné prodlužování PR až do vypadnutí QRS (zpravidla v AV uzlu, lepší prognóza).</li>
+      <li><strong>AV blok II. st. Mobitz II:</strong> náhlé vypadnutí QRS bez předchozího prodlužování PR (infranodální, vysoké riziko progrese do III. st.!).</li>
+      <li><strong>AV blok III. st.:</strong> úplná AV disociace — síně i komory bijí nezávisle; nutná kardiostimulace.</li>
+    </ul>
+  `,
+  ekgDemos: [
+    {
+      rhythmId: "avblock1",
+      caption: "AV blokáda I. stupně",
+      badge: "PR > 200 ms",
+      note: "Každá vlna P je následována komplexem QRS, ale interval PR je konstantně prodloužený.",
+      heartRate: 62
+    },
+    {
+      rhythmId: "avblock2_mob1",
+      caption: "AV blokáda II. st. – Mobitz I (Wenckebach)",
+      badge: "Postupné prodlužování PR",
+      note: "PR interval se s každým stahem prodlužuje, až jedna vlna P není převedena na komory.",
+      heartRate: 56
+    },
+    {
+      rhythmId: "avblock2_mob2",
+      caption: "AV blokáda II. st. – Mobitz II",
+      badge: "Vysoké riziko asystolie",
+      note: "Konstantní interval PR s náhlým, neočekávaným vypadnutím komplexu QRS. Indikace ke kardiostimulaci.",
+      heartRate: 48
+    },
+    {
+      rhythmId: "avblock3",
+      caption: "AV blokáda III. stupně (kompletní)",
+      badge: "AV disociace",
+      note: "Vlny P a komplexy QRS na sobě nejsou závislé; náhradní komorový rytmus je pomalý a nespolehlivý.",
+      heartRate: 36
+    }
+  ],
+  quiz: [
+    {
+      question: "Jaký typ AV blokády ukazuje tento EKG záznam s postupným prodlužováním intervalu PR až po vypadnutí QRS?",
+      ekgConfig: { rhythmType: "avblock2_mob1", heartRate: 55, voltageScaling: 1.0, hasArtifacts: false },
+      options: [
+        "AV blokáda I. stupně",
+        "AV blokáda II. stupně typu Mobitz I (Wenckebach)",
+        "AV blokáda II. stupně typu Mobitz II",
+        "AV blokáda III. stupně s úplnou disociací"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. U I. stupně žádný komplex QRS nevypadává.",
+        "Správně! Typická Wenckebachova periodika vzniká nejčastěji přímo v AV uzlu a mívá benignější průběh.",
+        "Nesprávně. U Mobitz II je interval PR u převedených stahů stálý.",
+        "Nesprávně. U III. stupně neexistuje žádná závislost mezi P a QRS."
+      ]
+    },
+    {
+      question: "Která z následujících AV blokád je typicky infranodální (His-Purkyňův systém) a nese vysoké riziko náhlé asystolie?",
+      ekgConfig: { rhythmType: "avblock2_mob2", heartRate: 46, voltageScaling: 1.0, hasArtifacts: false },
+      options: [
+        "Izolovaná AV blokáda I. stupně u mladého sportovce",
+        "Sinusová bradykardie během nočního spánku",
+        "AV blokáda II. stupně typu Mobitz II",
+        "Fyziologická respirační sinusová arytmie"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. U sportovce jde často o zvýšený vagový tonus bez rizika asystolie.",
+        "Nesprávně. Noční sinusová bradykardie je běžným fyziologickým jevem.",
+        "Správně! Mobitz II s náhlým vypadnutím QRS bez prodlužování PR často přechází do kompletního bloku nebo asystolie.",
+        "Nesprávně. Respirační arytmie je benigní projev vagové modulace."
+      ]
+    },
+    {
+      question: "Jak se jmenuje eponymní označení pro AV blokádu II. stupně typu Mobitz I s postupným prodlužováním intervalu PR?",
+      type: "type-in",
+      correct: ["Wenckebach", "Wenckebachova periodika"],
+      explanation: "Wenckebachova periodika popisuje postupné unavování AV uzlu, které vede k prodlužování PR až do vypadnutí QRS."
+    },
+    {
+      question: "Jaký je hlavní znak AV blokády III. stupně na EKG?",
+      ekgConfig: { rhythmType: "avblock3", heartRate: 36, voltageScaling: 1.0, hasArtifacts: false },
+      options: [
+        "Pravidelný převod každé druhé vlny P se stejným PR",
+        "Úplná AV disociace — vlny P a QRS bijí nezávisle",
+        "Chybění všech vln P a nepravidelný úzký QRS",
+        "Elevace úseku ST ve svodech V1 až V4"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Pravidelný převod 2:1 je forma AV blokády II. stupně.",
+        "Správně! Žádný síňový vzruch se nepřevede na komory, takže komory musí přebírat pomalý únikový rytmus.",
+        "Nesprávně. To je popis fibrilace síní.",
+        "Nesprávně. ST elevace značí transmurální ischemii (STEMI)."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-49"], {
+  additionalInfo: `
+    <h4>Topografie STEMI podle postižené tepny</h4>
+    <ul>
+      <li><strong>Přední stěna (V1–V4):</strong> RIA (LAD) — největší masa myokardu, vyšší riziko kardiogenního šoku a aneurysmatu.</li>
+      <li><strong>Spodní stěna (II, III, aVF):</strong> pravá koronární tepna (ACD/RCA) — častější vagotonie, bradyarytmie a AV blokády, možné postižení pravé komory.</li>
+      <li><strong>Laterální stěna (I, aVL, V5–V6):</strong> ramus circumflexus (RCx).</li>
+    </ul>
+    <h4>Časová posloupnost mechanických komplikací AIM</h4>
+    <p>Arytmie (VF/VT) dominují v prvních hodinách; ruptury volné stěny, septa nebo papilárního svalu typicky hrozí mezi <strong>3. a 7. dnem</strong> v důsledku nekrózy a makrofágové resorpce před zformováním pevné jizvy.</p>
+  `,
+  ekgDemos: [
+    {
+      rhythmId: "stemi",
+      caption: "Akutní STEMI s elevací ST (Pardeeho vlna)",
+      badge: "Emergentní PCI",
+      note: "Konvexní elevace úseku ST splývající s vlnou T. V prvních minutách předchází hrotnatá hyperakutní vlna T.",
+      heartRate: 94
+    },
+    {
+      rhythmId: "vfib",
+      caption: "Komorová fibrilace jako časná komplikace AIM",
+      badge: "Nejčastější příčina smrti",
+      note: "Hlavní příčina náhlé smrti v prvních hodinách infarktu ještě před příjezdem ZZS.",
+      heartRate: 300
+    }
+  ],
+  quiz: [
+    {
+      question: "Co je nejčastější příčinou náhlé smrti v prvních hodinách akutního infarktu myokardu?",
+      options: [
+        "Ruptura papilárního svalu s akutní mitrální regurgitací",
+        "Chronická perikarditida s kalcifikací",
+        "Maligní komorové arytmie, zejména fibrilace komor",
+        "Pravostranné srdeční selhání z plicní hypertenze"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. Ruptura papilárního svalu nastává typicky později (3.–7. den).",
+        "Nesprávně. Konstriktivní perikarditida je dlouhodobý proces.",
+        "Správně! Elektrická nestabilita ischemického myokardu spouští VF/pVT v prvních minutách až hodinách po uzávěru tepny.",
+        "Nesprávně. Plicní hypertenze není hlavní příčinou akutní smrti v prvních hodinách AIM."
+      ]
+    },
+    {
+      question: "Jak se nazývá typická obloukovitá elevace úseku ST na EKG u akutního transmurálního infarktu myokardu (eponym)?",
+      type: "type-in",
+      correct: ["Pardeeho vlna", "Pardeeho"],
+      explanation: "Pardeeho vlna (konvexní elevace ST splývající s vlnou T) odráží akutní transmurální proud poškození při uzávěru koronární tepny."
+    },
+    {
+      question: "Pacient má akutní STEMI spodní stěny (II, III, aVF) a náhle u něj vznikne sinusová bradykardie a hypotenze. Která tepna je nejpravděpodobněji uzavřena?",
+      ekgConfig: { rhythmType: "stemi", heartRate: 52, voltageScaling: 1.0, hasArtifacts: false },
+      options: [
+        "Pravá koronární tepna (ACD / RCA)",
+        "Kmen levé koronární tepny",
+        "Větve ramus diagonalis přední stěny",
+        "Pouze distální marginální větev bez vztahu k převodu"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! ACD (RCA) zásobuje spodní stěnu i SA/AV uzel u většiny lidí a může postihnout i pravou komoru (výrazný vagový tonus a hypotenze).",
+        "Nesprávně. Uzávěr kmene levé koronárky vede k rozsáhlé ischemii přední i laterální stěny a těžkému šoku.",
+        "Nesprávně. Diagonální větve zásobují anterolaterální část levé komory.",
+        "Nesprávně. Takto malá větev nevysvětluje spodní STEMI s bradykardií."
+      ]
+    },
+    {
+      question: "Které mechanické komplikace AIM hrozí nejvíce mezi 3. a 7. dnem po infarktu?",
+      options: [
+        "Ruptura volné stěny komory, defekt septa nebo papilárního svalu",
+        "Izolovaná infekce chlopně a vznik plicního emfyzému",
+        "Akutní kalcifikace celé aortální chlopně",
+        "Těžká hypertrofie levé síně s dilatací plicnice"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! V tomto okně je nekrotický myokard nejvíc změkčený makrofágy, ale ještě není nahrazen pevnou kolagenní jizvou.",
+        "Nesprávně. Nejde o typické mechanické komplikace infarktu.",
+        "Nesprávně. Kalcifikace chlopně probíhá roky.",
+        "Nesprávně. Tyto změny vznikají chronicky."
+      ]
+    }
+  ]
+});
+
+// --- WAVE 2A: PLICNÍ A RESPIRAČNÍ TÉMATA (16 témat) ---
+Object.assign(SPECIAL_1_DETAILS["spec-1-3"], {
+  additionalInfo: `
+    <h4>Spirometrické rozlišení: obstrukce vs. restrikce</h4>
+    <ul>
+      <li><strong>Obstrukce:</strong> klesá především <strong>FEV₁</strong>, takže poměr <strong>FEV₁/FVC &lt; 0,70</strong> (Tiffeneauův index). Roste RV a FRC (air trapping).</li>
+      <li><strong>Restrikce:</strong> klesají <strong>FVC i TLC (&lt; 80 % náležité hodnoty)</strong>; FEV₁ klesá proporcionálně, takže <strong>FEV₁/FVC ≥ 0,70</strong> (normální nebo zvýšený).</li>
+    </ul>
+    <h4>Zkoušková pastička</h4>
+    <p>Pseudorestriktivní obraz (nízké FVC u těžké obstrukce) vzniká při masivním air trappingu. Definitivně je odliší až <strong>bodypletysmografie (TLC)</strong>.</p>
+  `,
+  quiz: [
+    {
+      question: "Která spirometrická kombinace nejspolehlivěji svědčí pro čistě obstrukční ventilační poruchu?",
+      options: [
+        "Normální FEV₁/FVC a snížená TLC",
+        "FEV₁/FVC pod 0,70 a zvýšený RV",
+        "Zvýšený FEV₁/FVC a snížená FVC",
+        "Normální FEV₁ a snížené DLCO"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Snížená TLC při normálním poměru FEV₁/FVC definuje restrikční poruchu.",
+        "Správně! Zpomalený výdech snižuje FEV₁ více než FVC a uzávěr dýchacích cest způsobuje zadržování vzduchu (vyšší RV).",
+        "Nesprávně. Vyšší poměr FEV₁/FVC s nízkou FVC je typický pro restrikci.",
+        "Nesprávně. Izolovaný pokles DLCO ukazuje spíše na poruchu difuze nebo plicní cévní onemocnění."
+      ]
+    },
+    {
+      question: "Které vyšetření jednoznačně potvrdí pravou restrikční poruchu měřením celkové kapacity plic (TLC)?",
+      type: "type-in",
+      correct: ["bodypletysmografie", "pletysmografie"],
+      explanation: "Bodypletysmografie umožňuje změřit i objemy nedostupné běžné spirometrii (RV, FRC, TLC) a odlišit pravou restrikci od těžké obstrukce s air trappingem."
+    },
+    {
+      question: "Proč u restrikčních onemocnění zůstává poměr FEV₁/FVC normální nebo mírně zvýšený?",
+      options: [
+        "Hladká svalovina průdušek je výrazně relaxovaná",
+        "Odpor velkých dýchacích cest klesá pod nulu",
+        "FVC i FEV₁ klesají přibližně stejným podílem",
+        "Produkce surfaktantu zvyšuje poddajnost alveolů"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. Restrikce není primárně způsobena bronchodilatací.",
+        "Nesprávně. Odpor dýchacích cest nemůže být záporný.",
+        "Správně! Elasticita plic bývá zachovaná či zvýšená, takže zmenšený objem se vydechne poměrně rychle.",
+        "Nesprávně. Deficit surfaktantu poddajnost snižuje."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-13"], {
+  additionalInfo: `
+    <h4>Dělení restrikčních poruch podle lokalizace</h4>
+    <ul>
+      <li><strong>Intrapulmonální (vnitřní):</strong> plicní fibróza, sarkoidóza, pneumokoniózy, ARDS — typicky snížená poddajnost plic a snížené <strong>DLCO</strong>.</li>
+      <li><strong>Extrapulmonální (vnější):</strong> kyfoskolióza, těžká obezita, myasthenia gravis, pleurální výpotek, pneumotorax — <strong>DLCO bývá normální</strong> (parenchym je zdravý).</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Který parametr odliší intrapulmonální restrikci (např. fibrózu) od extrapulmonální (např. kyfoskoliózy)?",
+      options: [
+        "Tiffeneauův index (FEV₁/FVC)",
+        "Hladina bikarbonátu v séru",
+        "Difuzní kapacita plic (DLCO)",
+        "Vrcholová výdechová rychlost"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. Poměr FEV₁/FVC je normální nebo zvýšený u obou typů restrikce.",
+        "Nesprávně. Bikarbonát odráží acidobazickou kompenzaci, ne stav parenchymu.",
+        "Správně! Zesílení alveolo-kapilární membrány u fibrózy snižuje DLCO, zatímco u kyfoskoliózy je membrána nepoškozená.",
+        "Nesprávně. PEF není specifický pro rozlišení typu restrikce."
+      ]
+    },
+    {
+      question: "Který z uvedených stavů způsobuje extrapulmonální (mimoplicní) restrikční poruchu?",
+      options: [
+        "Idiopatická plicní fibróza",
+        "Těžká kyfoskolióza hrudníku",
+        "Chronická silikóza plic",
+        "Alveolární proteinóza"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Jde o klasickou intrapulmonální intersticiální restrikci.",
+        "Správně! Deformita hrudního koše omezuje mechanické rozpínání plic zvenčí.",
+        "Nesprávně. Silikóza fibrotizuje samotný plicní parenchym.",
+        "Nesprávně. Jde o poruchu uvnitř alveolů."
+      ]
+    },
+    {
+      question: "Jak se při restrikční poruce mění hodnota celkové kapacity plic (TLC) — slovně jedním slovem?",
+      type: "type-in",
+      correct: ["klesá", "snížená", "sníží", "snižuje"],
+      explanation: "Restrikční ventilační porucha je definována poklesem TLC pod 80 % náležité hodnoty."
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-16"], {
+  additionalInfo: `
+    <h4>Extrémy V/Q poměru a reakce na 100 % O₂</h4>
+    <ul>
+      <li><strong>Zkrat / shunt (V/Q = 0):</strong> perfuze bez ventilace (atelektáza, pneumonie, plicní edém). Hypoxémie je <strong>refrakterní na 100 % O₂</strong>.</li>
+      <li><strong>Mrtvý prostor (V/Q → ∞):</strong> ventilace bez perfuze (plicní embolie, emfyzém).</li>
+      <li><strong>Nízký V/Q (0 &lt; V/Q &lt; 0,8):</strong> částečná hypoventilace (astma, CHOPN) — hypoxémie se <strong>dobře upravuje podáním O₂</strong>.</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Jaký je hlavní důvod, proč hypoxémie při pravolevém plicním zkratu (V/Q = 0) nereaguje na inhalaci 100 % O₂?",
+      options: [
+        "Hemoglobin v neventilované oblasti ztrácí železo",
+        "Krev obtéká neventilované alveoly bez kontaktu s O₂",
+        "Vysoký kyslík okamžitě uzavírá plicní kapiláry",
+        "Oxid uhličitý blokuje vazebná místa pro kyslík"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Hemoglobin zůstává funkční, jen se k němu kyslík nedostane.",
+        "Správně! Zkratová krev přitéká do levé síně neokysličená a mísí se s okysličenou krví (která už je téměř saturovaná).",
+        "Nesprávně. Kyslík naopak působí v plicích vazodilatačně.",
+        "Nesprávně. Nejde o kompetitivní blokádu CO₂ na hemu."
+      ]
+    },
+    {
+      question: "Který klinický stav je prototypem zvýšeného alveolárního mrtvého prostoru (V/Q → ∞)?",
+      type: "type-in",
+      correct: ["plicní embolie", "embolie"],
+      explanation: "U plicní embolie jsou alveoly nadále ventilovány, ale uzávěr větve plicnice přeruší jejich perfuzi."
+    },
+    {
+      question: "Která část plic má ve vzpřímené poloze fyziologicky nejvyšší poměr V/Q?",
+      options: [
+        "Hroty plic (apikální oblasti)",
+        "Báze plic při bránici",
+        "Střední zóna kolem hilu",
+        "Subpleurální okraje dolního laloku"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! V hrotech klesá gravitací perfuze výrazněji než ventilace, takže poměr V/Q dosahuje ~3,0.",
+        "Nesprávně. Na bázích převažuje perfuze nad ventilací (V/Q ~0,6).",
+        "Nesprávně. Ve středu je poměr blízký celkovému průměru ~0,8.",
+        "Nesprávně. Tato oblast nemá nejvyšší V/Q."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-18"], {
+  additionalInfo: `
+    <h4>Fickův zákon difuze</h4>
+    <p>Rychlost difuze plynu je <strong>přímo úměrná ploše</strong> alveolo-kapilární membrány a tlakovému gradientu a <strong>nepřímo úměrná tloušťce</strong> membrány. CO₂ difunduje ~20× snadněji než O₂, proto se poruchy difuze projeví nejdříve <strong>hypoxémií</strong> (zvláště při zátěži).</p>
+    <h4>Alveolo-arteriální diference (A-a gradient)</h4>
+    <p>Zvýšený A-a gradient odlišuje plicní příčinu hypoxémie (difuze, V/Q nepoměr, shunt) od čisté extrapulmonální hypoventilace (kde je A-a gradient normální).</p>
+  `,
+  quiz: [
+    {
+      question: "Proč se porucha difuze přes alveolo-kapilární membránu zpočátku projevuje hypoxémií bez hyperkapnie?",
+      options: [
+        "Ledviny vylučují veškerý CO₂ do moči",
+        "CO₂ difunduje přibližně dvacetkrát rychleji než O₂",
+        "O₂ má menší molekulovou hmotnost než CO₂",
+        "Plicní cirkulace při zátěži zpomaluje průtok krve"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Hlavní vylučování CO₂ zajišťují plíce.",
+        "Správně! Vysoká rozpustnost CO₂ v membráně kompenzuje její zesílení a navíc pomáhá kompenzační hyperventilace.",
+        "Nesprávně. Rozhodující je rozpustnost v tkáni, ne jen molekulová hmotnost.",
+        "Nesprávně. Při zátěži se průtok krve zrychluje a zkracuje čas pro oxygenaci."
+      ]
+    },
+    {
+      question: "U které příčiny hypoxémie zůstává alveolo-arteriální (A-a) gradient fyziologický (nezvýšený)?",
+      options: [
+        "Plicní fibróza s poruchou difuze",
+        "Rozsáhlý pravolevý plicní zkrat",
+        "Čistá centrální hypoventilace",
+        "Těžká pneumonie s konsolidací"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. Zesílená membrána A-a gradient zvětšuje.",
+        "Nesprávně. Shunt výrazně zvyšuje A-a gradient.",
+        "Správně! Při útlumu dechového centra je samotná výměna plynů v alveolech neporušená.",
+        "Nesprávně. Pneumonie vytváří lokální shunt a zvyšuje A-a gradient."
+      ]
+    },
+    {
+      question: "Jaký plyn se v malé koncentraci používá k vyšetření difuzní kapacity plic (DLCO) — vzorec nebo název?",
+      type: "type-in",
+      correct: ["CO", "oxid uhelnatý"],
+      explanation: "Oxid uhelnatý (CO) se velmi silně váže na hemoglobin, takže jeho přestup je limitován samotnou difuzí přes membránu."
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-19"], {
+  additionalInfo: `
+    <h4>Euler-Liljestrandův reflex (hypoxická plicní vazokonstrikce)</h4>
+    <p>Na rozdíl od systémového oběhu reagují plicní arterioly na lokální hypoxii <strong>vazokonstrikcí</strong>. Lokálně to optimalizuje V/Q poměr, ale při globální hypoxii (např. CHOPN) vede k difuznímu zvýšení plicní cévní rezistence a vzniku plicní hypertenze.</p>
+    <h4>Definice plicní hypertenze (ESC/ERS)</h4>
+    <p>Střední tlak v plicnici <strong>mPAP &gt; 20 mmHg</strong> v klidu při pravostranné katetrizaci. Rozlišení: prekapilární (PAWP ≤ 15 mmHg) vs. postkapilární (PAWP &gt; 15 mmHg).</p>
+  `,
+  ekgDemos: [
+    {
+      rhythmId: "rbbb",
+      caption: "Blokáda pravého raménka u přetížení PK",
+      badge: "Plicní hypertenze / PE",
+      note: "Akutní či chronické zvýšení afterloadu pravé komory může vyvolat neúplnou/úplnou RBBB, osu doprava a obraz S1Q3T3.",
+      heartRate: 102
+    }
+  ],
+  quiz: [
+    {
+      question: "Jak reagují plicní arterioly na lokální alveolární hypoxii na rozdíl od cév systémového oběhu?",
+      options: [
+        "Prudkou vazodilatací pro přívod krve",
+        "Vazokonstrikcí (Euler-Liljestrandův reflex)",
+        "Zástavou produkce surfaktantu v okolí",
+        "Zvýšenou propustností pro albumin"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Vazodilatace nastává v systémových cévách, ne v plicním řečišti.",
+        "Správně! Hypoxická vazokonstrikce přesměruje krev z nevětraných alveolů do lépe ventilovaných oblastí.",
+        "Nesprávně. Nejde o primární mechanismus regulace surfaktantu.",
+        "Nesprávně. Přesun albuminu není součástí reflexní regulace odporu."
+      ]
+    },
+    {
+      question: "Jaká hodnota středního tlaku v plicnici (mPAP) definuje podle současných ESC/ERS doporučení plicní hypertenzi?",
+      options: [
+        "Nad 10 mmHg",
+        "Nad 20 mmHg",
+        "Nad 35 mmHg",
+        "Nad 50 mmHg"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. 10–14 mmHg je normální hodnota mPAP.",
+        "Správně! Hranice byla v novějších ESC/ERS doporučeních snížena z původních 25 na > 20 mmHg.",
+        "Nesprávně. To už odpovídá výraznější plicní hypertenzi.",
+        "Nesprávně. Taková hodnota značí těžkou plicní hypertenzi."
+      ]
+    },
+    {
+      question: "Jak se jmenuje reflexní plicní vazokonstrikce při alveolární hypoxii (eponymní dvojice)?",
+      type: "type-in",
+      correct: ["Euler-Liljestrandův", "Euler-Liljestrand", "Eulerův-Liljestrandův"],
+      explanation: "Euler-Liljestrandův reflex chrání před plicním zkratem přesměrováním krve k ventilovaným alveolům."
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-22"], {
+  additionalInfo: `
+    <h4>Tenzní pneumotorax – život ohrožující stav</h4>
+    <p>Ventilový mechanismus vpouští vzduch do pleurální dutiny při nádechu, ale brání jeho úniku při výdechu. Rychle stoupající nitrohrudní tlak <strong>stlačuje duté žíly a přesouvá mediastinum na zdravou stranu</strong> → akutní <strong>obstrukční šok</strong>.</p>
+    <h4>Fluidothorax: Lightova kritéria (exsudát vs. transsudát)</h4>
+    <p>Exsudát splňuje alespoň jedno z kritérií: protein výpotek/sérum &gt; 0,5; LDH výpotek/sérum &gt; 0,6; nebo LDH výpotku &gt; 2/3 horní hranice normy v séru.</p>
+  `,
+  ekgDemos: [
+    {
+      rhythmId: "pea",
+      caption: "PEA při tenzním pneumotoraxu",
+      badge: "4T – reverzibilní příčina",
+      note: "Těžký tenzní PNO brání žilnímu návratu do srdce — monitor ukazuje elektrickou aktivitu bez hmatného pulzu.",
+      heartRate: 118
+    }
+  ],
+  quiz: [
+    {
+      question: "Jaký typ šoku bezprostředně vyvolává tenzní pneumotorax?",
+      options: [
+        "Distribuční (vazoplegický) šok",
+        "Obstrukční šok",
+        "Kardiogenní šok z ischemie",
+        "Hypovolemický šok ze ztráty plazmy"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Vazoplegie dominuje u septického či anafylaktického šoku.",
+        "Správně! Vysoký pleurální tlak stlačuje duté žíly a srdce, čímž mechanicky blokuje žilní návrat a plnění.",
+        "Nesprávně. Myokard samotný nebývá primárně ischemický.",
+        "Nesprávně. Celkový intravaskulární objem neklesá."
+      ]
+    },
+    {
+      question: "Na kterou stranu se u tenzního pneumotoraxu přesouvá trachea a mediastinum?",
+      type: "type-in",
+      correct: ["zdravou", "na zdravou", "kontralaterální", "protilehlou"],
+      explanation: "Přetlak v postižené pleurální dutině odtlačuje srdce, velké cévy i tracheu směrem ke zdravé (protilehlé) straně."
+    },
+    {
+      question: "Který z těchto parametrů v Lightových kritériích svědčí pro exsudát (zánětlivý/nádorový výpotek)?",
+      options: [
+        "Poměr proteinů výpotek/sérum pod 0,3",
+        "Poměr LDH výpotek/sérum nad 0,6",
+        "Čirý vzhled bez přítomnosti leukocytů",
+        "Nízká hustota tekutiny pod 1012"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Nízký poměr proteinů svědčí pro transsudát (např. při srdečním selhání).",
+        "Správně! Zvýšená LDH a bílkoviny vznikají v důsledku poškození buněk a zvýšené permeability kapilár.",
+        "Nesprávně. Transsudát bývá čirý a chudý na buňky.",
+        "Nesprávně. Nízká specifická hmotnost patří k transsudátu."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-23"], {
+  additionalInfo: `
+    <h4>Fáze klasické lobární pneumonie</h4>
+    <p>1. <strong>Překrvení (kongesce)</strong> → 2. <strong>Červená hepatizace</strong> (fibrin, erytrocyty, neutrofily) → 3. <strong>Šedá hepatizace</strong> (rozpad erytrocytů, hojné neutrofily) → 4. <strong>Rezoluce</strong> (enzymatická lýza a resorpce exsudátu makrofágy).</p>
+    <h4>Patofyziologie hypoxémie</h4>
+    <p>Alveoly vyplněné zánětlivým exsudátem nejsou ventilovány, ale zůstávají perfundovány → vzniká lokální <strong>pravolevý plicní zkrat (V/Q = 0)</strong>.</p>
+  `,
+  quiz: [
+    {
+      question: "Jaký patofyziologický mechanismus primárně způsobuje hypoxémii při rozsáhlé lobární pneumonii?",
+      options: [
+        "Lokální pravolevý zkrat v konsolidovaném laloku",
+        "Zúžení průdušnice při nádechu",
+        "Zvýšený mrtvý prostor bez alveolární ventilace",
+        "Útlum dechového centra v prodloužené míše"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Exsudát brání vstupu vzduchu do stále perfundovaných alveolů (V/Q = 0).",
+        "Nesprávně. Pneumonie nezužuje primárně tracheu.",
+        "Nesprávně. Mrtvý prostor vzniká při poruše perfuze (např. embolie).",
+        "Nesprávně. Pacient naopak obvykle hyperventiluje."
+      ]
+    },
+    {
+      question: "Jaký je rozdíl v hlavním mikrobiologickém nálezu mezi typickou a atypickou pneumonií?",
+      options: [
+        "Typická je vždy virová bez exsudátu",
+        "Atypickou vyvolávají výhradně parazité",
+        "Atypická postihuje spíše intersticium (např. Mycoplasma)",
+        "Typická nezpůsobuje horečku ani leukocytózu"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. Typickou lobární pneumonii působí hlavně bakterie (Streptococcus pneumoniae).",
+        "Nesprávně. Atypické pneumonie působí hlavně intracelulární bakterie (Mycoplasma, Chlamydophila, Legionella) nebo viry.",
+        "Správně! Atypické patogeny vyvolávají hlavně intersticiální zánět s minimálním poslechovým nálezem a suchým kašlem.",
+        "Nesprávně. Typická pneumonie mívá vysokou horečku a leukocytózu."
+      ]
+    },
+    {
+      question: "Jak se označuje proces vyplnění alveolů tekutinou a zánětlivým exsudátem, typický pro obraz pneumonie na RTG?",
+      type: "type-in",
+      correct: ["konsolidace", "hepatizace"],
+      explanation: "Konsolidace (alveolární výplň exsudátem) způsobuje na RTG homogenní zastínění a poslechově trubicové dýchání."
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-24"], {
+  additionalInfo: `
+    <h4>Kardiogenní vs. nekardiogenní plicní edém (Starlingova rovnice)</h4>
+    <ul>
+      <li><strong>Kardiogenní (hydrostatický):</strong> roste hydrostatický tlak v plicních kapilárách (typicky PCWP &gt; 18 mmHg u selhání LK nebo mitrální stenózy).</li>
+      <li><strong>Nekardiogenní (permeabilní):</strong> poškození alveolo-kapilární membrány zvyšuje její propustnost pro proteiny i při normálním PCWP (např. ARDS, sepse, inhalace toxických plynů).</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Který parametr Starlingovy rovnice je primárně zvýšen u kardiogenního plicního edému?",
+      options: [
+        "Onkotický tlak v plicních kapilárách",
+        "Hydrostatický tlak v plicních kapilárách",
+        "Intersticiální lymfatická drenáž",
+        "Obsah surfaktantu na povrchu alveolů"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Pokles onkotického tlaku podporuje edém, ale hlavní příčinou kardiogenního edému je přetlak.",
+        "Správně! Selhávající levá komora zvyšuje zpětný tlak v plicních žilách a kapilárách (PCWP > 18 mmHg).",
+        "Nesprávně. Lymfatická drenáž edému brání, při přetížení však nestačí.",
+        "Nesprávně. Surfaktant se při edému ředí, ale není primární příčinou kardiogenního úniku tekutin."
+      ]
+    },
+    {
+      question: "Co nejlépe odlišuje nekardiogenní plicní edém (ARDS) od kardiogenního při měření tlaku v zaklínění?",
+      options: [
+        "Normální tlak v zaklínění (PCWP ≤ 18 mmHg)",
+        "Výrazně vyšší PCWP nad 30 mmHg",
+        "Absence jakéhokoli poklesu SpO₂",
+        "Normální nález na RTG snímku hrudníku"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! U nekardiogenního edému je hlavním problémem poškozená membrána, nikoli vysoký hydrostatický tlak.",
+        "Nesprávně. Vysoký PCWP definuje kardiogenní etiologii.",
+        "Nesprávně. Oba typy plicního edému způsobují závažnou hypoxémii.",
+        "Nesprávně. Na RTG bývají difuzní bilaterální infiltráty."
+      ]
+    },
+    {
+      question: "Jak se jmenuje rovnice popisující rovnováhu hydrostatického a onkotického tlaku mezi kapilárou a intersticiem?",
+      type: "type-in",
+      correct: ["Starlingova", "Starlingova rovnice", "Starlingův zákon"],
+      explanation: "Starlingova rovnice vysvětluje přesun tekutin přes kapilární stěnu při vzniku otoků včetně plicního edému."
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-26"], {
+  additionalInfo: `
+    <h4>Dva hlavní mechanismy bronchiální obstrukce</h4>
+    <ul>
+      <li><strong>Intraluminální / stěnový (astma, chronická bronchitida):</strong> bronchospasmus hladké svaloviny, edém sliznice, hypertrofie žlázek a vazký hlen.</li>
+      <li><strong>Extramurální ztráta opory (emfyzém):</strong> destrukce elastických vláken vede k předčasnému <strong>exspiračnímu kolapsu</strong> malých dýchacích cest (dynamická komprese).</li>
+    </ul>
+    <p>Prodloužené exspirium a pískoty jsou typickým poslechovým korelátem obstrukce.</p>
+  `,
+  quiz: [
+    {
+      question: "Proč se obstrukce dýchacích cest projevuje zejména při výdechu (exspiriu)?",
+      options: [
+        "V inspiriu jsou průdušky úplně uzavřeny",
+        "Při nádechu se snižuje aktivita srdce",
+        "Pozitivní nitrohrudní tlak při výdechu stlačuje průdušky",
+        "Surfaktant brání průtoku vzduchu pouze při výdechu"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. Při nádechu tah okolního parenchymu průdušky naopak rozšiřuje.",
+        "Nesprávně. To není příčinou dynamické obstrukce.",
+        "Správně! Zvláště při úsilném výdechu a ztrátě elastické opory (emfyzém) stoupá okolní tlak a způsobí kolaps dýchacích cest.",
+        "Nesprávně. Surfaktant stabilizuje alveoly, není brzdou výdechu."
+      ]
+    },
+    {
+      question: "Jaký tvar má výdechová část křivky průtok–objem u intratorakální obstrukční poruchy?",
+      type: "type-in",
+      correct: ["konkávní", "vykrojená", "prohnutá"],
+      explanation: "Typický konkávní (vykrojený) pokles výdechové křivky průtok–objem odráží zpomalení proudění vzduchu v malých dýchacích cestách."
+    },
+    {
+      question: "Který parametr se u těžké obstrukce s air trappingem typicky zvyšuje?",
+      options: [
+        "Vitální kapacita (VC)",
+        "Reziduální objem (RV)",
+        "Maximální minutová ventilace",
+        "Tiffeneauův index (FEV₁/FVC)"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Vitální kapacita bývá snížena na úkor většího RV.",
+        "Správně! Vzduch se při nedokonalém výdechu hromadí v plicích, roste RV i FRC.",
+        "Nesprávně. MVV je při obstrukci snížená.",
+        "Nesprávně. Tiffeneauův index klesá pod 0,70."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-27"], {
+  additionalInfo: `
+    <h4>Klinické znaky obstrukce horních dýchacích cest (HDC)</h4>
+    <ul>
+      <li><strong>Inspirační stridor:</strong> vysoký pískavý zvuk při nádechu (extratorakální obstrukce — např. edém hrtanu, epiglotitida, cizí těleso).</li>
+      <li><strong>Křivka průtok–objem:</strong> oploštění (plateau) inspirační větve u variabilní extratorakální obstrukce; oploštění obou větví u fixované stenózy trachey.</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Který poslechový fenomén je typický pro akutní extratorakální obstrukci horních dýchacích cest (např. edém hrtanu)?",
+      options: [
+        "Tiché chrůpky při bázích plic",
+        "Hlasitý inspirační stridor",
+        "Výhradně exspirační pískoty",
+        "Pleurální třecí šelest"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Chrůpky ukazují na tekutinu v alveolech (edém, pneumonie).",
+        "Správně! Při nádechu podtlak přitahuje stěny mimoplicní části HDC k sobě a zužuje průsvit.",
+        "Nesprávně. Exspirační pískoty svědčí pro obstrukci dolních dýchacích cest.",
+        "Nesprávně. Třecí šelest je známkou zánětu pleury."
+      ]
+    },
+    {
+      question: "Jak se při variabilní extratorakální obstrukci mění inspirační větev křivky průtok–objem?",
+      options: [
+        "Stává se nápadně špičatou",
+        "Je výrazně oploštěná (plateau)",
+        "Zcela kopíruje fyziologický tvar",
+        "Ukazuje dvojnásobný průtok"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Špičatý průběh vzniká u neomezeného nádechu.",
+        "Správně! Podtlak při nádechu dynamicky omezuje průchod vzduchu zúženým místem a vytváří ploché plateau.",
+        "Nesprávně. Tvar křivky je typicky deformován.",
+        "Nesprávně. Průtok je omezen, ne zdvojnásoben."
+      ]
+    },
+    {
+      question: "Jak se nazývá hrubý vysoký zvuk vznikající při zúžení hrtanu nebo trachey?",
+      type: "type-in",
+      correct: ["stridor"],
+      explanation: "Stridor je typickým varovným příznakem obstrukce horních dýchacích cest a vyžaduje rychlé zhodnocení průchodnosti."
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-33"], {
+  additionalInfo: `
+    <h4>Cystická fibróza (CF) – genetická podstata</h4>
+    <p>Autozomálně recesivní mutace v genu <strong>CFTR</strong> (chloridový kanál na chromozomu 7, nejčastěji <strong>ΔF508</strong>). Porucha transportu Cl⁻ a druhotná resorpce Na⁺ a vody vedou k produkci <strong>extrémně vazkého hlenu</strong> v dýchacích cestách, pankreatu (exokrinní insuficience) a žlučovodech. Diagnosticky je zvýšená koncentrace chloridů v potu (&gt; 60 mmol/l).</p>
+  `,
+  quiz: [
+    {
+      question: "Který iontový kanál je primárně poškozen u cystické fibrózy?",
+      type: "type-in",
+      correct: ["CFTR", "chloridový kanál", "chloridový"],
+      explanation: "Mutace genu CFTR narušuje chloridový kanál, což zahušťuje sekrety exokrinních žláz (plíce, pankreas, potní žlázy)."
+    },
+    {
+      question: "Proč u cystické fibrózy dochází k opakovaným těžkým bakteriálním infekcím dýchacích cest (např. Pseudomonas)?",
+      options: [
+        "Úplně chybí produkce protilátek IgG",
+        "Vazký dehydratovaný hlen blokuje mukociliární clearance",
+        "Plicní tepny se uzavírají mikrotromby",
+        "Hladká svalovina průdušek je atrofická"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Protilátková imunita je zachována.",
+        "Správně! Zahuštěný hlen brání pohybu řasinek a vytváří ideální prostředí pro chronickou kolonizaci a vznik bronchiektázií.",
+        "Nesprávně. Primární problém není trombóza plicních tepen.",
+        "Nesprávně. Atrofie hladké svaloviny není příčinou kolonizace."
+      ]
+    },
+    {
+      question: "Jaký je hlavní nález při klasickém potním testu u pacienta s cystickou fibrózou?",
+      options: [
+        "Výrazně snížená koncentrace sodíku pod 10 mmol/l",
+        "Zvýšená koncentrace chloridů nad 60 mmol/l",
+        "Přítomnost glukózy nad 15 mmol/l",
+        "Nulová hladina všech elektrolytů"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. V potních žlázách selhává zpětná resorpce NaCl, takže sodík i chloridy v potu stoupají.",
+        "Správně! Porucha CFTR v potních kanálcích znemožňuje vstřebávání chloridů, proto je pot typicky výrazně slaný.",
+        "Nesprávně. Glukóza v potu není diagnostickým kritériem CF.",
+        "Nesprávně. Elektrolyty jsou v potu naopak zvýšené."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-35"], {
+  additionalInfo: `
+    <h4>Dva typy chronického respiračního selhání</h4>
+    <ul>
+      <li><strong>Typ I (hypoxemické / parciální):</strong> PaO₂ &lt; 8,0 kPa, normální nebo snížený PaCO₂.</li>
+      <li><strong>Typ II (hyperkapnické / globální):</strong> PaO₂ &lt; 8,0 kPa <strong>a současně PaCO₂ &gt; 6,0–6,7 kPa</strong> (chronická alveolární hypoventilace).</li>
+    </ul>
+    <p>Chronická hyperkapnie vede k <strong>renální kompenzaci</strong> (retence HCO₃⁻) a chronické hypoxémie k <strong>sekundární polyglobulii</strong> (EPO) a plicní hypertenzi (cor pulmonale).</p>
+  `,
+  quiz: [
+    {
+      question: "Jaká změna v krevních plynech a ABR je typická pro plně kompenzované chronické respirační selhání typu II?",
+      options: [
+        "Nízký PaCO₂ a nízký HCO₃⁻",
+        "Vysoký PaCO₂ a zvýšený HCO₃⁻",
+        "Normální PaCO₂ a vysoký laktát",
+        "Nízký PaO₂ a pH hluboko pod 7,1"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. To odpovídá spíše chronické respirační alkalóze.",
+        "Správně! Ledviny postupně zadržují bikarbonáty, aby udržely pH krve blízko normy i přes trvale vysoký PaCO₂.",
+        "Nesprávně. To neodpovídá globálnímu respiračnímu selhání.",
+        "Nesprávně. Při chronické kompenzaci není pH tak hluboce snížené."
+      ]
+    },
+    {
+      question: "Který hormon stimuluje kostní dřeň ke vzniku sekundární polyglobulie při chronické hypoxémii?",
+      type: "type-in",
+      correct: ["erytropoetin", "EPO"],
+      explanation: "Hypoxie v peritubulárních buňkách ledvin aktivuje HIF a zvyšuje sekreci erytropoetinu (EPO)."
+    },
+    {
+      question: "Proč může nekontrolovaná aplikace vysokého průtoku O₂ u těžké CHOPN s chronickou hyperkapnií zhoršit acidózu?",
+      options: [
+        "Kyslík okamžitě rozpouští krevní sraženiny v plicích",
+        "Snižuje hypoxický dechový podnět a zhoršuje V/Q nepoměr",
+        "Způsobuje prudkou aktivaci inzulínu a hypoglykémii",
+        "Zastavuje vylučování bikarbonátů v ledvinách"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Kyslík nemá trombolytický účinek.",
+        "Správně! Zrušení hypoxické vazokonstrikce zvýší fyziologický mrtvý prostor a spolu s Haldaneovým efektem i poklesem ventilačního pohonu prohloubí retenci CO₂.",
+        "Nesprávně. Nemá tento metabolický účinek.",
+        "Nesprávně. Renální kompenzace se nemění během několika minut."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-36"], {
+  additionalInfo: `
+    <h4>Klíčové rozdíly: Astma bronchiale vs. CHOPN</h4>
+    <ul>
+      <li><strong>Astma:</strong> eosinofilní zánět (Th2, IL-4/5/13), <strong>reverzibilní</strong> obstrukce (po salbutamolu FEV₁ stoupne ≥ 12 % a ≥ 200 ml), DLCO normální.</li>
+      <li><strong>CHOPN:</strong> neutrofilní/makrofágový zánět (kouření), <strong>málo reverzibilní</strong> či fixovaná obstrukce, při emfyzému výrazně klesá <strong>DLCO</strong>.</li>
+    </ul>
+    <h4>Emfyzém: nerovnováha proteáz</h4>
+    <p>Zásadní roli hraje nadbytek elastáz (z neutrofilů a makrofágů) nebo deficit <strong>α₁-antitrypsinu</strong> (panacinární emfyzém dolních laloků u mladých nekuřáků).</p>
+  `,
+  quiz: [
+    {
+      question: "Jaký výsledek bronchodilatačního testu (po inhalaci salbutamolu) podporuje diagnózu bronchiálního astmatu oproti CHOPN?",
+      options: [
+        "Pokles FEV₁ o více než 15 %",
+        "Vzestup FEV₁ nejméně o 12 % a 200 ml",
+        "Nulová změna všech objemů",
+        "Výrazný pokles DLCO pod 50 %"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Pokles po bronchodilatanciu není pozitivní test reverzibility.",
+        "Správně! Významná reverzibilita bronchospasmu je klasickým rozlišovacím znakem astmatu.",
+        "Nesprávně. Fixovaná obstrukce bez odpovědi svědčí spíše pro CHOPN.",
+        "Nesprávně. Nízké DLCO je znakem emfyzému, nikoli nekomplikovaného astmatu."
+      ]
+    },
+    {
+      question: "Deficit kterého inhibitoru proteáz predisponuje mladé jedince ke vzniku panacinárního plicního emfyzému?",
+      type: "type-in",
+      correct: ["alfa-1-antitrypsin", "α1-antitrypsin", "AAT", "alfa 1 antitrypsin"],
+      explanation: "Deficit α₁-antitrypsinu umožňuje nekontrolovanou aktivitu neutrofilní elastázy, která ničí alveolární septa (i jaterní parenchym)."
+    },
+    {
+      question: "Které zánětlivé buňky a cytokiny typicky dominují u alergického bronchiálního astmatu?",
+      options: [
+        "Eozinofily a Th2 lymfocyty",
+        "Výhradně plazmatické buňky bez IgE",
+        "Osteoklasty a fibroblastické buňky",
+        "Neutrofily bez účasti histaminu"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Th2 imunitní odpověď (IL-4, IL-5, IL-13), eozinofily a IgE na mastocytech řídí typický astmatický zánět.",
+        "Nesprávně. IgE má u alergického astmatu ústřední roli.",
+        "Nesprávně. Osteoklasty se účastní kostní resorpce.",
+        "Nesprávně. Neutrofilní zánět dominuje spíše u CHOPN než u klasického alergického astmatu."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-46"], {
+  additionalInfo: `
+    <h4>Hlavní typy atelektázy</h4>
+    <ul>
+      <li><strong>Resorpční (obstrukční):</strong> uzávěr bronchu (hlenová zátka, nádor, cizí těleso) → vzduch se vstřebá → kolaps úseku, <strong>mediastinum se táhne NA postiženou stranu</strong>.</li>
+      <li><strong>Kompresní (pasivní):</strong> útlak plíce zvenčí (fluidothorax, pneumotorax, tumor) → <strong>mediastinum se odtlačuje na zdravou stranu</strong>.</li>
+      <li><strong>Adhezivní:</strong> ztráta surfaktantu (ARDS, novorozenecký RDS).</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Na kterou stranu se při rozsáhlé resorpční atelektáze jednoho plicního laloku přesouvá mediastinum?",
+      type: "type-in",
+      correct: ["postiženou", "na postiženou", "ipsilaterální", "nemocnou"],
+      explanation: "Ztráta objemu v kolabované plíci vytváří podtlak, který přitahuje mediastinum i bránici směrem k postižené straně."
+    },
+    {
+      question: "Která z těchto příčin vede k adhezivní atelektáze?",
+      options: [
+        "Uzávěr hlavního bronchu aspirací oříšku",
+        "Rozsáhlý fluidothorax v pleurální dutině",
+        "Nedostatek plicního surfaktantu",
+        "Vazivová jizva po proběhlé tuberkulóze"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. Cizí těleso působí resorpční (obstrukční) atelektázu.",
+        "Nesprávně. Výpotek působí kompresní atelektázu.",
+        "Správně! Bez surfaktantu prudce stoupá povrchové napětí a alveoly kolabují (typicky u novorozeneckého RDS nebo ARDS).",
+        "Nesprávně. Jizva způsobuje kontrakční (jizevnatou) atelektázu."
+      ]
+    },
+    {
+      question: "Jaký vliv má akutní atelektáza větší části plíce na poměr V/Q?",
+      options: [
+        "Vytváří ideální rovnováhu 1,0",
+        "Vytváří oblast zkratu (V/Q = 0)",
+        "Zvyšuje pouze alveolární mrtvý prostor",
+        "Zabraňuje jakékoli perfuzi zdravé plíce"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Kolabovaný úsek není ventilován.",
+        "Správně! Neventilované alveoly jsou zpočátku dále perfundovány, dokud nenastoupí hypoxická vazokonstrikce.",
+        "Nesprávně. Mrtvý prostor nastává při přerušení perfuze.",
+        "Nesprávně. Krev se naopak postupně přesměrovává do zdravé plíce."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-47"], {
+  additionalInfo: `
+    <h4>Berlínská kritéria ARDS</h4>
+    <ul>
+      <li>Akutní začátek do <strong>1 týdne</strong> od známého inzultu (sepse, aspirace, trauma, těžká pankreatitida).</li>
+      <li>Oboustranné plicní infiltráty na RTG/CT nevysvětlené výpotkem ani atelektázou.</li>
+      <li><strong>Nevyplývá ze srdečního selhání</strong> ani z objemového přetížení.</li>
+      <li>Porucha oxygenace při PEEP ≥ 5 cm H₂O: lehký PaO₂/FiO₂ 200–300, střední 100–200, těžký ≤ 100 mmHg.</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Co je celkově nejčastější spouštěcí příčinou (rizikovým faktorem) ARDS?",
+      type: "type-in",
+      correct: ["sepse", "septický šok"],
+      explanation: "Těžká sepse vyvolává systémovou zánětlivou bouři, která poškozuje endotel plicních kapilár i alveolární epitel."
+    },
+    {
+      question: "Který histologický obraz je pro časnou (exsudativní) fázi ARDS charakteristický?",
+      options: [
+        "Difuzní alveolární poškození s hyalinními membránami",
+        "Izolovaná hypertrofie hladkého svalu bronchů",
+        "Rozsáhlá kalcifikace viscerální pleury",
+        "Kaseózní granulomy s obrovskými buňkami"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Únik proteinů a fibrinu do alveolů spolu s nekrotickými pneumocyty vytváří hyalinní membrány a masivně zhoršuje difuzi.",
+        "Nesprávně. To je znak bronchiálního astmatu.",
+        "Nesprávně. Kalcifikace pleury vzniká chronicky (např. azbestóza, starý empyém).",
+        "Nesprávně. To je znak tuberkulózy."
+      ]
+    },
+    {
+      question: "Jaký hlavní poměr se v Berlínských kritériích používá k určení závažnosti ARDS?",
+      options: [
+        "FEV₁ / FVC",
+        "PaO₂ / FiO₂",
+        "Na⁺ / K⁺ v séru",
+        "Bilirubin / albumin"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. To je Tiffeneauův index pro spirometrii.",
+        "Správně! Horovitzův index (PaO₂/FiO₂) vyjadřuje tíži poruchy oxygenace ve vztahu k frakci vdechovaného kyslíku.",
+        "Nesprávně. Elektrolyty neurčují tíži ARDS.",
+        "Nesprávně. Tyto parametry hodnotí funkci jater."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-48"], {
+  additionalInfo: `
+    <h4>Dělení akutního respiračního selhání (ARF)</h4>
+    <ul>
+      <li><strong>Typ I (hypoxemické):</strong> PaO₂ &lt; 8,0 kPa při normálním nebo nízkém PaCO₂ (ARDS, pneumonie, edém plic, PE).</li>
+      <li><strong>Typ II (hyperkapnické / ventilační):</strong> PaCO₂ &gt; 6,7 kPa při selhání dechové pumpy (útlum CNS předávkováním opioidy, myasthenia, těžká exacerbace CHOPN).</li>
+    </ul>
+    <p>U <strong>akutní</strong> hyperkapnie nestihnou ledviny kompenzovat → vyvíjí se <strong>nekompenzovaná respirační acidóza</strong> s prudkým poklesem pH.</p>
+  `,
+  quiz: [
+    {
+      question: "Jaký nález v acidobazické rovnováze provází akutní intoxikaci opioidy s útlumem dechového centra?",
+      options: [
+        "Nízký PaCO₂ a pH nad 7,50",
+        "Vysoký PaCO₂ a nízké pH (akutní respirační acidóza)",
+        "Normální PaCO₂ a vysoký bikarbonát",
+        "Výrazný pokles laktátu s alkalózou"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. To je respirační alkalóza z hyperventilace.",
+        "Správně! Ledviny nestihnou během minut/hodin zvýšit HCO₃⁻, takže vzestup PaCO₂ rychle snižuje pH.",
+        "Nesprávně. Vysoký HCO₃⁻ značí chronickou kompenzaci.",
+        "Nesprávně. Hypoxie při útlumu dýchání laktát nesnižuje."
+      ]
+    },
+    {
+      question: "Který typ akutního respiračního selhání je definován jako hypoxémie bez hyperkapnie?",
+      type: "type-in",
+      correct: ["typ I", "I", "hypoxemické", "parciální", "typ 1"],
+      explanation: "ARF typu I (hypoxemické / parciální) vyjadřuje poruchu oxygenace (V/Q nepoměr, shunt, difuze) při zachované ventilaci."
+    },
+    {
+      question: "Proč u akutní exacerbace těžkého astmatického záchvatu představuje náhlá „normalizace“ nebo vzestup PaCO₂ varovný znak?",
+      options: [
+        "Znamená rychlé uzdravení bronchospasmu",
+        "Ukazuje na vyčerpání dechových svalů a selhávání ventilace",
+        "Je přímým důsledkem zvýšené diurézy",
+        "Potvrzuje fyziologickou spánkovou fázi pacienta"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Pacient v těžkém záchvatu by měl mít PaCO₂ snížený z hyperventilace.",
+        "Správně! Vzestup PaCO₂ při dušnosti signalizuje únavu dýchacích svalů a hrozící zástavu dýchání.",
+        "Nesprávně. Diuréza takto nezvyšuje PaCO₂.",
+        "Nesprávně. Jde o kritickou známku respirační únavy."
+      ]
+    }
+  ]
+});
+
+// --- WAVE 2B: CÉVNÍ, HYPERTENZE, HYPOTENZE A PORTÁLNÍ HYPERTENZE (5 témat) ---
+Object.assign(SPECIAL_1_DETAILS["spec-1-4"], {
+  additionalInfo: `
+    <h4>Klasifikace portální hypertenze podle místa blokády</h4>
+    <ul>
+      <li><strong>Prehepatální:</strong> trombóza v. portae nebo v. lienalis (játra sama bývají normální).</li>
+      <li><strong>Intrahepatální (nejčastější):</strong> jaterní cirhóza (sinusoidální blokáda vazivem a ztráta fenestrací), schistosomóza (presinusoidální).</li>
+      <li><strong>Posthepatální:</strong> Budd-Chiariho syndrom (trombóza jaterních žil), těžké pravostranné srdeční selhání.</li>
+    </ul>
+    <h4>Hlavní portokavální anastomózy</h4>
+    <p>Jícnové a žaludeční varixy (riziko život ohrožujícího krvácení), rektální pleteně (hemoroidy) a periumbilikální žíly (<em>caput medusae</em>).</p>
+  `,
+  quiz: [
+    {
+      question: "Jaký hlavní patofyziologický mechanismus vede ke vzniku ascitu při jaterní cirhóze s portální hypertenzí?",
+      options: [
+        "Vysoký sinusoidální tlak a hypoalbuminémie",
+        "Akutní uzávěr renálních tepen trombem",
+        "Nadprodukce aldosteronu z nádoru hypofýzy",
+        "Zvýšený onkotický tlak v portálním řečišti"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Zvýšený hydrostatický tlak v jaterních sinusoidech v kombinaci s poklesem onkotického tlaku (hypoalbuminémie) a aktivací RAAS vytlačuje tekutinu do peritonea.",
+        "Nesprávně. Renální tepny nejsou primárně uzavřeny.",
+        "Nesprávně. Aldosteron roste sekundárně přes aktivaci RAAS ze splanchnické vazodilatace, nikoli z hypofýzy.",
+        "Nesprávně. Onkotický tlak je při cirhóze naopak snížený."
+      ]
+    },
+    {
+      question: "Která z následujících příčin patří mezi posthepatální formy portální hypertenze?",
+      options: [
+        "Alkoholová jaterní cirhóza",
+        "Izolovaná trombóza v. portae",
+        "Trombóza jaterních žil (Budd-Chiari)",
+        "Jaterní postižení u schistosomózy"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. Cirhóza je klasickou intrahepatální (sinusoidální) příčinou.",
+        "Nesprávně. Trombóza portální žíly je prehepatální blokáda.",
+        "Správně! Budd-Chiariho syndrom blokuje odtok krve za játry (posthepatálně).",
+        "Nesprávně. Schistosomóza poškozuje portální řečiště uvnitř jater (presinusoidálně)."
+      ]
+    },
+    {
+      question: "Jak se latinsky nazývají rozšířené periumbilikální kolaterály na břišní stěně u portální hypertenze (dvě slova)?",
+      type: "type-in",
+      correct: ["caput medusae"],
+      explanation: "Caput medusae vzniká rekanalizací umbilikální žíly a odvádí přetlakovou krev z v. portae do systémového žilního oběhu."
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-6"], {
+  additionalInfo: `
+    <h4>Hlavní mechanismy systémové arteriální hypotenze</h4>
+    <ul>
+      <li><strong>Hypovolemie:</strong> ztráta krve, dehydratace, popáleniny → pokles preloadu a tepového objemu.</li>
+      <li><strong>Pokles periferního odporu (vazoplegie):</strong> sepse, anafylaxe, neurogenní šok, ortostatická dysautonomie.</li>
+      <li><strong>Pokles srdečního výdeje:</strong> kardiogenní šok, arytmie, tamponáda.</li>
+    </ul>
+    <p>Baroreceptorový reflex v karotickém sinu a oblouku aorty při poklesu TK okamžitě tlumí parasympatikus a aktivuje <strong>sympatikus</strong> (tachykardie, vazokonstrikce).</p>
+  `,
+  ekgDemos: [
+    {
+      rhythmId: "tachykardie",
+      caption: "Reflexní sinusová tachykardie u hypotenze",
+      badge: "Baroreceptorový reflex",
+      note: "Kompenzační zrychlení srdeční frekvence při hypovolémii nebo vazodilataci. Chybí u neurogenního šoku a při betablokádě.",
+      heartRate: 118
+    },
+    {
+      rhythmId: "bradykardie",
+      caption: "Sinusová bradykardie (vazovagální synkopa)",
+      badge: "Vagová převaha",
+      note: "U neurokardiogenní (vazovagální) synkopy může náhlý vagový impuls vést k bradykardii i vazodilataci s krátkodobou hypoperfuzí mozku.",
+      heartRate: 44
+    }
+  ],
+  quiz: [
+    {
+      question: "Co znamená klasická definice ortostatické hypotenze při postavení pacienta do 3 minut?",
+      options: [
+        "Pokles STK ≥ 10 mmHg nebo DTK ≥ 5 mmHg",
+        "Pokles STK ≥ 40 mmHg v sedě bez změny",
+        "Vzestup DTK ≥ 20 mmHg nad klidovou hodnotu",
+        "Pokles STK ≥ 20 mmHg nebo DTK ≥ 10 mmHg"
+      ],
+      correct: 3,
+      explanations: [
+        "Nesprávně. Takto mírný pokles je ještě pod diagnostickou hranicí.",
+        "Nesprávně. Ortostatická hypotenze se testuje změnou z lehu do stoje.",
+        "Nesprávně. Jde o pokles tlaku, nikoli jeho vzestup.",
+        "Správně! Pokles ≥ 20/10 mmHg do 3 minut od postavení značí nedostatečnou kompenzaci žilního návratu."
+      ]
+    },
+    {
+      question: "Který stav typicky kombinuje systémovou hypotenzi s relativní bradykardií místo očekávané tachykardie?",
+      ekgConfig: { rhythmType: "bradykardie", heartRate: 45, voltageScaling: 1.0, hasArtifacts: false },
+      options: [
+        "Hemoragický šok při ztrátě 2 litrů krve",
+        "Těžká dehydratace u akutní gastroenteritidy",
+        "Neurogenní šok po míšním poranění nad Th6",
+        "Časná fáze septického šoku s horečkou"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. Hemoragický šok vyvolává výraznou kompenzační tachykardii.",
+        "Nesprávně. Dehydratace aktivuje baroreceptory a zrychluje tep.",
+        "Správně! Přerušení sympatické inervace srdce (Th1–Th4) a cév způsobí vazoplegii spolu s převahou vagu (bradykardie).",
+        "Nesprávně. Septický šok typicky provází tachykardie."
+      ]
+    },
+    {
+      question: "Které receptory v karotickém sinu a oblouku aorty reagují na náhlý pokles arteriálního tlaku?",
+      type: "type-in",
+      correct: ["baroreceptory", "presoreceptory"],
+      explanation: "Snížené roztažení arteriálních baroreceptorů snižuje inhibici vazomotorického centra a rychle zvyšuje sympatický tonus."
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-12"], {
+  additionalInfo: `
+    <h4>Nejčastější příčiny sekundární hypertenze</h4>
+    <ul>
+      <li><strong>Renální parenchymatózní</strong> (chronická onemocnění ledvin) a <strong>renovaskulární</strong> (stenóza a. renalis → aktivace RAAS).</li>
+      <li><strong>Endokrinní:</strong> primární hyperaldosteronismus (Connův syndrom — <em>hypokalémie + metabolická alkalóza</em>), feochromocytom, Cushingův syndrom, poruchy štítné žlázy.</li>
+      <li><strong>Ostatní:</strong> obstrukční spánková apnoe (OSA), koarktace aorty, léky (NSAID, kortikoidy, HAK).</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Která laboratorní kombinace je klasickým vodítkem pro primární hyperaldosteronismus (Connův syndrom)?",
+      options: [
+        "Hyperkalémie a metabolická acidóza",
+        "Hyponatrémie a těžká hypoglykémie",
+        "Hyperkalcémie a pokles parathormonu",
+        "Hypokalémie a metabolická alkalóza"
+      ],
+      correct: 3,
+      explanations: [
+        "Nesprávně. To je obraz deficitu aldosteronu (Addisonova choroba).",
+        "Nesprávně. U Connova syndromu nebývá hyponatrémie ani hypoglykémie.",
+        "Nesprávně. To odpovídá spíše primární hyperparatyreóze (až na nízký PTH).",
+        "Správně! Nadbytek aldosteronu zvyšuje v distálním nefronu resorpci Na⁺ a vylučování K⁺ a H⁺."
+      ]
+    },
+    {
+      question: "Jaký hlavní mechanismus zvyšuje krevní tlak u jednostranné stenózy a. renalis?",
+      options: [
+        "Pokles sekrece kortizolu v kůře nadledvin",
+        "Aktivace osy renin–angiotenzin–aldosteron",
+        "Útlum sympatického nervového systému",
+        "Ztráta sodíku a vody z distálního tubulu"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Kortizol se při stenóze renální tepny nesnižuje.",
+        "Správně! Hypoperfuze juxtaglomerulárního aparátu stimuluje uvolnění reninu → angiotenzin II (vazokonstrikce) a aldosteron (retence Na⁺).",
+        "Nesprávně. Sympatikus bývá spíše aktivovaný.",
+        "Nesprávně. Dochází naopak k retenci sodíku a vody."
+      ]
+    },
+    {
+      question: "Jak se jmenuje nádor dřeně nadledvin produkující záchvatovitě katecholaminy a způsobující paroxysmální hypertenzi?",
+      type: "type-in",
+      correct: ["feochromocytom"],
+      explanation: "Feochromocytom se typicky projevuje triádou: bolest hlavy, palpitace a profuzní pocení při záchvatovitém vzestupu TK."
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-14"], {
+  additionalInfo: `
+    <h4>Klasifikace krevního tlaku podle ESC 2024</h4>
+    <ul>
+      <li><strong>Non-elevated BP:</strong> &lt; 120 / &lt; 70 mmHg.</li>
+      <li><strong>Elevated BP:</strong> 120–139 / 70–89 mmHg.</li>
+      <li><strong>Hypertenze:</strong> ≥ 140 / ≥ 90 mmHg (ordinace).</li>
+    </ul>
+    <h4>Cílové orgánové poškození (HMOD)</h4>
+    <p>Srdce (koncentrická hypertrofie LK, HFpEF, AFib), mozek (CMP, vaskulární demence), ledviny (nefroskleróza, albuminurie), sítnice (hypertenzní retinopatie) a cévy (ateroskleróza, disekce aorty).</p>
+  `,
+  ekgDemos: [
+    {
+      rhythmId: "lbbb",
+      caption: "Poškození myokardu u chronické hypertenze",
+      badge: "HMOD – zatížení LK",
+      note: "Dlouhodobá hypertenze vede k hypertrofii levé komory (Sokolow-Lyonův index) a může progredovat až do LBBB či srdečního selhání.",
+      heartRate: 76
+    }
+  ],
+  quiz: [
+    {
+      question: "Jaký tlak v ordinaci definuje podle doporučení ESC 2024 diagnózu arteriální hypertenze?",
+      options: [
+        "≥ 140 / ≥ 90 mmHg",
+        "≥ 120 / ≥ 80 mmHg",
+        "≥ 160 / ≥ 100 mmHg",
+        "≥ 130 / ≥ 75 mmHg"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Hranice pro diagnózu hypertenze v ordinaci zůstává ≥ 140/90 mmHg (rozmezí 120–139/70–89 mmHg je v ESC 2024 nově „elevated BP“).",
+        "Nesprávně. Tato hodnota spadá do kategorie zvýšeného tlaku (elevated BP).",
+        "Nesprávně. To už je hypertenze vyššího stupně.",
+        "Nesprávně. Také spadá pod elevated BP."
+      ]
+    },
+    {
+      question: "Jaký je hlavní důvod zvýšení rizika aterosklerózy a cévních příhod při dlouhodobé primární hypertenzi?",
+      options: [
+        "Úplné vymizení LDL cholesterolu z plazmy",
+        "Snížená produkce endotelinu a angiotenzinu",
+        "Chronická endoteliální dysfunkce a remodeling",
+        "Nadměrná elasticita velkých arterií"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. Hypertenze nesnižuje LDL cholesterol.",
+        "Nesprávně. U hypertenze je endotelin i RAAS spíše nadměrně aktivní.",
+        "Správně! Vysoké mechanické napětí snižuje dostupnost NO, podporuje zánět, tuhost cévní stěny a aterogenezi.",
+        "Nesprávně. Tepny se naopak stávají tužšími (ztrácejí elasticitu)."
+      ]
+    },
+    {
+      question: "Která plynná molekula produkovaná zdravým endotelem působí silně vazodilatačně a při hypertenzi její dostupnost klesá (zkratka)?",
+      type: "type-in",
+      correct: ["NO", "oxid dusnatý"],
+      explanation: "Oxid dusnatý (NO) uvolňovaný endotelem relaxuje hladkou svalovinu cév a brání agregaci trombocytů."
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-17"], {
+  additionalInfo: `
+    <h4>Virchowova triáda žilní trombózy</h4>
+    <ul>
+      <li><strong>Stáza krve</strong> (imobilizace, dlouhý let, žilní insuficience, městnání).</li>
+      <li><strong>Poškození endotelu</strong> (trauma, operace, katetrizace, zánět).</li>
+      <li><strong>Hyperkoagulace</strong> (trombofilie, malignita, těhotenství, estrogeny).</li>
+    </ul>
+    <h4>Lymfedém vs. žilní otok</h4>
+    <p>Chronický lymfedém je bohatý na bílkoviny, časem vazivově tuhne (přestává být těstovitý) a postihuje i hřbet nohy a prsty (pozitivní <strong>Stemmerovo znamení</strong>).</p>
+  `,
+  quiz: [
+    {
+      question: "Který z těchto faktorů NENÍ součástí klasické Virchowovy triády vzniku žilní trombózy?",
+      options: [
+        "Stáza proudění krve v žílách",
+        "Poškození cévního endotelu",
+        "Zvýšená srážlivost (hyperkoagulace)",
+        "Těžká sideropenická anémie"
+      ],
+      correct: 3,
+      explanations: [
+        "Nesprávně. Stáza krve je jedním ze tří pilířů triády.",
+        "Nesprávně. Endoteliální léze je součástí triády.",
+        "Nesprávně. Hyperkoagulace patří do triády.",
+        "Správně! Sideropenická anémie není definující složkou Virchowovy triády."
+      ]
+    },
+    {
+      question: "Proč je pokročilý chronický lymfedém tuhý a nezůstává po stlačení prstem tak snadno jamka (non-pitting)?",
+      options: [
+        "Vzniká výhradně ukládáním kalcia v tepnách",
+        "Bílkoviny v intersticiu stimulují chronickou fibrózu",
+        "Tlak v hlubokých žílách klesá pod nulu",
+        "Chybí jakákoli produkce kolagenu v podkoží"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Kalcifikace tepen nezpůsobuje lymfedém.",
+        "Správně! Hromadění proteinů v lymfě vyvolává chronický zánět a přestavbu podkoží na tuhé vazivo a tuk.",
+        "Nesprávně. To není mechanismem tuhého lymfedému.",
+        "Nesprávně. Kolagenu se naopak ukládá nadbytek."
+      ]
+    },
+    {
+      question: "Jak se jmenuje eponymní triáda popisující tři hlavní příčiny vzniku žilní trombózy?",
+      type: "type-in",
+      correct: ["Virchowova", "Virchowova triáda"],
+      explanation: "Virchowova triáda zahrnuje zpomalení krevního toku (stázu), poškození cévní stěny a hyperkoagulační stav."
+    }
+  ]
+});
+
+// --- WAVE 2D: NEFROLOGIE (5 témat) ---
+Object.assign(SPECIAL_1_DETAILS["spec-1-10"], {
+  additionalInfo: `
+    <h4>Dvě hlavní příčiny akutní tubulární nekrózy (ATN)</h4>
+    <ul>
+      <li><strong>Ischemická ATN:</strong> prolongovaný šok, sepse, těžká hypotenze (nejcitlivější je proximální tubulus a vzestupné raménko Henleovy kličky).</li>
+      <li><strong>Nefrotoxická ATN:</strong> aminoglykosidy, cisplatina, kontrastní látky, myoglobin (rhabdomyolýza), lehké řetězce (myelom).</li>
+    </ul>
+    <h4>Průběh ATN</h4>
+    <p>Iniciální fáze → oligoanurická/udržovací fáze (riziko <strong>hyperkalémie</strong>, acidózy, hyperhydratace) → polyurická (reparační) fáze → zotavení.</p>
+  `,
+  ekgDemos: [
+    {
+      rhythmId: "hyperkalemia",
+      caption: "Těžká hyperkalémie u oligoanurické ATN",
+      badge: "Život ohrožující komplikace",
+      note: "Vysoké špičaté vlny T, postupné oploštění P vln, prodlužování PR a rozšiřování QRS až do sinusoidy.",
+      heartRate: 58
+    }
+  ],
+  quiz: [
+    {
+      question: "Který nález v močovém sedimentu je nejtypičtější pro akutní tubulární nekrózu (ATN)?",
+      options: [
+        "Dysmorfní erytrocyty a erytrocytární válce",
+        "Blátivě hnědé granulované válce",
+        "Velké množství krystalů kyseliny močové",
+        "Čistý sediment bez jakýchkoli elementů"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Dysmorfní erytrocyty a erytrocytární válce ukazují na glomerulonefritidu.",
+        "Správně! Odloupané nekrotické buňky tubulů vytvářejí tzv. muddy brown (blátivě hnědé) granulované válce.",
+        "Nesprávně. Krystaly neurčují ATN.",
+        "Nesprávně. Prázdný sediment je spíše u prerenální azotémie."
+      ]
+    },
+    {
+      question: "Jaká nebezpečná iontová změna hrozí u oligoanurické fáze ATN a projevuje se na monitoru špičatými vlnami T?",
+      ekgConfig: { rhythmType: "hyperkalemia", heartRate: 56, voltageScaling: 1.0, hasArtifacts: false },
+      options: [
+        "Závažná hypokalémie",
+        "Těžká hyperkalcémie",
+        "Těžká hyperkalémie",
+        "Izolovaná hyponatrémie"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. Hypokalémie vlny T oplošťuje a vyvolává vlny U.",
+        "Nesprávně. Hyperkalcémie zkracuje QT interval.",
+        "Správně! Selhání vylučování draslíku v ledvinách vede k rychlému vzestupu K⁺ v séru a riziku smrtelných arytmií.",
+        "Nesprávně. Hyponatrémie nedělá typické hrotnaté vlny T."
+      ]
+    },
+    {
+      question: "Který pigment uvolněný ze svalů při rozsáhlém zhmoždění (crush syndromu) přímo poškozuje renální tubuly?",
+      type: "type-in",
+      correct: ["myoglobin"],
+      explanation: "Myoglobinurie při rhabdomyolýze způsobuje tubulární obstrukci válci, přímou toxicitu a renální vazokonstrikci."
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-28"], {
+  additionalInfo: `
+    <h4>Rychlé srovnání: Nefrotický vs. Nefritický syndrom</h4>
+    <ul>
+      <li><strong>Nefrotický syndrom:</strong> masivní proteinurie (&gt; 3,5 g/24 h), hypoalbuminémie, těžké otoky, hyperlipidémie a riziko trombóz (ztráta antitrombinu III).</li>
+      <li><strong>Nefritický syndrom:</strong> glomerulární hematurie (dysmorfní erytrocyty, válce), hypertenze, mírná až střední proteinurie (&lt; 3,5 g/24 h), oligurie a vzestup kreatininu.</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Proč mají pacienti s těžkým nefrotickým syndromem výrazně zvýšené riziko žilní trombózy?",
+      options: [
+        "Ztrácí močí přirozený inhibitor antitrombin III",
+        "Dochází k akutnímu deficitu fibrinogenu",
+        "Krevní destičky zcela zanikají v glomerulech",
+        "Játra přestávají tvořit všechny koagulační faktory"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Ztráta antitrombinu III a proteinu S/C spolu s kompenzační jaterní nadprodukcí fibrinogenu vede k hyperkoagulaci.",
+        "Nesprávně. Hladina fibrinogenu je naopak zvýšená.",
+        "Nesprávně. Trombocytopenie není typickou příčinou trombóz u nefrotického syndromu.",
+        "Nesprávně. Játra proteosyntézu při hypoalbuminémii naopak zvyšují."
+      ]
+    },
+    {
+      question: "Který nález je určující pro nefrotický syndrom na rozdíl od nefritického?",
+      options: [
+        "Dysmorfní erytrocyty a erytrocytární válce",
+        "Proteinurie nad 3,5 g za 24 hodin",
+        "Náhlá arteriální hypertenze nad 180/110",
+        "Absence otoků a normální albumin v séru"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Glomerulární hematurie charakterizuje nefritický syndrom.",
+        "Správně! Nefrotická proteinurie (> 3,5 g/den) vede k hypoalbuminémii, otokům a hyperlipidémii.",
+        "Nesprávně. Hypertenze s oligurií dominuje u nefritického syndromu.",
+        "Nesprávně. Hypoalbuminémie a generalizované otoky jsou pilíři nefrotického syndromu."
+      ]
+    },
+    {
+      question: "Jaký krevní protein při ztrátě do moči nejvíce podmiňuje pokles onkotického tlaku a vznik otoků u nefrotického syndromu?",
+      type: "type-in",
+      correct: ["albumin"],
+      explanation: "Albumin tvoří přibližně 70–80 % onkotického tlaku plazmy; jeho masivní únik poškozeným glomerulem způsobuje otoky."
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-34"], {
+  additionalInfo: `
+    <h4>Hlavní systémové komplikace chronického selhání ledvin (CKD)</h4>
+    <ul>
+      <li><strong>Anémie:</strong> deficit erytropoetinu (normocytární, normochromní).</li>
+      <li><strong>CKD-MBD (minerálová a kostní porucha):</strong> retence fosfátů + pokles kalcitriolu → hypokalcémie → <strong>sekundární hyperparatyreóza</strong> → renální osteodystrofie.</li>
+      <li><strong>Kardiovaskulární:</strong> hypertenze, akcelerovaná ateroskleróza, uremická perikarditida, arytmie (hyperkalémie).</li>
+      <li><strong>Acidobazická:</strong> metabolická acidóza se zvýšeným anion gapem (porucha vylučování H⁺ a tvorby NH₄⁺).</li>
+    </ul>
+  `,
+  ekgDemos: [
+    {
+      rhythmId: "hyperkalemia",
+      caption: "Hyperkalémie při pokročilém CKD",
+      badge: "Renální komplikace",
+      note: "Při poklesu GFR klesá schopnost vylučovat draslík; riziko dramaticky zvyšuje současná léčba ACEi/ARB nebo NSAID.",
+      heartRate: 54
+    }
+  ],
+  quiz: [
+    {
+      question: "Proč u pokročilého chronického onemocnění ledvin (CKD) vzniká sekundární hyperparatyreóza?",
+      options: [
+        "Stoupá hladina kalcitriolu a klesají fosfáty",
+        "Hromadí se fosfáty a klesá tvorba kalcitriolu",
+        "Příštítná tělíska jsou přímo zničena ureou",
+        "Ledviny začnou vylučovat veškerý hořčík a fosfor"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. U CKD dochází přesně k opačné změně.",
+        "Správně! Retence fosfátů a nedostatek aktivního vitaminu D (kalcitriolu) vedou k hypokalcémii, která trvale stimuluje PTH.",
+        "Nesprávně. Příštítná tělíska naopak reagují hyperplazií.",
+        "Nesprávně. Ledviny fosfáty zadržují."
+      ]
+    },
+    {
+      question: "Jaký typ anémie je nejtypičtější pro chronické selhání ledvin při deficitu erytropoetinu?",
+      options: [
+        "Mikrocytární hypochromní anémie",
+        "Makrocytární megaloblastová anémie",
+        "Normocytární normochromní anémie",
+        "Hemolytická sférocytová anémie"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. Mikrocytární anémie je typická pro nedostatek železa nebo talasémii.",
+        "Nesprávně. Makrocytární anémie vzniká z deficitu B12 nebo folátu.",
+        "Správně! Deficit EPO zpomaluje tvorbu jinak normálně tvarovaných a naplněných erytrocytů.",
+        "Nesprávně. Dědičná sférocytóza není důsledkem deficitu EPO."
+      ]
+    },
+    {
+      question: "Který aktivní metabolit vitaminu D se přestává v ledvinách tvořit v důsledku poklesu funkce 1α-hydroxylázy?",
+      type: "type-in",
+      correct: ["kalcitriol", "calcitriol"],
+      explanation: "Kalcitriol (1,25-dihydroxyvitamin D₃) vzniká hydroxylací v proximálním tubulu ledvin a zajišťuje vstřebávání vápníku ve střevě."
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-42"], {
+  additionalInfo: `
+    <h4>Hlavní mechanismy poškození glomerulu</h4>
+    <ul>
+      <li><strong>Imunokomplexové (typ III):</strong> ukládání cirkulujících nebo in situ tvořených komplexů (např. IgA nefropatie, poststreptokoková GN, lupusová nefritida) → aktivace komplementu.</li>
+      <li><strong>Protilátky proti bazální membráně (typ II):</strong> Goodpastureův syndrom (anti-GBM protilátky → plicní krvácení + RPGN).</li>
+      <li><strong>ANCA-asociované (pauci-imunní):</strong> vaskulitidy malých cév bez významných depozit imunoglobulinů.</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Který nález v imunofluorescenci je typický pro Goodpastureův syndrom (anti-GBM nemoc)?",
+      options: [
+        "Granulární depozita IgA v mezangiu",
+        "Lineární depozita IgG podél bazální membrány",
+        "Úplná nepřítomnost všech imunoglobulinů",
+        "Izolovaná depozita komplementu v tubulech"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Granulární depozita IgA v mezangiu jsou znakem IgA nefropatie (Bergerovy nemoci).",
+        "Správně! Protilátky přímo cílí na kolagen IV. typu glomerulární i alveolární bazální membrány, takže tvoří souvislou (lineární) linii.",
+        "Nesprávně. To je obraz pauci-imunních ANCA vaskulitid.",
+        "Nesprávně. Hlavní léze je v glomerulu, nikoli v tubulech."
+      ]
+    },
+    {
+      question: "Jak se nazývá nejzávažnější histologický nález u rychle progredující glomerulonefritidy (RPGN), který utlačuje glomerulární kličky?",
+      type: "type-in",
+      correct: ["srpek", "srpky", "glomerulární srpek", "buněčné srpky"],
+      explanation: "Srpky vznikají proliferací parietálních epiteliálních buněk Bowmanova pouzdra, makrofágů a únikem fibrinu po ruptuře bazální membrány."
+    },
+    {
+      question: "Proč u nemocných s glomerulonefritidou vzniká hematurie s dysmorfními erytrocyty?",
+      options: [
+        "Krvácení pochází z močového měchýře",
+        "Erytrocyty jsou deformovány průchodem přes GBM",
+        "Vznikají v důsledku nadbytku kyseliny močové",
+        "Jde o artefakt vzniklý při zmrazení vzorku"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Krvácení z dolních cest dává izomorfní (normálně tvarované) erytrocyty.",
+        "Správně! Mechanické stlačení přes poškozenou glomerulární membránu a osmotické změny v tubulech deformují erytrocyty (akantocyty).",
+        "Nesprávně. Krystaly močanu neurčují glomerulární dysmorfii.",
+        "Nesprávně. Dysmorfní erytrocyty jsou reálný patologický nález."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-50"], {
+  additionalInfo: `
+    <h4>Klasifikace akutního poškození ledvin (AKI) podle příčiny</h4>
+    <ul>
+      <li><strong>Prerenální (nejčastější):</strong> hypoperfuze (dehydratace, krvácení, šok, srdeční selhání). Tubuly jsou zpočátku intaktní (FENa &lt; 1 %, vysoká osmolalita moči).</li>
+      <li><strong>Renální (intrinsické):</strong> ATN (ischemická/toxická), akutní intersticiální nefritida, rychle progredující glomerulonefritida (FENa &gt; 2 %).</li>
+      <li><strong>Postrenální:</strong> obstrukce odtoku moči (hyperplazie prostaty, urolitiáza, nádor).</li>
+    </ul>
+    <p><strong>KDIGO kritéria:</strong> vzestup kreatininu ≥ 26,5 µmol/l během 48 h, ≥ 1,5× baseline do 7 dnů, nebo diuréza &lt; 0,5 ml/kg/h po dobu ≥ 6 h.</p>
+  `,
+  ekgDemos: [
+    {
+      rhythmId: "hyperkalemia",
+      caption: "Riziko hyperkalémie při akutním poklesu GFR",
+      badge: "Urgentní indikace k dialýze",
+      note: "Refrakterní hyperkalémie (AEIOU: Acidóza, Elektrolyty/K⁺, Intoxikace, Overload, Uremie) patří mezi hlavní indikace akutní hemodialýzy.",
+      heartRate: 52
+    }
+  ],
+  quiz: [
+    {
+      question: "Který parametr v moči pomáhá odlišit prerenální AKI od rozvinuté akutní tubulární nekrózy (ATN)?",
+      options: [
+        "Frakční exkrece sodíku (FENa) pod 1 %",
+        "Přítomnost glukózy při normální glykémii",
+        "Masivní bakteriurie s dusitany",
+        "Vysoký počet dlaždicových epitelií"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Zdravé tubuly při hypoperfuzi aktivně šetří sodík a vodu (FENa < 1 %); poškozené tubuly u ATN toho nejsou schopny (FENa > 2 %).",
+        "Nesprávně. Normoglykemická glykosurie značí proximální tubulopatii, ne rozlišení prerenální AKI.",
+        "Nesprávně. To svědčí pro infekci močových cest.",
+        "Nesprávně. Dlaždicové epitelie jsou běžná kontaminace vzorku."
+      ]
+    },
+    {
+      question: "Která z následujících příčin vede k postrenálnímu typu akutního poškození ledvin?",
+      options: [
+        "Těžká sepse s hypotenzí",
+        "Oboustranná obstrukce močovodů kameny",
+        "Nefrotoxický účinek gentamicinu",
+        "Akutní poststreptokoková glomerulonefritida"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Sepse vyvolává prerenální nebo intrinsickou (ATN) AKI.",
+        "Správně! Překážka v odtokových cestách zvyšuje zpětný tlak v tubulech a snižuje čistou filtraci.",
+        "Nesprávně. Gentamicin způsobuje intrinsickou nefrotoxickou ATN.",
+        "Nesprávně. Glomerulonefritida je renální (intrinsická) příčina."
+      ]
+    },
+    {
+      question: "Jaká zkratka označuje indikační pomůcku (Acidóza, Elektrolyty, Intoxikace, Overload, Uremie) pro urgentní zahájení dialýzy?",
+      type: "type-in",
+      correct: ["AEIOU"],
+      explanation: "AEIOU shrnuje pět život ohrožujících stavů u AKI, které vyžadují neodkladnou náhradu funkce ledvin."
+    }
+  ]
+});
+
+// --- WAVE 2C: HEMATOLOGIE A HEMOSTÁZA (13 témat) ---
+Object.assign(SPECIAL_1_DETAILS["spec-1-2"], {
+  additionalInfo: `
+    <h4>Morfologické dělení anémií podle MCV</h4>
+    <ul>
+      <li><strong>Mikrocytární (MCV &lt; 80 fl):</strong> nedostatek železa (sideropenie), talasémie, anémie chronických onemocnění (později), sideroblastická anémie.</li>
+      <li><strong>Normocytární (MCV 80–100 fl):</strong> akutní krevní ztráta, deficit EPO (CKD), anémie chronických onemocnění, aplazie, časná hemolýza.</li>
+      <li><strong>Makrocytární (MCV &gt; 100 fl):</strong> deficit vitaminu B₁₂ či kyseliny listové (megaloblastové), alkohol, myelodysplazie, hypotyreóza.</li>
+    </ul>
+  `,
+  ekgDemos: [
+    {
+      rhythmId: "tachykardie",
+      caption: "Kompenzační sinusová tachykardie u anémie",
+      badge: "Anemický syndrom",
+      note: "Při poklesu přenosové kapacity pro O₂ zvyšuje srdce minutový výdej (tachykardie, vyšší tepový objem), což může vyvolat funkční šelest či anginu.",
+      heartRate: 114
+    }
+  ],
+  quiz: [
+    {
+      question: "Jak se při výrazné chronické anémii kardiovaskulární systém primárně snaží udržet dodávku kyslíku tkáním?",
+      options: [
+        "Zpomalením srdeční frekvence a vazokonstrikcí",
+        "Zvýšením minutového výdeje a 2,3-BPG v erytrocytech",
+        "Uzavřením plicních kapilár v dolních lalocích",
+        "Poklesem tepového objemu a zvýšením viskozity"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Bradykardie by dodávku kyslíku dále snížila.",
+        "Správně! Vyšší srdeční výdej spolu s posunem disociační křivky hemoglobinu doprava (2,3-BPG) usnadňují uvolňování O₂ v tkáních.",
+        "Nesprávně. To by způsobilo hypoxémii.",
+        "Nesprávně. Viskozita krve u anémie klesá a tepový objem roste."
+      ]
+    },
+    {
+      question: "Který parametr v krevním obraze rozděluje anémie na mikrocytární, normocytární a makrocytární (zkratka)?",
+      type: "type-in",
+      correct: ["MCV"],
+      explanation: "MCV (Mean Corpuscular Volume – střední objem erytrocytu) je základním krokem v diferenciální diagnostice anémií."
+    },
+    {
+      question: "Který nález je charakteristický pro těžkou sideropenickou (mikrocytární) anémii?",
+      options: [
+        "Vysoký feritin a zvýšená saturace transferinu",
+        "Zvýšený počet megaloblastů v kostní dřeni",
+        "Nízký feritin a zvýšená vazebná kapacita (TIBC)",
+        "Výrazný vzestup MCV nad 110 fl"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. Vysoký feritin ukazuje na dostatek zásob železa nebo zánět.",
+        "Nesprávně. Megaloblasty svědčí pro deficit B₁₂ nebo folátu.",
+        "Správně! Vyčerpání zásob železa snižuje feritin a játra kompenzačně zvyšují tvorbu transferinu (vyšší TIBC).",
+        "Nesprávně. Sideropenická anémie má MCV snížené."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-5"], {
+  additionalInfo: `
+    <h4>Klinický obraz poruchy primární hemostázy (trombocytopenie / trombocytopatie)</h4>
+    <p>Dominuje <strong>povrchové krvácení</strong> do kůže a sliznic: petechie, ekchymózy, epistaxe, krvácení z dásní a menoragie. Na rozdíl od koagulopatií jsou krvácení do kloubů (hemartros) a hlubokých svalů vzácné.</p>
+    <p>Příčiny: snížená tvorba (dřeňové útlumy), zvýšený zánik (ITP, TTP, HUS, DIC, HIT), sekvestrace (hypersplenismus).</p>
+  `,
+  quiz: [
+    {
+      question: "Který typ krvácení je nejtypičtější pro závažnou trombocytopenii nebo poruchu funkce destiček?",
+      options: [
+        "Hluboké krvácení do kolenního kloubu (hemartros)",
+        "Drobné petechie na kůži a krvácení ze sliznic",
+        "Pozdní retroperitoneální hematom po 48 hodinách",
+        "Izolovaná trombóza dolní duté žíly"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Hemartros je typický pro poruchy sekundární hemostázy (hemofilie).",
+        "Správně! Destičková zátka je nezbytná pro okamžité zastavení krvácení z kapilár kůže a sliznic.",
+        "Nesprávně. Hluboké pozdní hematomy jsou typické pro koagulopatie.",
+        "Nesprávně. Samotná trombocytopenie vede ke krvácení, nikoli k žilní trombóze."
+      ]
+    },
+    {
+      question: "Co je primární příčinou destrukce destiček u imunitní trombocytopenické purpury (ITP)?",
+      options: [
+        "Nedostatek vitaminu K v potravě",
+        "Autoprotilátky proti glykoproteinům destiček",
+        "Mechanické drcení v kalcifikované aortě",
+        "Úplné selhání syntézy von Willebrandova faktoru"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Deficit vitaminu K způsobuje koagulopatii, nikoli ITP.",
+        "Správně! Opsonizované destičky (nejčastěji proti GPIIb/IIIa) jsou předčasně fagocytovány makrofágy ve slezině.",
+        "Nesprávně. Mechanické poškození vzniká u umělých chlopní nebo mikroangiopatií.",
+        "Nesprávně. To je podstata von Willebrandovy nemoci."
+      ]
+    },
+    {
+      question: "Jak se nazývají drobné tečkovité krevní výrony do kůže velikosti špendlíkové hlavičky typické pro trombocytopenii?",
+      type: "type-in",
+      correct: ["petechie"],
+      explanation: "Petechie vznikají drobným krvácením z kapilár do kůže/sliznic a na rozdíl od erytému nemizí po vitropresi (stlačení sklíčkem)."
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-15"], {
+  additionalInfo: `
+    <h4>Hlavní potransfuzní reakce</h4>
+    <ul>
+      <li><strong>Akutní hemolytická reakce:</strong> AB0 inkompatibilita (IgM protilátky → aktivace komplementu → intravaskulární hemolýza, šok, DIC, AKI).</li>
+      <li><strong>TRALI:</strong> transfuzí indukované akutní poškození plic (nekardiogenní plicní edém do 6 h).</li>
+      <li><strong>TACO:</strong> objemové přetížení oběhu po transfuzi (kardiogenní edém plic).</li>
+      <li><strong>GvHD (reakce štěpu proti hostiteli):</strong> imunokompetentní T-lymfocyty dárce napadají kůži, játra a střevo příjemce po transplantaci kostní dřeně.</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Jaký imunologický typ reakce způsobuje akutní hemolytickou potransfuzní reakci při AB0 inkompatibilitě?",
+      options: [
+        "Přirozené IgM protilátky aktivující komplement",
+        "Pozdní buněčná reakce po dvou týdnech",
+        "IgE protilátky vázané na bazofily kůže",
+        "Ukládání imunokomplexů v synovii kloubů"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Přirozené izohemaglutininy IgM spustí rychlou intravaskulární hemolýzu s rizikem šoku, DIC a renálního selhání.",
+        "Nesprávně. Pozdní reakce jsou typické pro některé IgG protilátky, nikoli pro akutní AB0 inkompatibilitu.",
+        "Nesprávně. IgE mediují anafylaktickou či urtikariální reakci.",
+        "Nesprávně. To odpovídá sérové nemoci."
+      ]
+    },
+    {
+      question: "Jaká je podstata reakce štěpu proti hostiteli (GvHD) po alogenní transplantaci kostní dřeně?",
+      options: [
+        "Protilátky příjemce rychle ničí nové erytrocyty",
+        "T-lymfocyty dárce napadají tkáně příjemce",
+        "Všechny kmenové buňky zahynou v důsledku chladu",
+        "Plazmatické buňky příjemce vyvolají anafylaxi"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. To by šlo o reakci hostitele proti štěpu (HvG / rejekci).",
+        "Správně! Dárcovské T-lymfocyty rozpoznají tkáně příjemce (typicky kůži, střevo, játra) jako cizí.",
+        "Nesprávně. Nejde o fyzikální zánik buněk.",
+        "Nesprávně. GvHD je především T-buněčně zprostředkovaná reakce."
+      ]
+    },
+    {
+      question: "Jaká zkratka označuje akutní nekardiogenní poškození plic vzniklé do 6 hodin po podání transfuze?",
+      type: "type-in",
+      correct: ["TRALI"],
+      explanation: "TRALI (Transfusion-Related Acute Lung Injury) je závažná imunitně podmíněná komplikace, kterou je nutné odlišit od objemového přetížení (TACO)."
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-20"], {
+  additionalInfo: `
+    <h4>Diferenciace trombotických mikroangiopatií (TMA)</h4>
+    <ul>
+      <li><strong>TTP (trombotická trombocytopenická purpura):</strong> těžký deficit metaloproteázy <strong>ADAMTS13</strong> → ultra-dlouhé multimery vWF → destičkové mikrotromby (klasická pentáda: TMA, trombocytopenie, neurologické příznaky, horečka, renální postižení).</li>
+      <li><strong>Typický HUS:</strong> nejčastěji po infekci STEC (<em>E. coli</em> O157:H7, <strong>Shiga toxin</strong>) — krvavý průjem, hemolytická anémie, trombocytopenie, AKI.</li>
+      <li><strong>aHUS (atypický):</strong> dysregulace alternativní dráhy komplementu.</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Deficit kterého enzymu štěpícího ultra-dlouhé multimery von Willebrandova faktoru způsobuje TTP?",
+      type: "type-in",
+      correct: ["ADAMTS13", "ADAMTS-13"],
+      explanation: "ADAMTS13 za normálních okolností zkracuje obrovské multimery vWF; při jeho deficitu vznikají spontánní destičkové mikrotromby."
+    },
+    {
+      question: "Který typický nález v krevním nátěru potvrzuje mechanickou fragmentaci erytrocytů u TMA (TTP, HUS)?",
+      options: [
+        "Hypersegmentované neutrofily",
+        "Fragmentované schistocyty",
+        "Auerovy tyče v blastech",
+        "Howell-Jollyho tělíska"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Hypersegmentované neutrofily značí megaloblastovou anémii.",
+        "Správně! Erytrocyty se mechanicky roztrhávají při průchodu přes fibrinové a destičkové mikrotromby v malých cévách.",
+        "Nesprávně. Auerovy tyče jsou typické pro akutní myeloidní leukémii.",
+        "Nesprávně. Howell-Jollyho tělíska vznikají po splenektomii / při hyposplenismu."
+      ]
+    },
+    {
+      question: "Co nejčastěji spouští typický hemolyticko-uremický syndrom (HUS) u dětí?",
+      options: [
+        "Dlouhodobý deficit vitaminu B₁₂",
+        "Těžká intoxikace paracetamolem",
+        "Infekce Shiga-toxin produkující E. coli",
+        "Vrozený nedostatek faktoru VIII"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. To způsobuje megaloblastovou anémii.",
+        "Nesprávně. Paracetamol poškozuje primárně játra.",
+        "Správně! Shiga toxin poškozuje endotel renálních glomerulů a spouští tvorbu mikrotrombů.",
+        "Nesprávně. To je hemofilie A."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-21"], {
+  additionalInfo: `
+    <h4>Rozlišení polycytémie a hyperviskózního syndromu</h4>
+    <ul>
+      <li><strong>Primární (polycytemia vera):</strong> myeloproliferativní neoplazie (mutace <strong>JAK2 V617F</strong>), autonomní tvorba erytrocytů, <strong>nízké EPO</strong>.</li>
+      <li><strong>Sekundární polyglobulie:</strong> fyziologická reakce na chronickou hypoxii (CHOPN, vysoká nadmořská výška, zkraty) nebo nádor produkující EPO → <strong>vysoké EPO</strong>.</li>
+      <li><strong>Relativní (pseudopolyglobulie):</strong> hemokoncentrace při dehydrataci (zmenšený objem plazmy).</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Který laboratorní parametr nejspolehlivěji odliší polycytemia vera od sekundární polyglobulie při CHOPN?",
+      options: [
+        "Celkový počet erytrocytů v krvi",
+        "Hladina erytropoetinu (EPO) v séru",
+        "Hodnota hemoglobinu v g/l",
+        "Výška hematokritu nad 52 %"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Počet erytrocytů je zvýšený u obou stavů.",
+        "Správně! U polycytemia vera je EPO potlačené (nízké), zatímco u sekundární hypoxické polyglobulie je zvýšené.",
+        "Nesprávně. Hemoglobin je zvýšený v obou případech.",
+        "Nesprávně. Hematokrit sám o sobě neodliší primární od sekundární etiologie."
+      ]
+    },
+    {
+      question: "Mutace kterého genu je přítomna u více než 95 % pacientů s polycytemia vera?",
+      type: "type-in",
+      correct: ["JAK2", "JAK2 V617F"],
+      explanation: "Aktivační mutace tyrozinkinázy JAK2 (nejčastěji V617F) vede k proliferaci kmenových buněk nezávisle na erytropoetinu."
+    },
+    {
+      question: "Jaký hlavní hemodynamický následek má výrazný hyperviskózní syndrom při extrémní polycytémii nebo Waldenströmově makroglobulinémii?",
+      options: [
+        "Zrychlení kapilární perfuze v mozku",
+        "Zpomalení mikrocirkulace a riziko trombóz",
+        "Masivní pokles periferního cévního odporu",
+        "Spontánní lýza všech krevních destiček"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Vyšší viskozita průtok kapilárami naopak zpomaluje.",
+        "Správně! Hustá krev klade velký odpor v drobných cévách → bolesti hlavy, poruchy zraku, krvácení i arteriální/žilní trombózy.",
+        "Nesprávně. Odpor v cévách naopak stoupá.",
+        "Nesprávně. K lýze destiček nedochází."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-25"], {
+  additionalInfo: `
+    <h4>Důsledky splenektomie / asplenie</h4>
+    <p>Slezina je klíčová pro vychytávání <strong>opuzdřených bakterií</strong> (<em>Streptococcus pneumoniae</em>, <em>Haemophilus influenzae</em>, <em>Neisseria meningitidis</em>). Pacienti po splenektomii jsou ohroženi fulminantní sepsí (<strong>OPSI</strong>) a vyžadují očkování. V krevním nátěru se objevují <strong>Howell-Jollyho tělíska</strong> (zbytky jader v erytrocytech).</p>
+  `,
+  quiz: [
+    {
+      question: "Proti které skupině bakterií je pacient po splenektomii nejzranitelnější (riziko OPSI sepse)?",
+      options: [
+        "Výhradně anaerobní střevní bakterie",
+        "Opuzdřené bakterie (např. pneumokok)",
+        "Acidorezistentní mykobakteria",
+        "Intracelulární chlamydie"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Hlavní riziko nepředstavují běžná anaerobia.",
+        "Správně! Bez slezinných makrofágů a marginální zóny klesá clearance opuzdřených patogenů (pneumokok, meningokok, Haemophilus).",
+        "Nesprávně. Obrana proti mykobakteriím je především T-buněčná.",
+        "Nesprávně. Nejde o hlavní hrozbu po splenektomii."
+      ]
+    },
+    {
+      question: "Jaká charakteristická inkluze v erytrocytech svědčí pro hyposplenismus nebo stav po splenektomii?",
+      type: "type-in",
+      correct: ["Howell-Jollyho", "Howell-Jolly", "Howell-Jollyho tělíska"],
+      explanation: "Howell-Jollyho tělíska jsou zbytky jaderné DNA, které zdravá slezina normálně z erytrocytů odstraňuje."
+    },
+    {
+      question: "Co přesně definuje syndrom hypersplenismu?",
+      options: [
+        "Splenomegalie, cytopenie a kompenzační hyperplazie dřeně",
+        "Atrofie sleziny, trombocytóza a aplazie kostní dřeně",
+        "Izolovaná leukocytóza bez zvětšení sleziny",
+        "Zvětšení sleziny s úplnou absencí makrofágů"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Zvětšená slezina nadměrně sekvestruje a odbourává krevní elementy, na což kostní dřeň reaguje zvýšenou tvorbou.",
+        "Nesprávně. To je opak hypersplenismu.",
+        "Nesprávně. Chybí splenomegalie i cytopenie.",
+        "Nesprávně. Makrofágy jsou u hypersplenismu aktivně zapojeny do zániku buněk."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-29"], {
+  additionalInfo: `
+    <h4>Klinický význam neutropenie a agranulocytózy</h4>
+    <p>Riziko těžkých bakteriálních a mykotických infekcí prudce roste při absolutním počtu neutrofilů (ANC) <strong>&lt; 0,5 × 10⁹/l</strong> (agranulocytóza). <strong>Febrilní neutropenie</strong> (teplota + těžká neutropenie) je urgentní stav vyžadující okamžitá širokospektrá i.v. antibiotika.</p>
+  `,
+  quiz: [
+    {
+      question: "Pod jakou hodnotu absolutního počtu neutrofilů (ANC) mluvíme o těžké neutropenii / agranulocytóze s vysokým rizikem sepse?",
+      options: [
+        "Pod 4,0 × 10⁹/l",
+        "Pod 2,5 × 10⁹/l",
+        "Pod 1,8 × 10⁹/l",
+        "Pod 0,5 × 10⁹/l"
+      ],
+      correct: 3,
+      explanations: [
+        "Nesprávně. 4,0 × 10⁹/l je běžná fyziologická hodnota.",
+        "Nesprávně. Jde ještě o normální hodnotu.",
+        "Nesprávně. Hodnota 1,5–1,8 je dolní hranice normy / velmi lehká neutropenie.",
+        "Správně! Pod 0,5 × 10⁹/l drasticky stoupá riziko závažných bakteriálních i plísňových infekcí (febrilní neutropenie)."
+      ]
+    },
+    {
+      question: "Proč u pacienta s těžkou neutropenií často chybí při těžké infekci typický hnisavý exsudát a výrazné lokální zarudnutí?",
+      options: [
+        "Bakterie v této situaci nezpůsobují poškození tkání",
+        "Chybí neutrofily jako hlavní složka hnisavého zánětu",
+        "Všechny infekce jsou u neutropenie výhradně virové",
+        "Tělesná teplota je vždy výrazně snížená pod 34 °C"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Infekce probíhá často velmi rychle a invazivně.",
+        "Správně! Bez neutrofilů nemůže vzniknout typická lokální zánětlivá bariéra ani hnis — horečka může být jediným příznakem.",
+        "Nesprávně. Hlavním rizikem jsou právě bakterie a houby.",
+        "Nesprávně. Naopak dominuje horečka (febrilní neutropenie)."
+      ]
+    },
+    {
+      question: "Jak se nazývá urgentní stav kombinující horečku a těžkou neutropenii (dvě slova)?",
+      type: "type-in",
+      correct: ["febrilní neutropenie"],
+      explanation: "Febrilní neutropenie vyžaduje okamžité odebrání hemokultur a co nejrychlejší empirické podání širokospektrých antibiotik."
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-31"], {
+  additionalInfo: `
+    <h4>Dělení leukocytózy a myeloproliferací</h4>
+    <ul>
+      <li><strong>Reaktivní (nenádorová):</strong> posun doleva u bakteriálních infekcí, leukemoidní reakce (bez klonality, vysoká aktivita ALP leukocytů).</li>
+      <li><strong>Akutní leukémie:</strong> blokáda vyzrávání a hromadění blastů (≥ 20 % v dřeni/krvi) → selhání dřeně (anémie, infekce, krvácení).</li>
+      <li><strong>Chronická myeloidní leukémie (CML):</strong> translokace <strong>t(9;22) – Philadelphia chromozom</strong> → fúzní gen <strong>BCR-ABL1</strong> (konstitutivně aktivní tyrozinkináza).</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Která chromozomální translokace vytváří Philadelphia chromozom typický pro chronickou myeloidní leukémii (CML)?",
+      options: [
+        "t(8;14) s aktivací MYC",
+        "t(9;22) vytvářející BCR-ABL1",
+        "t(15;17) s poruchou PML-RARA",
+        "t(14;18) s aktivací BCL2"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. t(8;14) je charakteristická pro Burkittův lymfom.",
+        "Správně! Translokace t(9;22) produkuje onkogen BCR-ABL1 s trvale aktivní tyrozinkinázou (cíl pro imatinib).",
+        "Nesprávně. t(15;17) je typická pro akutní promyelocytární leukémii (APL).",
+        "Nesprávně. t(14;18) provází folikulární lymfom."
+      ]
+    },
+    {
+      question: "Jak se nazývá nahrazení krvetvorné tkáně v kostní dřeni nádorovými metastázami, fibrózou či granulomy?",
+      type: "type-in",
+      correct: ["myeloftíza"],
+      explanation: "Myeloftíza vede k úbytku normální krvetvorby a charakteristickému leukoerytroblastickému obrazu v periferní krvi."
+    },
+    {
+      question: "Jaký hlavní rys odlišuje akutní leukémii od chronické z hlediska buněčného vývoje?",
+      options: [
+        "U akutní dominuje úplná blokáda vyzrávání (blasty)",
+        "U chronické chybí jakákoli proliferace bílých krvinek",
+        "Akutní nikdy nezpůsobuje anémii ani trombocytopenii",
+        "Chronická je vždy vyvolána pouze bakteriální sepsí"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Akutní leukémie jsou charakteristické hromaděním nezralých blastů, které potlačují normální krvetvorbu.",
+        "Nesprávně. Chronické leukémie mají naopak zvýšenou proliferaci, ale se zachovalým vyzráváním.",
+        "Nesprávně. Dřeňové selhání s cytopenií je pro akutní leukémie typické.",
+        "Nesprávně. Leukémie je klonální nádorové onemocnění."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-37"], {
+  additionalInfo: `
+    <h4>Přehled laboratorních testů koagulace</h4>
+    <ul>
+      <li><strong>aPTT (vnitřní cesta):</strong> prodlužuje se u <strong>hemofilie A (VIII), B (IX)</strong>, XI, heparinu a lupusu.</li>
+      <li><strong>PT / Quick / INR (vnější cesta):</strong> prodlužuje se u <strong>warfarinu</strong>, deficitu vitaminu K, jaterního selhání a deficitu faktoru VII.</li>
+      <li><strong>DIC (diseminovaná intravaskulární koagulace):</strong> spotřební koagulopatie — ↓ destičky, ↓ fibrinogen, ↑ PT i aPTT, ↑ D-dimery.</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Který laboratorní profil nejlépe odpovídá klasické hemofilii A (deficit faktoru VIII)?",
+      options: [
+        "Prodloužené PT/INR a normální aPTT",
+        "Prodloužené aPTT a normální PT/INR",
+        "Výrazný pokles destiček pod 20 × 10⁹/l",
+        "Extrémní vzestup D-dimerů a nízký fibrinogen"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Izolované prodloužení PT značí poruchu vnější cesty (např. deficit f. VII).",
+        "Správně! Faktor VIII patří do vnitřní koagulační cesty, proto se selektivně prodlužuje aPTT při normálním počtu destiček i PT.",
+        "Nesprávně. Trombocytopenie není rysem hemofilie A.",
+        "Nesprávně. To je typický profil konsumpční koagulopatie (DIC)."
+      ]
+    },
+    {
+      question: "Které čtyři koagulační faktory vyžadují pro svou γ-karboxylaci v játrech vitamin K?",
+      options: [
+        "Faktory I, V, VIII a XIII",
+        "Faktory II, VII, IX a X",
+        "Faktory III, IV, XI a XII",
+        "Pouze faktor VIII a vWF"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Tyto faktory nejsou závislé na vitaminu K.",
+        "Správně! Pomůcka 1972 → faktory X, IX, VII a II (plus přirozené inhibitory protein C a S).",
+        "Nesprávně. Tato skupina není souhrnně K-dependentní.",
+        "Nesprávně. Faktor VIII ani vWF nevyžadují vitamin K."
+      ]
+    },
+    {
+      question: "Jak se označuje zkratkou závažná konsumpční koagulopatie s současnou tvorbou mikrotrombů i krvácením?",
+      type: "type-in",
+      correct: ["DIC"],
+      explanation: "DIC (diseminovaná intravaskulární koagulace) vzniká sekundárně (sepse, trauma, porodnické komplikace) a spotřebovává destičky i koagulační faktory."
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-38"], {
+  additionalInfo: `
+    <h4>Nejčastější dědičné trombofilie</h4>
+    <ul>
+      <li><strong>Leidenská mutace (faktor V Leiden):</strong> rezistence faktoru V k inaktivaci aktivovaným proteinem C (APC rezistence) — nejčastější dědičná trombofilie v Evropě.</li>
+      <li><strong>Mutace protrombinu (F2 G20210A):</strong> vyšší hladina protrombinu v plazmě.</li>
+      <li><strong>Deficit antitrombinu III, proteinu C nebo proteinu S:</strong> ztráta přirozených antikoagulačních brzd.</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Jaký je molekulární mechanismus zvýšené srážlivosti u Leidenské mutace (faktor V Leiden)?",
+      options: [
+        "Faktor V se nedá inaktivovat aktivovaným proteinem C",
+        "Destičky produkují trojnásobné množství serotoninu",
+        "Dochází k rychlému zániku fibrinogenu v plazmě",
+        "Játra přestávají tvořit vitamin K-dependentní faktory"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Bodová mutace zabraňuje štěpení faktoru Va proteinem C (tzv. APC rezistence), což udržuje trombinovou generaci déle aktivní.",
+        "Nesprávně. Leidenská mutace se týká plazmatického faktoru V, ne destičkového serotoninu.",
+        "Nesprávně. Fibrinogen při Leidenské mutaci nemizí.",
+        "Nesprávně. Produkce faktorů v játrech zůstává zachována."
+      ]
+    },
+    {
+      question: "Který štěpný produkt zesíťovaného fibrinu se v praxi měří pro vysokou negativní prediktivní hodnotu při vyloučení žilní trombózy a plicní embolie?",
+      type: "type-in",
+      correct: ["D-dimery", "D-dimer", "D dimery"],
+      explanation: "Negativní D-dimery při nízké/střední klinické pravděpodobnosti spolehlivě vylučují akutní tromboembolickou nemoc."
+    },
+    {
+      question: "Který přirozený inhibitor koagulace je primárně potencován nefrakcionovaným i nízkomolekulárním heparinem?",
+      options: [
+        "Plazminogen",
+        "Antitrombin III",
+        "Tromboxan A₂",
+        "Faktor XII"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Plazminogen patří do fibrinolýzy, ne do účinku heparinu.",
+        "Správně! Heparin zvyšuje inhibiční aktivitu antitrombinu III vůči trombinu a/nebo faktoru Xa.",
+        "Nesprávně. Tromboxan A₂ podporuje agregaci destiček.",
+        "Nesprávně. Faktor XII je startérem vnitřní koagulace."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-40"], {
+  additionalInfo: `
+    <h4>Tři fáze hemostázy</h4>
+    <ul>
+      <li><strong>Primární (cévní a destičková):</strong> vazokonstrikce + adheze (vWF – GPIb) + aktivace/agregace (fibrinogen – GPIIb/IIIa) → bílý trombus.</li>
+      <li><strong>Sekundární (koagulační kaskáda):</strong> přeměna fibrinogenu na nerozpustný fibrin (trombin = faktor IIa) → červený trombus.</li>
+      <li><strong>Terciární (fibrinolýza):</strong> aktivace plazminogenu na <strong>plazmin</strong> (tPA) → štěpení fibrinu (vznik D-dimerů).</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Který glykoproteinový receptor na povrchu destiček zprostředkovává jejich vzájemnou agregaci pomocí můstků z fibrinogenu?",
+      options: [
+        "Receptor GPIb-IX-V",
+        "Receptor GPIIb/IIIa",
+        "Integrin LFA-1",
+        "CD20 receptor"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. GPIb zajišťuje hlavně primární adhezi destiček k von Willebrandovu faktoru.",
+        "Správně! Aktivovaný receptor GPIIb/IIIa váže fibrinogen, který spojuje jednotlivé trombocyty do pevnější agregace.",
+        "Nesprávně. LFA-1 slouží hlavně k adhezi leukocytů.",
+        "Nesprávně. CD20 je markerem B-lymfocytů."
+      ]
+    },
+    {
+      question: "Jak se jmenuje hlavní proteolytický enzym terciární hemostázy, který rozkládá fibrinovou síť?",
+      type: "type-in",
+      correct: ["plazmin", "plasmin"],
+      explanation: "Plazmin vzniká z plazminogenu působením tkáňového aktivátoru (tPA) a rozpouští krevní sraženinu."
+    },
+    {
+      question: "Která molekula je nezbytná pro zachycení destiček na poraněný subendotel při vysokém smykovém napětí v arteriolách?",
+      options: [
+        "Albumin",
+        "Inzulín",
+        "von Willebrandův faktor",
+        "Erytropoetin"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. Albumin udržuje onkotický tlak.",
+        "Nesprávně. Inzulín reguluje glykémii.",
+        "Správně! vWF vytváří molekulární most mezi kolagenem subendotelu a receptorem GPIb na trombocytech.",
+        "Nesprávně. EPO stimuluje erytropoézu."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-44"], {
+  additionalInfo: `
+    <h4>Hlavní typy anémií ze snížené produkce a ztrát</h4>
+    <ul>
+      <li><strong>Chronické krevní ztráty (GI trakt, menoragie):</strong> vedou k vyčerpání zásob železa → mikrocytární hypochromní anémie.</li>
+      <li><strong>Deficit vitaminu B₁₂ / kyseliny listové:</strong> porucha syntézy DNA → megaloblastová makrocytární anémie. Deficit B₁₂ navíc způsobuje <strong>neurologické příznaky</strong> (subakutní kombinovaná degenerace míchy).</li>
+      <li><strong>Aplastická anémie:</strong> pancytopenie s tukovou přestavbou kostní dřeně.</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Co spolehlivě odliší deficit vitaminu B₁₂ od izolovaného deficitu kyseliny listové v klinickém obraze?",
+      options: [
+        "Výskyt těžké mikrocytární anémie",
+        "Přítomnost neurologických příznaků (neuropatie)",
+        "Zvýšení počtu retikulocytů bez léčby",
+        "Snížení hladiny hemoglobinu pod 100 g/l"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Oba deficity způsobují makrocytární (megaloblastovou) anémii.",
+        "Správně! Vitamin B₁₂ je nezbytný pro myelinizaci — jeho nedostatek vede k poruchám zadních i postranních provazců míchy.",
+        "Nesprávně. Bez léčby jsou retikulocyty u obou nízké.",
+        "Nesprávně. Hladina hemoglobinu je snížená u obou."
+      ]
+    },
+    {
+      question: "Jaký parametr ukazuje schopnost kostní dřeně reagovat na anémii zvýšenou tvorbou nových červených krvinek?",
+      type: "type-in",
+      correct: ["retikulocyty", "počet retikulocytů"],
+      explanation: "Nízké retikulocyty značí poruchu tvorby (hypoproliferaci), zatímco zvýšené retikulocyty svědčí pro krevní ztrátu nebo hemolýzu."
+    },
+    {
+      question: "Který glykoprotein tvořený parietálními buňkami žaludku je nutný pro vstřebávání vitaminu B₁₂ v terminálním ileu?",
+      options: [
+        "Transferin",
+        "Haptoglobin",
+        "Vnitřní faktor (intrinsic factor)",
+        "Hepcidin"
+      ],
+      correct: 2,
+      explanations: [
+        "Nesprávně. Transferin transportuje železo v plazmě.",
+        "Nesprávně. Haptoglobin váže volný hemoglobin při hemolýze.",
+        "Správně! Deficit vnitřního faktoru (např. u perniciózní anémie nebo po gastrektomii) znemožňuje resorpci B₁₂.",
+        "Nesprávně. Hepcidin reguluje uvolňování železa z buněk."
+      ]
+    }
+  ]
+});
+
+Object.assign(SPECIAL_1_DETAILS["spec-1-45"], {
+  additionalInfo: `
+    <h4>Laboratorní profil hemolýzy (intravaskulární vs. extravaskulární)</h4>
+    <ul>
+      <li><strong>Společné znaky:</strong> ↑ retikulocyty, ↑ <strong>nekonjugovaný (nepřímý) bilirubin</strong>, ↑ LDH, <strong>↓ haptoglobin</strong> (váže volný hemoglobin).</li>
+      <li><strong>Intravaskulární (např. AB0 inkompatibilita, PNH):</strong> navíc hemoglobinémie, hemoglobinurie, hemosiderinurie a téměř nulový haptoglobin.</li>
+      <li><strong>Extravaskulární (např. dědičná sférocytóza, AIHA):</strong> destrukce makrofágy ve slezině → častější splenomegalie.</li>
+    </ul>
+  `,
+  quiz: [
+    {
+      question: "Která plazmatická bílkovina výrazně klesá při hemolýze, protože váže uvolněný volný hemoglobin?",
+      type: "type-in",
+      correct: ["haptoglobin"],
+      explanation: "Haptoglobin vychytává volný hemoglobin, aby nepoškozoval ledvinné tubuly; jeho rychlá spotřeba snižuje hladinu v séru."
+    },
+    {
+      question: "Který typ bilirubinu typicky stoupá při zrychleném rozpadu erytrocytů (hemolýze)?",
+      options: [
+        "Převážně nekonjugovaný (nepřímý) bilirubin",
+        "Výhradně konjugovaný bilirubin v moči",
+        "Pouze žlučové kyseliny bez bilirubinu",
+        "Celkový bilirubin zůstává vždy nulový"
+      ],
+      correct: 0,
+      explanations: [
+        "Správně! Nadbytek hemu překračuje konjugační kapacitu jater → stoupá nekonjugovaný bilirubin (neprochází do moči – acholurický ikterus).",
+        "Nesprávně. Konjugovaný bilirubin převládá u cholestázy a obstrukčního ikteru.",
+        "Nesprávně. Zvýšení bilirubinu je základním znakem hemolýzy.",
+        "Nesprávně. Při hemolýze dochází k jeho vzestupu."
+      ]
+    },
+    {
+      question: "Jaký test přímo prokazuje autoprotilátky nebo komplement navázané na povrchu erytrocytů u autoimunitní hemolytické anémie (AIHA)?",
+      options: [
+        "Quickův test (PT/INR)",
+        "Přímý Coombsův test (DAT)",
+        "Schillingův test resorpce",
+        "D-dimery v citrátové plazmě"
+      ],
+      correct: 1,
+      explanations: [
+        "Nesprávně. Quickův test hodnotí vnější cestu koagulace.",
+        "Správně! Přímý antiglobulinový test (DAT / Coombs) identifikuje IgG či C3d na membráně pacientových erytrocytů.",
+        "Nesprávně. Schillingův test se používal k vyšetření deficitu B₁₂.",
+        "Nesprávně. D-dimery odrážejí fibrinolýzu."
+      ]
+    }
+  ]
+});
+
 function mergeSpecial1Details() {
   const completeList = window.COMPLETE_QUESTIONS || [];
   
@@ -2816,6 +5726,8 @@ function mergeSpecial1Details() {
         } else {
           q.detailContent = getExtendedSpecial1Content(q);
         }
+        q.additionalInfo = rich.additionalInfo || "";
+        q.ekgDemos = Array.isArray(rich.ekgDemos) ? rich.ekgDemos : [];
         q.quiz = rich.quiz;
       }
     }

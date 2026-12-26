@@ -571,7 +571,7 @@ const PRACTICAL_DETAILS = {
           "Nesprávně. Polarita kmitů závisí na elektrické ose, ne na fibrilaci síní."
         ],
         ekgConfig: {
-          rhythmType: "atrial_fibrillation",
+          rhythmType: "afib",
           heartRate: 130,
           voltageScaling: 0.9,
           hasArtifacts: false
@@ -726,7 +726,7 @@ const PRACTICAL_DETAILS = {
       significance: "Stanovení rychlosti glomerulární filtrace (GFR) k hodnocení funkčního stavu ledvin a zařazení chronického poškození do stádií (G1-G5).",
       high: "Glomerulární hyperfiltrace (časná fáze diabetické nefropatie v důsledku hyperperfuze, těhotenství, časné stádium arteriální hypertenze).",
       low: "Pokles GFR pod 1.5 ml/s (akutní poškození ledvin - AKI, progresivní úbytek nefronů u chronických nefropatií - CKD, hypoperfuze ledvin při šoku či těžké dehydrataci).",
-      method: "Clearance kreatininu z moči sbírané za 24 hodin ($C = U \cdot V / P$), nebo odhad GFR ze sérového kreatininu a cystatinu C pomocí matematických rovnic (CKD-EPI)."
+      method: "Clearance kreatininu z moči sbírané za 24 hodin ($C = U \\cdot V / P$), nebo odhad GFR ze sérového kreatininu a cystatinu C pomocí matematických rovnic (CKD-EPI)."
     },
     quiz: [
       {
@@ -1422,6 +1422,444 @@ const PRACTICAL_DETAILS = {
 };
 
 // Funkce pro doplnění detailů praktických otázek do COMPLETE_QUESTIONS
+// --- WAVE 3P-A: PRACTICAL (pract-1 až pract-25) ---
+Object.assign(PRACTICAL_DETAILS["pract-1"], {
+  additionalInfo: `<h4>Orientační meze červené krevní řady</h4><ul><li><strong>Hb:</strong> muži 135–175 g/l, ženy 120–160 g/l.</li><li><strong>MCV:</strong> 80–100 fl (mikro- vs. normo- vs. makrocytární).</li><li><strong>RDW:</strong> 11,5–14,5 % (anizocytóza — časně stoupá u sideropenie!).</li></ul>`,
+  quiz: [
+    { question: "Co přesně vyjadřuje parametr RDW v krevním obraze?", options: ["Míru variability velikosti erytrocytů", "Průměrnou délku života erytrocytů", "Celkové množství železa v séru", "Rychlost tvorby destiček v dřeni"], correct: 0, explanations: ["Správně! Zvýšené RDW znamená anizocytózu (různě velké erytrocyty) a časně stoupá u deficitu železa.", "Nesprávně. Životnost erytrocytů (~120 dní) krevní obraz neměří.", "Nesprávně. Zásoby železa odráží feritin.", "Nesprávně. RDW se týká červené řady."] },
+    { question: "Který parametr červené krevní řady rozlišuje mikrocytární a makrocytární anémii (zkratka)?", type: "type-in", correct: ["MCV"], explanation: "MCV (střední objem erytrocytu) má normu přibližně 80–100 fl." },
+    { question: "Která hodnota pomůže odlišit sideropenickou anémii od talasémie (obě jsou mikrocytární)?", options: ["Normální hematokrit", "Zvýšené RDW u sideropenie", "Počet bílých krvinek", "Hladina sodíku v séru"], correct: 1, explanations: ["Nesprávně. Hematokrit je nízký u obou.", "Správně! U sideropenie je výrazná anizocytóza (↑ RDW), u talasémie bývají erytrocyty stejně malé (normální RDW).", "Nesprávně. Leukocyty nejsou rozhodující.", "Nesprávně. Iontogram nerozlišuje anémie."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-2"], {
+  additionalInfo: `<h4>Základní profily mozkomíšního moku (likvoru)</h4><ul><li><strong>Purulentní (bakteriální):</strong> výrazná neutrofilní pleocytóza, ↑↑ bílkovina, ↓↓ glukóza, ↑ laktát.</li><li><strong>Aseptický (virový):</strong> mírná lymfocytární pleocytóza, normální nebo lehce ↑ bílkovina, normální glukóza.</li><li><strong>TBC / mykotická:</strong> lymfocyty, ↑ bílkovina, ↓ glukóza.</li></ul>`,
+  quiz: [
+    { question: "Který likvorový nález je typický pro akutní purulentní (bakteriální) meningitidu?", options: ["Normální buňky a zvýšená glukóza", "Neutrofily, vysoká bílkovina a nízká glukóza", "Lymfocyty a normální glukóza", "Pouze xantochromie bez buněk"], correct: 1, explanations: ["Nesprávně. Neodpovídá zánětu.", "Správně! Bakterie a granulocyty spotřebovávají glukózu (hypoglykorachie) a výrazně zvyšují bílkovinu i laktát.", "Nesprávně. To je typický obraz virové meningitidy.", "Nesprávně. Xantochromie svědčí pro starší subarachnoidální krvácení."] },
+    { question: "Jak se nazývá nažloutlé zbarvení likvoru vzniklé rozpadem bilirubinu po subarachnoidálním krvácení?", type: "type-in", correct: ["xantochromie"], explanation: "Xantochromie pomáhá odlišit skutečné subarachnoidální krvácení od traumatické arteficiální lumbální punkce." },
+    { question: "Co naznačuje třízkumavková zkouška, kdy je první zkumavka krvavá a třetí postupně čirá?", options: ["Masivní subarachnoidální krvácení", "Traumatická arteficiální punkce", "Purulentní meningitida", "Roztroušená skleróza"], correct: 1, explanations: ["Nesprávně. U SAK jsou stejně krvavé všechny zkumavky.", "Správně! Postupné vyčeření dokládá lokální poranění žilní pleteně jehlou.", "Nesprávně. Nejde o typický nález zkumavkové zkoušky.", "Nesprávně. RS se diagnostikuje přes oligoklonální pásy."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-3"], {
+  additionalInfo: `<h4>Lightova kritéria (exsudát vs. transsudát)</h4><p>Exsudát splňuje alespoň 1 z 3: <strong>protein výpotek/sérum &gt; 0,5</strong>; <strong>LDH výpotek/sérum &gt; 0,6</strong>; nebo <strong>LDH výpotku &gt; 2/3 horní hranice normy</strong>. U ascitu se používá <strong>SAAG</strong> (albumin sérum − ascites ≥ 11 g/l → portální hypertenze).</p>`,
+  quiz: [
+    { question: "Který výsledek u pleurálního výpotku jednoznačně podporuje exsudát podle Lightových kritérií?", options: ["Poměr proteinů pod 0,3", "Poměr LDH nad 0,6", "Čirý vzhled a nízké buňky", "Albumin v séru pod 30 g/l"], correct: 1, explanations: ["Nesprávně. Nízký poměr proteinů svědčí pro transsudát.", "Správně! Zvýšená LDH dokládá buněčné poškození a zánětlivou či nádorovou propustnost.", "Nesprávně. Transsudát bývá čirý.", "Nesprávně. Hypoalbuminémie sama o sobě způsobuje transsudát."] },
+    { question: "Jaká zkratka označuje gradient albuminu (sérum minus ascites) používaný k průkazu portální hypertenze?", type: "type-in", correct: ["SAAG"], explanation: "SAAG ≥ 11 g/l spolehlivě svědčí pro portální hypertenzi (cirhóza, srdeční selhání)." },
+    { question: "Která z těchto příčin nejčastěji vede ke vzniku transsudátu v pleurální dutině?", options: [ "Bakteriální empyém", "Plícní absces", "Levostranné srdeční selhání", "Mezoteliom pleury" ], correct: 2, explanations: ["Nesprávně. Empyém tvoří exsudát.", "Nesprávně. Absces vyvolává exsudativní výpotek.", "Správně! Hydrostatický přetlak v kapilárách při srdečním selhání vytlačuje chudý na bílkoviny transsudát.", "Nesprávně. Nádor pleury vytváří exsudát."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-4"], {
+  additionalInfo: `<h4>Kdy myslet na sekundární hypertenzi?</h4><p>Věk &lt; 35 let, náhlé zhoršení dříve stabilní hypertenze, <strong>rezistentní hypertenze</strong> (≥ 3 léky včetně diuretika), spontánní hypokalémie (Conn), záchvatovité bolesti hlavy + pocení (feochromocytom), asymetrie TK na končetinách (koarktace aorty).</p>`,
+  quiz: [
+    { question: "Který laboratorní test je základním screeningem pro primární hyperaldosteronismus u rezistentní hypertenze?", options: ["Poměr aldosteron/renin (ARR)", "Hladina D-dimerů v plazmě", "Bilirubin a ALT v séru", "C-peptid nalačno"], correct: 0, explanations: ["Správně! Vysoký poměr ARR (vysoký aldosteron při potlačeném reninu) odhalí autonomní sekreci.", "Nesprávně. D-dimery slouží k vyloučení trombózy.", "Nesprávně. Nevyšetřují sekundární hypertenzi.", "Nesprávně. C-peptid hodnotí sekreci inzulínu."] },
+    { question: "Jaké třípísmenné vyšetření (24hodinová monitorace tlaku) vyloučí hypertenzi bílého pláště?", type: "type-in", correct: ["ABPM", "TK Holter"], explanation: "Ambulantní monitorování krevního tlaku (ABPM) hodnotí denní i noční profil (fyziologický noční pokles = dipping)." },
+    { question: "Který nález při fyzikálním vyšetření ukazuje na koarktaci aorty jako příčinu sekundární hypertenze?", options: ["Vyšší TK na pažích než na nohou", "Vymizení peristaltiky", "Šelest pouze nad játry", "Symetrický otok obou víček"], correct: 0, explanations: ["Správně! Zúžení pod odstupem a. subclavia sin. způsobuje hypertenzi v horní polovině těla a slabé pulzy na femorálních tepnách.", "Nesprávně. Nemá souvislost s koarktací.", "Nesprávně. Nejde o znak koarktace.", "Nesprávně. Není typické pro koarktaci."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-5"], {
+  additionalInfo: `<h4>Porovnání základních markerů zánětu</h4><ul><li><strong>CRP:</strong> stoupá za 6–12 h, vrchol 24–48 h (výrazněji u bakterií než virů).</li><li><strong>Prokalcitonin (PCT):</strong> specifičtější pro <strong>systémové bakteriální infekce a sepsi</strong> (dobrý k rozhodování o ATB).</li><li><strong>Sedimentace (FW):</strong> pomalá, nespecifická (ovlivněna anémií i fibrinogenem).</li></ul>`,
+  quiz: [
+    { question: "Který zánětlivý marker je nejspolehlivější pro odlišení těžké bakteriální sepse od virové infekce?", options: ["Sedimentace erytrocytů (FW)", "Prokalcitonin (PCT)", "Albumin v séru", "Amyláza v moči"], correct: 1, explanations: ["Nesprávně. FW je pomalá a velmi nespecifická.", "Správně! PCT výrazně stoupá při bakteriálních endotoxinech a cytokinech, u virových infekcí bývá tlumen interferonem-γ.", "Nesprávně. Albumin je negativní protein akutní fáze.", "Nesprávně. Amyláza hodnotí pankreas."] },
+    { question: "Jaká třípísmenná zkratka označuje C-reaktivní protein syntetizovaný v játrech v reakci na IL-6?", type: "type-in", correct: ["CRP"], explanation: "CRP je nejčastěji používaným dynamickým markerem akutního zánětu a odpovědi na antibiotickou léčbu." },
+    { question: "Co způsobuje zrychlení sedimentace erytrocytů (FW) bez nutnosti přítomnosti bakteriální infekce?", options: [ "Těžká polycytémie", "Zvýšená koncentrace fibrinogenu a anémie", "Hypogamaglobulinémie", "Dehydratace s vysokým hematokritem" ], correct: 1, explanations: ["Nesprávně. Polycytémie FW spíše zpomaluje.", "Správně! Fibrinogen a imunoglobuliny podporují penízkovatění erytrocytů (rouleaux), čímž zrychlují jejich klesání.", "Nesprávně. Nízké imunoglobuliny FW nezrychlují.", "Nesprávně. Vysoký hematokrit FW zpomaluje."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-6"], {
+  additionalInfo: `<h4>Rychlá interpretace koagulačních testů</h4><ul><li><strong>↑ PT / INR, normální aPTT:</strong> warfarin, deficit vit. K, časné jaterní selhání, deficit f. VII.</li><li><strong>↑ aPTT, normální PT:</strong> nefrakcionovaný heparin, hemofilie A (VIII) / B (IX), lupus antikoagulans.</li><li><strong>↑ PT i ↑ aPTT:</strong> DIC, těžké jaterní selhání, vysoké dávky antikoagulancií.</li></ul>`,
+  quiz: [
+    { question: "Který test se rutinně používá k monitorování léčby nefrakcionovaným heparinem (UFH)?", options: ["Quickův test (INR)", "aPTT", "D-dimery", "Počet retikulocytů"], correct: 1, explanations: ["Nesprávně. INR slouží k monitorování warfarinu.", "Správně! Heparin přes antitrombin III výrazně prodlužuje aPTT (vnitřní cestu koagulace).", "Nesprávně. D-dimery hodnotí fibrinolýzu.", "Nesprávně. Retikulocyty hodnotí erytropoézu."] },
+    { question: "Jaká třípísmenná zkratka označuje standardizovaný poměr používaný k monitorování warfarinu?", type: "type-in", correct: ["INR"], explanation: "INR (International Normalized Ratio) sjednocuje výsledky Quickova testu mezi laboratořemi (cíl u většiny indikací 2,0–3,0)." },
+    { question: "Která situace prodlouží současně jak PT/INR, tak aPTT?", options: ["Izolovaný deficit faktoru VIII", "Těžká DIC nebo jaterní selhání", "Izolovaná trombocytopatie po ASA", "Mírná dehydratace"], correct: 1, explanations: ["Nesprávně. Hemofilie A prodlužuje pouze aPTT.", "Správně! Postižení mnoha faktorů společné i obou cest prodlužuje oba testy.", "Nesprávně. ASA ovlivňuje funkci destiček, ne PT/aPTT.", "Nesprávně. Nemá tento vliv."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-7"], {
+  additionalInfo: `<h4>Základní orientace v Astrupově vyšetření (ABR)</h4><ul><li><strong>pH:</strong> 7,35–7,45 | <strong>PaCO₂:</strong> 4,8–5,9 kPa | <strong>HCO₃⁻:</strong> 22–26 mmol/l.</li><li><strong>Laktát (&gt; 2 mmol/l):</strong> marker tkáňové hypoperfuze a anaerobního metabolismu (šok, sepse, mezenteriální ischemie).</li></ul>`,
+  quiz: [
+    { question: "Jaký parametr v arteriální krvi nejlépe odráží tkáňovou hypoperfuzi a přechod na anaerobní glykolýzu u šoku?", options: ["Bilirubin", "Laktát", "Albumín", "Hemoglobin A₁c"], correct: 1, explanations: ["Nesprávně. Bilirubin souvisí s játry a hemolýzou.", "Správně! Hromadění laktátu při hypoxii a šoku je klíčovým prognostickým markerem i ukazatelem odpovědi na resuscitaci.", "Nesprávně. Albumin odráží onkotický tlak a syntézu v játrech.", "Nesprávně. HbA₁c sleduje dlouhodobou glykémii."] },
+    { question: "Kterou poruchu ABR představuje nález pH 7,24, PaCO₂ 3,6 kPa a HCO₃⁻ 12 mmol/l (dvě slova)?", type: "type-in", correct: ["metabolická acidóza", "metabolickou acidózu"], explanation: "Nízké pH a primárně nízký HCO₃⁻ značí metabolickou acidózu; snížený PaCO₂ je částečnou respirační kompenzací." },
+    { question: "Jaký vzorec vyjadřuje anion gap (AG) pro rozlišení příčin metabolické acidózy?", options: ["AG = Na⁺ − (Cl⁻ + HCO₃⁻)", "AG = K⁺ + Ca²⁺", "AG = Cl⁻ − Na⁺", "AG = pH × PaCO₂"], correct: 0, explanations: ["Správně! Zvýšený AG (> 12 mmol/l) svědčí pro přítomnost neměřených kyselin (laktát, ketolátky, uremie, toxiny).", "Nesprávně. Neodpovídá definici AG.", "Nesprávně. Znaménka jsou obráceně.", "Nesprávně. Neodpovídá definici AG."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-8"], {
+  additionalInfo: `<h4>Základní intervaly EKG</h4><ul><li><strong>PQ (PR):</strong> 120–200 ms (3–5 malých čtverečků při 25 mm/s).</li><li><strong>QRS:</strong> &lt; 120 ms (úzký = supraventrikulární).</li><li><strong>QTc:</strong> muži &lt; 450–470 ms, ženy &lt; 460–480 ms.</li><li><strong>Sokolow-Lyonovo kritérium hypertrofie LK:</strong> S(V1) + R(V5 nebo V6) &gt; 35 mm.</li></ul>`,
+  ekgDemos: [
+    { rhythmId: "avblock1", caption: "Prodloužený PR interval (> 200 ms)", badge: "Intervaly EKG", note: "Učí nás rychle změřit PR (norma 120–200 ms). Konstantně delší PR značí AV blok I. stupně.", heartRate: 64 },
+    { rhythmId: "lbbb", caption: "Rozšířený QRS komplex (> 120 ms)", badge: "Šířka QRS", note: "Při 25 mm/s má 1 malý čtvereček 40 ms — 3 čtverečky a více znamenají široký QRS (raménková blokáda nebo komorový původ).", heartRate: 76 }
+  ],
+  quiz: [
+    { question: "Jaká je horní hranice normálního intervalu PQ (PR) u dospělého při standardním zápisu EKG?", options: ["120 ms", "200 ms", "320 ms", "450 ms"], correct: 1, explanations: ["Nesprávně. 120 ms je dolní hranice normálního PQ.", "Správně! PQ nad 200 ms (> 5 malých čtverečků při 25 mm/s) značí AV blokádu I. stupně.", "Nesprávně. To je už výrazně prodloužený PQ.", "Nesprávně. To je přibližná horní hranice QTc."] },
+    { question: "Při kterém nálezu ve svodech V1 a V5/V6 je splněno klasické Sokolow-Lyonovo kritérium hypertrofie levé komory?", options: ["S(V1) + R(V5/V6) > 35 mm", "R(V1) + S(V6) > 10 mm", "Chybějící vlna P v aVR", "QT interval pod 280 ms"], correct: 0, explanations: ["Správně! Hypertrofická LK zesiluje vektory směřující doleva a dozadu (hluboké S ve V1 a vysoké R ve V5/V6).", "Nesprávně. To neodpovídá Sokolow-Lyonovu kritériu.", "Nesprávně. P je v aVR normálně negativní.", "Nesprávně. QT s hypertrofií takto nesouvisí."] },
+    { question: "Jaký je název intervalu od začátku vlny Q po konec vlny T, jehož prodloužení zvyšuje riziko Torsades de Pointes (zkratka)?", type: "type-in", correct: ["QT", "QTc", "interval QT"], explanation: "QT interval odráží dobu depolarizace a repolarizace komor; korigujeme jej na tepovou frekvenci (QTc)." }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-9"], {
+  additionalInfo: `<h4>Interpretace DLCO</h4><p>Norma DLCO je <strong>≥ 80 % náležité hodnoty</strong>. Klesá při zesílení membrány (<strong>plicní fibróza</strong>), zmenšení plochy (<strong>emfyzém</strong>) i postižení cév (plicní hypertenze).</p>`,
+  quiz: [
+    { question: "U kterého z těchto onemocnění očekáváme výrazný pokles difuzní kapacity plic (DLCO)?", options: ["Idiopatická plicní fibróza", "Mírná kyfoskolióza", "Astma v klidové remisi", "Čistá obezita"], correct: 0, explanations: ["Správně! Zesílená alveolo-kapilární membrána brání přestupu CO.", "Nesprávně. Jde o extrapulmonální restrikci se zdravým parenchymem.", "Nesprávně. U astmatu bývá DLCO normální.", "Nesprávně. Obezita samotná DLCO výrazně nesnižuje."] },
+    { question: "Jaká zkratka označuje alveolo-arteriální kyslíkový gradient, který se zvětšuje u poruch difuze a V/Q nepoměru?", type: "type-in", correct: ["A-a", "A-aDO2", "AaDO2", "A-a gradient"], explanation: "Zvýšený A-a gradient odlišuje plicní příčinu hypoxémie od čisté extrapulmonální hypoventilace." },
+    { question: "Proč je u plicního emfyzému DLCO snížené?", options: ["Ztrácí se difuzní plocha alveolů", "Zvyšuje se tloušťka žeber", "Klesá počet bílých krvinek", "Zastavuje se průtok v aortě"], correct: 0, explanations: ["Správně! Destrukce alveolárních sept dramaticky zmenšuje aktivní plochu pro výměnu plynů.", "Nesprávně. Žebra DLCO neovlivňují.", "Nesprávně. Leukocyty nemají vliv na DLCO.", "Nesprávně. Emfyzém postihuje plicní parenchym."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-10"], {
+  additionalInfo: `<h4>Limity pulzní oxymetrie (SpO₂)</h4><p>Běžný dvouvlnový oxymetr (660 a 940 nm) <strong>nerozliší oxyhemoglobin od karboxyhemoglobinu (COHb)</strong> → u otravy CO ukazuje falešně 95–100 %. Chybovat může i u chladných prstů (šok), laku na nehty a methemoglobinémie (fixuje ~85 %).</p>`,
+  quiz: [
+    { question: "Co ukáže běžný pulzní oxymetr u pacienta s těžkou otravou oxidem uhelnatým (CO)?", options: ["Nulu ihned po přiložení", "Falešně normální až vysokou SpO₂", "Extrémně nízkou saturaci pod 40 %", "Chybové hlášení kvůli acidóze"], correct: 1, explanations: ["Nesprávně. Přístroj běžně měří dál.", "Správně! COHb absorbuje světlo velmi podobně jako oxyhemoglobin — vyžaduje ko-oxymetrii v Astrupovi.", "Nesprávně. Právě v tom spočívá nebezpečná falešná pozitivita.", "Nesprávně. Neodpovídá limitům oxymetrie."] },
+    { question: "Jak se nazývá forma hemoglobinu s navázaným oxidem uhelnatým (zkratka nebo celý název)?", type: "type-in", correct: ["karboxyhemoglobin", "COHb"], explanation: "CO má asi 200–250× vyšší afinitu k hemoglobinu než O₂ a posouvá disociační křivku doleva." },
+    { question: "Který fyzikální stav v prstě výrazně zhoršuje spolehlivost signálu pulzní oxymetrie?", options: ["Teplá dobře prokrvená ruka", "Těžká vazokonstrikce a šok", "Normální sinusový rytmus", "Vyšší hemoglobin v krvi"], correct: 1, explanations: ["Nesprávně. Dobrá perfuze signál zlepšuje.", "Správně! Slabá pulzace v chladné či vazokonstrikční periferii brání spolehlivému odečtu.", "Nesprávně. Sinusový rytmus nečiní problém.", "Nesprávně. Mírná polyglobulie měření nezastaví."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-11"], {
+  additionalInfo: `<h4>Swan-Ganzův katetr – klíčové hodnoty</h4><p><strong>mPAP &gt; 20 mmHg</strong> = plicní hypertenze. Rozlišení: <strong>PCWP ≤ 15 mmHg</strong> (prekapilární: PAH, CHOPN, PE) vs. <strong>PCWP &gt; 15 mmHg</strong> (postkapilární: selhání LK, mitrální stenóza).</p>`,
+  quiz: [
+    { question: "Který parametr nepřímo odráží plnicí tlak levé síně při pravostranné katetrizaci?", options: ["Tlak v zaklínění (PCWP)", "Teplota v pravé síni", "Koncentrace draslíku", "Tlak v dolní duté žíle"], correct: 0, explanations: ["Správně! Nafouknutý balonek izoluje větev plicnice a měří tlak přenášený přes kapiláry z levé síně.", "Nesprávně. Teplota slouží k termodiluci výdeje.", "Nesprávně. Ionty neurčují plnicí tlak.", "Nesprávně. IVC odráží pravostranný preload."] },
+    { question: "Jaká zkratka označuje tlak v zaklínění plicnice?", type: "type-in", correct: ["PCWP", "PAWP"], explanation: "PCWP / PAWP (pulmonary capillary/artery wedge pressure) je klíčový k odlišení prekapilární a postkapilární plicní hypertenze." },
+    { question: "Hodnota PCWP > 15 mmHg při plicní hypertenzi typicky ukazuje na:", options: ["Postkapilární etiologii (levé srdce)", "Izolovanou plicní embolii", "Zdravou levou komoru", "Čistou hyperventilaci"], correct: 0, explanations: ["Správně! Přetlak pochází z levého srdce (např. srdeční selhání, mitrální vada).", "Nesprávně. Plicní embolie je prekapilární (PCWP normální).", "Nesprávně. Normální LS má PCWP ≤ 15 mmHg.", "Nesprávně. Hyperventilace nezvyšuje PCWP."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-12"], {
+  additionalInfo: `<h4>Topografie infarktu na 12svodovém EKG</h4><ul><li><strong>V1–V4 (přední stěna):</strong> RIA (LAD).</li><li><strong>II, III, aVF (spodní stěna):</strong> ACD (RCA).</li><li><strong>I, aVL, V5–V6 (laterální stěna):</strong> RCx.</li></ul>`,
+  ekgDemos: [
+    { rhythmId: "stemi", caption: "Transmurální ischemie – elevace ST (STEMI)", badge: "Pardeeho vlna", note: "Elevace úseku ST v sousedních anatomicky příslušných svodech označuje akutní uzávěr odpovídající koronární tepny.", heartRate: 92 },
+    { rhythmId: "ischemia", caption: "Subendokardiální ischemie – deprese ST", badge: "NSTEMI / AP", note: "Horizontální či descendentní deprese úseku ST naznačuje nepoměr nabídky a poptávky kyslíku.", heartRate: 98 }
+  ],
+  quiz: [
+    { question: "Uzávěr které koronární tepny typicky způsobí elevace ST ve svodech V1 až V4?", ekgConfig: { rhythmType: "stemi", heartRate: 92, voltageScaling: 1.0, hasArtifacts: false }, options: ["Arteria coronaria dextra", "Ramus circumflexus", "Ramus interventricularis anterior", "Arteria nodi sinuatrialis"], correct: 2, explanations: ["Nesprávně. ACD zásobuje spodní stěnu (II, III, aVF).", "Nesprávně. RCx zásobuje laterální stěnu.", "Správně! RIA (LAD) zásobuje přední stěnu levé komory a septum.", "Nesprávně. Nezpůsobuje obraz předního STEMI."] },
+    { question: "Kterou stěnu levé komory zobrazují končetinové svody II, III a aVF?", type: "type-in", correct: ["spodní", "spodní stěna", "diafragmatická", "spodní stěnu"], explanation: "Svody II, III a aVF snímají spodní (diafragmatickou) stěnu srdce, nejčastěji zásobenou pravou koronární tepnou (ACD)." },
+    { question: "Co svědčí pro proběhlou transmurální nekrózu (starší jizvu po infarktu) na EKG?", options: ["Hluboké patologické Q vlny", "Mírná sinusová arytmie", "Krátký PR pod 120 ms", "Úzký QRS komplex"], correct: 0, explanations: ["Správně! Patologické Q (šířka > 40 ms, hloubka > 25 % R) představuje elektricky němou jizvu.", "Nesprávně. Jde o fyziologický nález.", "Nesprávně. Krátký PR svědčí pro preexcitaci.", "Nesprávně. Úzký QRS je normální."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-13"], {
+  additionalInfo: `<h4>Triáda funkcí jater v laboratoři</h4><ul><li><strong>Cytolýza:</strong> ALT, AST.</li><li><strong>Cholestáza:</strong> ALP, GGT, konjugovaný bilirubin.</li><li><strong>Syntéza a detoxikace:</strong> albumin, Quick/INR, cholinesteráza, amoniak.</li></ul>`,
+  quiz: [
+    { question: "Která dvojice ukazatelů nejlépe odráží poruchu syntetické funkce jater?", options: ["ALT a AST", "INR (Quick) a albumin", "ALP a GGT", "Amyláza a lipáza"], correct: 1, explanations: ["Nesprávně. ALT a AST odrážejí nekrózu (cytolýzu).", "Správně! Játra syntetizují albumin a většinu koagulačních faktorů.", "Nesprávně. ALP a GGT jsou markery cholestázy.", "Nesprávně. Jde o pankreatické enzymy."] },
+    { question: "Která dusíkatá látka v krvi stoupá při selhání detoxikační funkce jater a vyvolává encefalopatii?", type: "type-in", correct: ["amoniak", "NH3"], explanation: "Amoniak se při selhání močovinového cyklu hromadí v krvi a poškozuje astrocyty." },
+    { question: "Proč je při akutním selhání jater citlivější vzestup INR než pokles albuminu?", options: ["Koagulační faktory mají mnohem kratší poločas", "Albumin se tvoří výhradně ve slezině", "INR měří pouze hladinu draslíku", "Albumin není odbouráván játry"], correct: 0, explanations: ["Správně! Např. faktor VII má poločas jen ~4–6 hodin, kdežto albumin přibližně 20 dní.", "Nesprávně. Albumin se tvoří v játrech.", "Nesprávně. Nejde o iontogram.", "Nesprávně. Rozhodující je rozdíl v biologickém poločasu."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-14"], {
+  additionalInfo: `<h4>Kardiospecifické markery nekrózy</h4><p><strong>hs-troponin I / T</strong> má nejvyšší senzitivitu i specificitu pro poškození kardiomyocytů (stoupá do 1–3 h). Pro diagnózu akutního AIM se hodnotí jeho <strong>dynamika (vzestup/pokles)</strong> spolu s klinikou/EKG.</p>`,
+  ekgDemos: [
+    { rhythmId: "stemi", caption: "STEMI: troponin nenahrazuje EKG!", badge: "Čas je sval", note: "U jasných ST elevací se nečeká na výsledek troponinu — pacient směřuje okamžitě na primární PCI.", heartRate: 96 }
+  ],
+  quiz: [
+    { question: "Který biomarker je zlatým standardem s nejvyšší kardiospecifitou pro průkaz infarktu myokardu?", options: ["Myoglobin", "Celková LDH", "hs-troponin I / T", "Aspartátaminotransferáza"], correct: 2, explanations: ["Nesprávně. Myoglobin je rychlý, ale nespecifický (i kosterní sval).", "Nesprávně. LDH je pozdní a nespecifická.", "Správně! Vysoce citlivé srdeční troponiny spolehlivě detekují i drobné poškození myokardu.", "Nesprávně. AST není kardiospecifická."] },
+    { question: "Který starší srdeční marker má kratší trvání zvýšení a někdy se využívá k zachycení časného reinfarktu (zkratka)?", type: "type-in", correct: ["CK-MB", "CK-MB mass"], explanation: "CK-MB se normalizuje rychleji než troponin (do 2–3 dnů), takže jeho nový vzestup pomůže potvrdit reinfarkt." },
+    { question: "Jaký význam má normální a stabilní hs-troponin u pacienta se stenokardiemi?", options: [ "Potvrzuje STEMI", "Vylučuje akutní nekrózu (spíše NAP)", "Zaručuje absenci aterosklerózy", "Prokazuje masivní plicní embolii" ], correct: 1, explanations: ["Nesprávně. STEMI je provázeno elevací troponinu.", "Správně! Bez dynamiky troponinu jde při ischemických obtížích o nestabilní anginu pectoris bez nekrózy.", "Nesprávně. I bez nekrózy může být významná stenóza.", "Nesprávně. PE často troponin lehce zvyšuje."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-15"], {
+  additionalInfo: `<h4>Spirometrické prahy obstrukce</h4><p><strong>FEV₁/FVC &lt; 0,70</strong> definuje obstrukční ventilační poruchu. Pozitivní bronchodilatační test (reverzibilita pro astma): vzestup FEV₁ <strong>≥ 12 % a zároveň ≥ 200 ml</strong> po inhalaci salbutamolu.</p>`,
+  quiz: [
+    { question: "Pod jakou hodnotu klesá Tiffeneauův index (FEV₁/FVC) u obstrukční ventilační poruchy?", options: ["Pod 0,90", "Pod 0,70", "Pod 0,20", "Vždy zůstává 1,00"], correct: 1, explanations: ["Nesprávně. 0,80–0,85 je běžná norma.", "Správně! Poměr FEV₁/FVC pod 70 % definuje obstrukci dýchacích cest.", "Nesprávně. To by šlo jen o extrémně terminální stav.", "Nesprávně. Fyziologicky není 1,00."] },
+    { question: "Jaká zkratka označuje objem vzduchu vydechnutý s maximálním úsilím za první sekundu?", type: "type-in", correct: ["FEV1", "FEV₁"], explanation: "FEV₁ (Forced Expiratory Volume in 1 second) je základním parametrem obstrukce i hodnocení její závažnosti." },
+    { question: "Jaký je tvar výdechové větve křivky průtok–objem u bronchiální obstrukce?", options: ["Konkávně vykrojená", "Dokonale lineární", "Nápadně vypouklá ven", "Zcela svislá"], correct: 0, explanations: ["Správně! Vyklonění (konkávní tvar) ukazuje zpomalený průtok malými dýchacími cestami.", "Nesprávně. Není lineární.", "Nesprávně. Konvexní tvar není typický pro obstrukci.", "Nesprávně. Nejde o obstrukční obraz."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-16"], {
+  additionalInfo: `<h4>Glomerulární vs. extraglomerulární hematurie</h4><p><strong>Glomerulární:</strong> dysmorfní erytrocyty (akantocyty), <strong>erytrocytární válce</strong>, proteinurie. <strong>Extraglomerulární:</strong> izomorfní erytrocyty, bez válců (kameny, zánět, nádor).</p>`,
+  quiz: [
+    { question: "Který nález v močovém sedimentu nejspolehlivěji svědčí pro glomerulární původ hematurie?", options: ["Dysmorfní erytrocyty a válce", "Izomorfní erytrocyty a krystaly", "Dlaždicové epitelie", "Kyselá reakce moči"], correct: 0, explanations: ["Správně! Deformace při průchodu GBM a odlitky v tubulech jsou typické pro glomerulonefritidu.", "Nesprávně. Svědčí pro urolitiázu či krvácení z dolních cest.", "Nesprávně. Jde o kontaminaci.", "Nesprávně. pH neurčuje původ krve."] },
+    { question: "Jak se nazývají zdeformované erytrocyty s puchýřky typické pro glomerulární hematurii?", type: "type-in", correct: ["akantocyty", "dysmorfní erytrocyty"], explanation: "Přítomnost akantocytů (> 5 %) má vysokou specificitu pro glomerulární poškození." },
+    { question: "Jaká bílkovina tvoří základní matrix močových válců v ledvinných tubulech?", options: ["Tamm-Horsfallův protein", "Troponin T", "Haptoglobin", "Fibrinogen"], correct: 0, explanations: ["Správně! Uromodulin (Tamm-Horsfallův protein) se vylučuje buňkami vzestupného raménka Henleovy kličky.", "Nesprávně. Jde o srdeční protein.", "Nesprávně. Váže volný hemoglobin.", "Nesprávně. Nejde o základní matrix válců."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-17"], {
+  additionalInfo: `<h4>Echokardiografie – klíčové normy</h4><p><strong>EF LK</strong> ≥ 55 % normální (≤ 40 % redukovaná – HFrEF). <strong>Dopplerovské vyšetření</strong> měří gradienty přes chlopně (stenózy) i směr proudění (regurgitace, zkraty).</p>`,
+  ekgDemos: [
+    { rhythmId: "afib", caption: "Echokardiografie u AFib", badge: "TEE před kardioverzí", note: "Jícnové echo (TEE) vylučuje trombus v oušku levé síně před plánovanou kardioverzí fibrilace síní.", heartRate: 112 }
+  ],
+  quiz: [
+    { question: "Jaká hodnota ejekční frakce levé komory (EF LK) definuje redukovanou ejekční frakci (HFrEF)?", options: ["EF ≤ 40 %", "EF 55–65 %", "EF > 75 %", "EF kolem 50 %"], correct: 0, explanations: ["Správně! Podle ESC je HFrEF definováno EF LK ≤ 40 % (41–49 % je HFmrEF, ≥ 50 % HFpEF).", "Nesprávně. To je normální systolická funkce.", "Nesprávně. To je hyperdynamická LK.", "Nesprávně. 50 % spadá již do HFpEF."] },
+    { question: "Který typ ultrazvuku se používá k zobrazení chlopní a ouška levé síně bez rušení žebry a plícemi (zkratka)?", type: "type-in", correct: ["TEE", "jícnové echo", "jícnová echokardiografie"], explanation: "Transezofageální echokardiografie (TEE) má bezprostřední blízkost jícnu k levé síni a poskytuje vynikající rozlišení." },
+    { question: "Který fyzikální princip umožňuje při echokardiografii měřit rychlost krevního toku přes zúženou chlopeň?", options: ["Dopplerův jev", "Osmotický tlak", "Radioaktivní rozpad", "Kapilární vzlínavost"], correct: 0, explanations: ["Správně! Posun frekvence odraženého ultrazvuku od pohybujících se erytrocytů určuje rychlost a směr toku.", "Nesprávně. Nemá souvislost s ultrazvukem.", "Nesprávně. Echo nepoužívá ionizující záření.", "Nesprávně. Není fyzikálním principem echa."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-18"], {
+  additionalInfo: `<h4>Časné markery a staging AKI (KDIGO)</h4><p>Sérový <strong>kreatinin</strong> je ovlivněn svalovou hmotou a stoupá se zpožděním; <strong>cystatin C</strong> je citlivější a méně závislý na svalové hmotě. Diagnostika AKI: ↑ kreatinin ≥ 26,5 µmol/l za 48 h nebo ≥ 1,5× baseline do 7 dnů, nebo diuréza &lt; 0,5 ml/kg/h ≥ 6 h.</p>`,
+  quiz: [
+    { question: "Proč může sérový kreatinin u staršího kachektického pacienta podcenit závažnost poklesu funkce ledvin?", options: ["Kreatinin závisí na svalové hmotě", "Kachexie zvyšuje glomerulární filtraci", "Kreatinin se tvoří pouze v plicích", "Svaly ničí všechen cystatin C"], correct: 0, explanations: ["Správně! Menší svalová hmota znamená nižší produkci kreatininu, takže jeho hladina zůstává falešně nízká i při nízké GFR.", "Nesprávně. Nezvyšuje GFR.", "Nesprávně. Kreatinin pochází z kreatinu ve svalech.", "Nesprávně. Cystatin C tvoří všechny jaderné buňky."] },
+    { question: "Jak se jmenuje nízkomolekulární protein produkovaný všemi jadernými buňkami, který slouží k přesnějšímu odhadu GFR než samotný kreatinin?", type: "type-in", correct: ["cystatin C", "cystatin"], explanation: "Cystatin C není tolik ovlivněn svalovou hmotou ani dietou." },
+    { question: "Jaká hodina trvající oligurie (&lt; 0,5 ml/kg/h) již splňuje 1. stadium AKI podle KDIGO?", options: ["≥ 1 hodina", "≥ 6 hodin", "≥ 24 hodin", "≥ 72 hodin"], correct: 1, explanations: ["Nesprávně. 1 hodina nestačí.", "Správně! KDIGO stadium 1 = diuréza < 0,5 ml/kg/h po dobu 6–12 hodin.", "Nesprávně. 24 hodin už odpovídá závažnějšímu stadiu.", "Nesprávně. Jde o příliš dlouhou dobu."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-19"], {
+  additionalInfo: `<h4>Diagnostická kritéria DM (současná praxe)</h4><ul><li>Glykémie nalačno <strong>≥ 7,0 mmol/l</strong>.</li><li><strong>HbA₁c ≥ 48 mmol/mol</strong> (odráží ~8–12 týdnů zpět).</li><li>oGTT za 120 min <strong>≥ 11,1 mmol/l</strong>.</li><li>Náhodná glykémie <strong>≥ 11,1 mmol/l</strong> + klasické příznaky.</li></ul>`,
+  quiz: [
+    { question: "Jaké přibližné období kompenzace diabetu odráží glykovaný hemoglobin (HbA₁c)?", options: ["Posledních 24 hodin", "Posledních 5 dnů", "Posledních 8–12 týdnů", "Poslední 2 roky"], correct: 2, explanations: ["Nesprávně. To odráží glykémie či CGM.", "Nesprávně. Krátký interval.", "Správně! Odpovídá průměrné životnosti erytrocytů (~120 dní, největší vliv mají poslední 2–3 měsíce).", "Nesprávně. Dva roky jsou příliš dlouho."] },
+    { question: "Jaká hodnota glykémie ve 120. minutě oGTT stanovuje diagnózu diabetes mellitus?", options: ["≥ 5,6 mmol/l", "≥ 7,8 mmol/l", "≥ 11,1 mmol/l", "≥ 15,0 mmol/l"], correct: 2, explanations: ["Nesprávně. 5,6 mmol/l je hranice pro zvýšenou glykémii nalačno.", "Nesprávně. 7,8–11,0 mmol/l představuje porušenou glukózovou toleranci.", "Správně! ≥ 11,1 mmol/l ve 120. minutě oGTT definuje diabetes.", "Nesprávně. Práh je nižší."] },
+    { question: "Jak se označuje zkratkou orální glukózový toleranční test se zátěží 75 g glukózy?", type: "type-in", correct: ["oGTT", "OGTT"], explanation: "oGTT se používá zejména při hraničních hodnotách glykémie nalačno a v těhotenství pro screening gestačního diabetu." }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-20"], {
+  additionalInfo: `<h4>Základní postup hodnocení rytmu na EKG</h4><ol><li>Je pravidelný (stejné R–R intervaly)?</li><li>Jaká je frekvence? (300 / počet velkých čtverečků při 25 mm/s).</li><li>Je přítomna vlna P a má vztah 1:1 ke QRS?</li><li>Je QRS úzký (&lt; 120 ms) nebo široký?</li></ol>`,
+  ekgDemos: [
+    { rhythmId: "afib", caption: "Fibrilace síní – nepravidelný rytmus bez P", badge: "Arrhythmia absoluta", note: "Nejčastější příčina absolutně nepravidelného pulzu i EKG záznamu.", heartRate: 120 },
+    { rhythmId: "sinus", caption: "Fyziologický sinusový rytmus", badge: "Referenční záznam", note: "Pravidelný rytmus 60–90/min, každému QRS předchází pozitivní vlna P ve II.", heartRate: 72 }
+  ],
+  quiz: [
+    { question: "Kolik tepů za minutu odpovídá pravidelnému rytmu se vzdáleností přesně 3 velkých čtverečků mezi R kmity (při 25 mm/s)?", ekgConfig: { rhythmType: "flutter", heartRate: 100, voltageScaling: 1.0, hasArtifacts: false }, options: ["60 / min", "75 / min", "100 / min", "150 / min"], correct: 2, explanations: ["Nesprávně. 60/min odpovídá 5 velkým čtverečkům.", "Nesprávně. 75/min odpovídá 4 velkým čtverečkům.", "Správně! 300 / 3 = 100 tepů za minutu.", "Nesprávně. 150/min odpovídá 2 velkým čtverečkům."] },
+    { question: "Který typ rytmu vidíme na monitoru s chybějícími vlnami P a zcela nepravidelnými R–R intervaly?", ekgConfig: { rhythmType: "afib", heartRate: 122, voltageScaling: 1.0, hasArtifacts: false }, options: ["Sinusový rytmus", "Fibrilace síní", "AV blokáda I. stupně", "Setrvalá komorová tachykardie"], correct: 1, explanations: ["Nesprávně. Sinusový rytmus má pravidelné vlny P.", "Správně! Chaotická síňová aktivita ruší vlnu P a vede k nepravidelným R–R intervalům.", "Nesprávně. AV blok I. st. má pravidelné P vlny.", "Nesprávně. VT má široké pravidelné QRS."] },
+    { question: "Z kterého fyziologického uzlu vychází normální sinusový rytmus (zkratka)?", type: "type-in", correct: ["SA uzel", "SA", "sinoatriální uzel", "sinusový uzel"], explanation: "Sinoatriální (SA) uzel je primárním pacemakerem srdce s vlastní frekvencí přibližně 60–90/min." }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-21"], {
+  additionalInfo: `<h4>Krevní destičky – klíčové prahy a chyby</h4><p>Norma <strong>150–450 × 10⁹/l</strong>. Vždy vyloučit <strong>pseudotrombocytopenii</strong> (shlukování destiček v EDTA zkumavce → přeměřit v citrátu!). Riziko spontánního krvácení prudce stoupá pod 10–20 × 10⁹/l.</p>`,
+  quiz: [
+    { question: "Co je prvním krokem při nečekaném nálezu těžké trombocytopenie u jinak zdravého pacienta bez krvácení?", options: ["Okamžitá transfuze 10 dávek destiček", "Vyloučení pseudotrombocytopenie v citrátu", "Urgentní splenektomie", "Nasazení vysokých dávek warfarinu"], correct: 1, explanations: ["Nesprávně. Bez vyloučení artefaktu by šlo o zbytečnou transfuzi.", "Správně! Shlukování destiček vyvolané protilátkami v přítomnosti EDTA uměle snižuje počet v analyzátoru.", "Nesprávně. Není indikovaná bez potvrzené diagnózy.", "Nesprávně. Warfarin by jen zvýšil riziko krvácení."] },
+    { question: "Která zkratka označuje antikoagulační látku v běžné odběrové zkumavce na krevní obraz, která může vyvolat pseudotrombocytopenii?", type: "type-in", correct: ["EDTA"], explanation: "EDTA (fialový uzávěr) vyvolává u malé části lidí aglutinaci destiček in vitro." },
+    { question: "Pod jakou hodnotou trombocytů nejvýrazněji roste riziko spontánního závažného krvácení?", options: ["Pod 200 × 10⁹/l", "Pod 140 × 10⁹/l", "Pod 80 × 10⁹/l", "Pod 10–20 × 10⁹/l"], correct: 3, explanations: ["Nesprávně. 200 je zcela normální hodnota.", "Nesprávně. 140 je jen velmi mírná trombocytopenie.", "Nesprávně. U 80 spontánní krvácení typicky nehrozí.", "Správně! Teprve pod 10–20 × 10⁹/l vzniká vysoké riziko spontánních petechií až intrakraniálního krvácení."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-22"], {
+  additionalInfo: `<h4>Diagnostika akutní pankreatitidy (2 ze 3 kritérií)</h4><p>1. Typická pásová bolest v epigastriu. 2. <strong>Lipáza (nebo amyláza) &gt; 3× horní hranice normy</strong>. 3. Typický zobrazovací nález (UZ/CT/MR). <strong>Lipáza je specifičtější</strong> a zůstává zvýšená déle než amyláza.</p>`,
+  quiz: [
+    { question: "Který enzym je pro diagnózu akutní pankreatitidy specifičtější než amyláza?", options: ["Sérová lipáza", "Alkalická fosfatáza", "Kreatinkináza", "Transamináza ALT"], correct: 0, explanations: ["Správně! Lipáza pochází převážně z pankreatu a zůstává zvýšená déle než amyláza (kterou tvoří i slinné žlázy).", "Nesprávně. ALP je marker cholestázy a kosti.", "Nesprávně. CK hodnotí svaly.", "Nesprávně. ALT je marker hepatocytů."] },
+    { question: "Kolikanásobek horní hranice normy musí přesáhnout lipáza nebo amyláza pro splnění laboratorního kritéria akutní pankreatitidy?", type: "type-in", correct: ["3", "3x", "trojnásobek", "3×"], explanation: "Mírné zvýšení do 3× normy je nespecifické (může nastat u renální insuficience, ileu či poruch žlučníku)." },
+    { question: "Který nepankreatický orgán také významně produkuje amylázu?", options: ["Slinné žlázy", "Myokard", "Štítná žláza", "Kůra nadledvin"], correct: 0, explanations: ["Správně! Slinná amyláza (např. u parotitidy) může falešně zvýšit celkovou sérovou amylázu.", "Nesprávně. Myokard amylázu neprodukuje.", "Nesprávně. Není zdrojem amylázy.", "Nesprávně. Netvoří amylázu."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-23"], {
+  additionalInfo: `<h4>Základní interpretace jaterních testů</h4><ul><li><strong>ALT:</strong> cytosol hepatocytů (specifičtější pro játra).</li><li><strong>AST:</strong> cytosol i mitochondrie (játra, ale i sval a srdce). Poměr <strong>AST/ALT &gt; 2</strong> typicky ukazuje na <strong>alkoholovou hepatopatii</strong>.</li><li><strong>GGT + ALP:</strong> cholestáza (izolovaná ↑ ALP → kostní původ!).</li></ul>`,
+  quiz: [
+    { question: "Na jakou etiologii jaterního poškození upozorňuje poměr AST/ALT > 2 (De Ritisův index)?", options: ["Alkoholovou hepatopatii", "Čistou obstrukci žlučovodů", "Izolovanou benigní steatózu", "Akutní virovou hepatitidu A"], correct: 0, explanations: ["Správně! Alkohol poškozuje mitochondrie a snižuje dostupnost vitaminu B₆ (nutného pro ALT), čímž zvyšuje poměr AST/ALT.", "Nesprávně. U obstrukce dominují ALP, GGT a bilirubin.", "Nesprávně. U prosté NAFLD bývá AST/ALT < 1.", "Nesprávně. U akutní virové hepatitidy typicky výrazně převažuje ALT."] },
+    { question: "Který jaterní enzym pomáhá potvrdit, že zvýšená alkalická fosfatáza (ALP) pochází ze žlučových cest a nikoli z kosti (zkratka)?", type: "type-in", correct: ["GGT", "GMT"], explanation: "Současná elevace GGT i ALP potvrzuje hepatobiliární (cholestatický) původ." },
+    { question: "Která z těchto aminotransferáz je specifičtější pro poškození jaterního parenchymu?", options: ["ALT", "AST", "LDH", "CK"], correct: 0, explanations: ["Správně! ALT se nachází téměř výlučně v hepatocytech, zatímco AST je hojná i ve svalech a myokardu.", "Nesprávně. AST je méně specifická.", "Nesprávně. LDH je všudypřítomná.", "Nesprávně. CK je svalový enzym."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-24"], {
+  additionalInfo: `<h4>Základní dynamické testy nadledvin</h4><ul><li><strong>Podezření na hyperkortizolismus (Cushing):</strong> noční dexametazonový supresní test (1 mg), volný kortizol ve 24h moči, noční slinný kortizol.</li><li><strong>Podezření na insuficienci (Addison):</strong> ranní kortizol + ACTH + <strong>Synacthenový (ACTH) stimulační test</strong>.</li></ul>`,
+  quiz: [
+    { question: "Jaká je normální fyziologická odpověď ranního kortizolu po podání 1 mg dexametazonu večer?", options: ["Kortizol prudce stoupne", "Kortizol se výrazně potlačí", "Hladina zůstane beze změny", "Vymizí veškerý aldosteron"], correct: 1, explanations: ["Nesprávně. Vzestup nenastává.", "Správně! Dexametazon zpětnovazebně tlumí hypofýzu (ACTH); nepotlačený kortizol svědčí pro Cushingův syndrom.", "Nesprávně. Chybějící suprese je patologický nález.", "Nesprávně. Dexametazon primárně testuje glukokortikoidní osu."] },
+    { question: "Který syntetický analog ACTH se používá v krátkém stimulačním testu při podezření na Addisonovu chorobu?", type: "type-in", correct: ["Synacthen", "cosyntropin", "tetrakosaktid"], explanation: "Při primární adrenální insuficienci kůra nadledvin po podání Synacthenu nedokáže adekvátně zvýšit kortizol." },
+    { question: "Jaké biologické optimum vykazuje fyziologická sekrece kortizolu během dne?", options: ["Nejvyšší je ráno po probuzení", "Nejvyšší je o půlnoci ve spánku", "Je zcela konstantní po celých 24 hodin", "Stoupá pouze po jídle"], correct: 0, explanations: ["Správně! Cirkadiánní rytmus má vrchol brzy ráno a minimum kolem půlnoci.", "Nesprávně. O půlnoci je hladina fyziologicky nejnižší.", "Nesprávně. Kortizol má výraznou cirkadiánní variabilitu.", "Nesprávně. Hlavní řízení je cirkadiánní a stresové."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-25"], {
+  additionalInfo: `<h4>Orientační vyšetření hemostázy</h4><ul><li><strong>Primární:</strong> počet destiček, PFA-100, vWF.</li><li><strong>Sekundární:</strong> aPTT, PT/INR, fibrinogen, trombinový čas.</li><li><strong>Terciární:</strong> D-dimery, FDP.</li></ul>`,
+  quiz: [
+    { question: "Který skríningový test nejlépe zhodnotí vnější a společnou cestu plazmatické koagulace?", options: ["Protrombinový čas (PT / Quick)", "Doba krvácivosti", "Počet retikulocytů", "Osmolalita moči"], correct: 0, explanations: ["Správně! PT hodnotí faktory VII, X, V, II a I.", "Nesprávně. Doba krvácivosti odráží primární hemostázu.", "Nesprávně. Retikulocyty hodnotí červenou řadu.", "Nesprávně. Osmolalita hodnotí ledviny."] },
+    { question: "Která zkratka označuje vyšetření štěpných produktů fibrinu pro vyloučení akutní žilní trombózy a plicní embolie?", type: "type-in", correct: ["D-dimery", "D-dimer", "D dimery"], explanation: "D-dimery jsou citlivým markerem aktivace koagulace i následné fibrinolýzy." },
+    { question: "Která krevní bílkovina se v závěrečné fázi koagulační kaskády přeměňuje působením trombinu na nerozpustnou síť?", options: ["Albumin", "Fibrinogen", "Haptoglobin", "Transferin"], correct: 1, explanations: ["Nesprávně. Albumin udržuje onkotický tlak.", "Správně! Trombin štěpí fibrinogen (faktor I) na fibrinové monomery, které následně zesíťuje faktor XIII.", "Nesprávně. Haptoglobin váže volný hemoglobin.", "Nesprávně. Transferin váže železo."] }
+  ]
+});
+
+// --- WAVE 3P-B: PRACTICAL (pract-26 až pract-50) ---
+Object.assign(PRACTICAL_DETAILS["pract-26"], {
+  additionalInfo: `<h4>Odhad GFR a hodnocení albuminurie</h4><p><strong>CKD-EPI</strong> odhaduje eGFR ze sérového kreatininu (a/nebo cystatinu C). <strong>ACR</strong> (poměr albumin/kreatinin z ranní moči) detekuje časné glomerulární poškození (např. diabetickou nefropatii: 30–300 mg/g = středně zvýšená).</p>`,
+  quiz: [
+    { question: "Která rovnice se dnes celosvětově preferuje pro odhad glomerulární filtrace (eGFR) u dospělých?", options: ["CKD-EPI", "Starlingova rovnice", "Lightova rovnice", "Henderson-Hasselbalchova"], correct: 0, explanations: ["Správně! CKD-EPI je přesnější než starší MDRD zejména u vyšších hodnot GFR (> 60 ml/min/1,73 m²).", "Nesprávně. Ta popisuje přesun tekutin přes kapiláry.", "Nesprávně. Lightova kritéria odlišují exsudát od transsudátu.", "Nesprávně. Ta popisuje acidobazickou rovnováhu."] },
+    { question: "Která třípísmenná zkratka označuje rychlost glomerulární filtrace?", type: "type-in", correct: ["GFR", "eGFR"], explanation: "Glomerulární filtrace je hlavním parametrem funkční rezervy ledvin a základem stagingu CKD (G1–G5)." },
+    { question: "Co naznačuje časná perzistující mikroalbuminurie (ACR 30–300 mg/g) u pacienta s diabetem?", options: ["Počínající diabetickou nefropatii", "Akutní urolitiázu pánvičky", "Úplné uzdravení glomerulů", "Izolovanou infekci prostaty"], correct: 0, explanations: ["Správně! Poškození filtrační bariéry propouští nejprve malá množství albuminu do moči.", "Nesprávně. Litiáza nevede primárně k albuminurii.", "Nesprávně. Jde naopak o časný znak poškození.", "Nesprávně. Neodpovídá mikroalbuminurii."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-27"], {
+  additionalInfo: `<h4>Diferenciace ikteru (bilirubin)</h4><ul><li><strong>Prehepatální (hemolýza):</strong> převládá <strong>nekonjugovaný (nepřímý)</strong> bilirubin, tmavá stolice, normální moč.</li><li><strong>Hepatální:</strong> smíšený bilirubin, výrazně ↑ ALT/AST.</li><li><strong>Posthepatální (obstrukce/cholestáza):</strong> převládá <strong>konjugovaný (přímý)</strong> bilirubin, ↑ ALP/GGT, tmavá moč, <strong>acholická (světlá) stolice</strong>.</li></ul>`,
+  quiz: [
+    { question: "Jaký typ bilirubinu a barva stolice jsou typické pro obstrukční (posthepatální) ikterus?", options: ["Nekonjugovaný bilirubin a černá stolice", "Konjugovaný bilirubin a světlá stolice", "Nulový bilirubin a tmavá stolice", "Pouze urobilinogen bez bilirubinu"], correct: 1, explanations: ["Nesprávně. Černá stolice je meléna (krvácení), nekonjugovaný bilirubin patří k hemolýze.", "Správně! Konjugovaný bilirubin se nedostane do střeva (acholická stolice) a přechází do moči (tmavá moč).", "Nesprávně. Bilirubin je výrazně zvýšený.", "Nesprávně. U obstrukce urobilinogen v moči naopak chybí."] },
+    { question: "Jak se odborně nazývá světlá až jílovitá stolice při úplné obstrukci žlučových cest?", type: "type-in", correct: ["acholická", "acholická stolice"], explanation: "Bez průtoku žluči do duodena se netvoří sterkobilin, který jinak dává stolici typické hnědé zbarvení." },
+    { question: "Proč u nekonjugované hyperbilirubinémie (např. hemolýza) nebarví bilirubin moč do tmava?", options: ["Nekonjugovaný bilirubin je vázán na albumin", "Ledviny ho mění na čistou glukózu", "Veškerý bilirubin se vyloučí plícemi", "Chybí mu chemická vazba na železo"], correct: 0, explanations: ["Správně! Velký komplex s albuminem neprojde glomerulární membránou (acholurický ikterus).", "Nesprávně. Taková přeměna neexistuje.", "Nesprávně. Plícemi se nevylučuje.", "Nesprávně. Bilirubin neobsahuje železo."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-28"], {
+  additionalInfo: `<h4>Základní EEG rytmy</h4><ul><li><strong>Alfa (8–13 Hz):</strong> klidná bdělost se zavřenýma očima (okcipitálně).</li><li><strong>Beta (&gt; 13 Hz):</strong> aktivní soustředění, bdělost.</li><li><strong>Theta (4–7 Hz) a Delta (&lt; 4 Hz):</strong> fyziologicky hlubší spánek; v bdělosti u dospělého mohou značit ložiskovou či metabolickou lézi.</li></ul>`,
+  quiz: [
+    { question: "Který EEG rytmus typicky převládá v okcipitálních oblastech u bdělého dospělého se zavřenýma očima v klidu?", options: ["Rytmus alfa (8–13 Hz)", "Rytmus delta (< 4 Hz)", "Rytmus gama (> 30 Hz)", "Rovná izoelektrická linie"], correct: 0, explanations: ["Správně! Při otevření očí nebo duševní činnosti se alfa rytmus rychle blokuje na rychlejší beta aktivitu.", "Nesprávně. Delta dominuje v hlubokém spánku nebo u těžké encefalopatie.", "Nesprávně. Gama je velmi rychlá aktivita při intenzivním zpracování.", "Nesprávně. Izoelektrická linie odpovídá mozkové smrti nebo hluboké anestezii."] },
+    { question: "Jaká zkratka označuje neinvazivní záznam elektrické aktivity mozkové kůry z povrchu hlavy?", type: "type-in", correct: ["EEG"], explanation: "EEG (elektroencefalografie) je nenahraditelným vyšetřením u epilepsie, poruch vědomí a některých encefalopatií." },
+    { question: "Který grafický vzorec na EEG je nejtypičtějším znakem epilepsie typu absence (petit mal)?", options: ["Generalizovaný komplex hrot–vlna 3 Hz", "Úplná absence elektrických vln", "Pomalé vlny pouze nad temporální kostí", "Izolovaný nárůst beta aktivity"], correct: 0, explanations: ["Správně! Typický rytmický nález 3/s generalizovaných hrot-vlna komplexů je patognomický pro dětské absence.", "Nesprávně. Absenci provází vysoká synchronizovaná aktivita.", "Nesprávně. To je spíše fokální nález.", "Nesprávně. Beta aktivita není specifická pro absence."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-29"], {
+  additionalInfo: `<h4>Kdy stačí spirometrie a kdy je třeba bodypletysmografie?</h4><p>Běžná spirometrie změří VC, FVC, FEV₁ a VT, ale <strong>neměří reziduální objem (RV) ani celkovou kapacitu plic (TLC)</strong> — k těm je nutná bodypletysmografie nebo diluční metoda.</p>`,
+  quiz: [
+    { question: "Který plicní objem NELZE přímo změřit jednoduchou klasickou spirometrií?", options: ["Vitální kapacitu (VC)", "Dechový objem (VT)", "Reziduální objem (RV)", "FEV₁"], correct: 2, explanations: ["Nesprávně. VC spirometrie měří snadno.", "Nesprávně. VT je základní měřený objem.", "Správně! Vzduch zůstávající v plicích po maximálním výdechu (RV, FRC, TLC) vyžaduje bodypletysmografii.", "Nesprávně. FEV₁ je hlavním parametrem úsilné spirometrie."] },
+    { question: "Jak se označuje zkratkou nejvyšší průtok vzduchu dosažený na začátku úsilného výdechu?", type: "type-in", correct: ["PEF", "PEFR"], explanation: "PEF (Peak Expiratory Flow) slouží i k jednoduchému domácímu monitorování variability obstrukce u astmatu." },
+    { question: "Jaká je hlavní podmínka pro kvalitní a hodnotitelné spirometrické vyšetření?", options: ["Aktivní spolupráce pacienta", "Vyšetření v celkové anestezii", "Odběr arteriální krve současně", "Hladovění po dobu 24 hodin"], correct: 0, explanations: ["Správně! Úsilná spirometrie je silně závislá na motivaci a správném manévru pacienta.", "Nesprávně. Vyšetřuje se při plném vědomí.", "Nesprávně. Není potřeba.", "Nesprávně. Hladovění není podmínkou."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-30"], {
+  additionalInfo: `<h4>Předtransfuzní vyšetření – zásady bezpečnosti</h4><p>Určení krevní skupiny AB0 + RhD, <strong>screening nepravidelných protilátek</strong> a <strong>křížová zkouška (kompatibilita)</strong> séra příjemce s erytrocyty dárce. Bezprostředně u lůžka se navíc provádí <strong>bed-side test</strong> AB0!</p>`,
+  quiz: [
+    { question: "Co přesně se testuje během křížové zkoušky před podáním erytrocytární transfuze?", options: ["Reakce séra příjemce s erytrocyty dárce", "Reakce trombocytů příjemce s plazmou", "Koncentrace železa v transfuzním vaku", "Přítomnost bakterií v krvi příjemce"], correct: 0, explanations: ["Správně! Ověřuje se, zda příjemce nemá protilátky, které by okamžitě hemolyzovaly darované krvinky.", "Nesprávně. Nejde o destičkový test.", "Nesprávně. Nemá vztah ke křížové zkoušce.", "Nesprávně. To řeší mikrobiologická kultivace."] },
+    { question: "Jak se anglicky/běžně nazývá rychlá kontrola krevní skupiny AB0 provedená přímo u lůžka pacienta těsně před transfuzí?", type: "type-in", correct: ["bed-side", "bedside", "bed-side test"], explanation: "Bed-side test je poslední bezpečnostní pojistkou zabraňující záměně pacienta nebo krevního vaku." },
+    { question: "Která inkompatibilita vyvolává nejzávažnější okamžitou intravaskulární hemolytickou reakci?", options: ["Inkompatibilita v systému AB0", "Rozdíl v krevním cukru", "Odlišná hladina cholesterolu", "Inkompatibilita v albuminu"], correct: 0, explanations: ["Správně! Přirozené IgM protilátky v systému AB0 okamžitě aktivují komplement a masivně lyzují erytrocyty.", "Nesprávně. Není předtransfuzním problémem.", "Nesprávně. Nemá vztah k hemolýze.", "Nesprávně. Albumin není antigenem krevních skupin."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-31"], {
+  additionalInfo: `<h4>Referenční meze základního iontogramu</h4><ul><li><strong>Na⁺:</strong> 135–145 mmol/l (osmolalita, objem ECT, CNS příznaky).</li><li><strong>K⁺:</strong> 3,5–5,0 mmol/l (akutní riziko <strong>srdečních arytmií</strong> při odchylkách!).</li><li><strong>Ca²⁺ celkový:</strong> 2,15–2,60 mmol/l (korigovat na albumin!).</li></ul>`,
+  ekgDemos: [
+    { rhythmId: "hyperkalemia", caption: "Těžká hyperkalémie (K⁺ > 6,5 mmol/l)", badge: "Hrotnaté vlny T", note: "Vysoké symetrické špičaté vlny T → vymizení P → široký QRS → sinusoidní vlna. Urgentní stabilizace membrány Ca²⁺ glukonátem!", heartRate: 56 },
+    { rhythmId: "hypokalemia", caption: "Závažná hypokalémie (K⁺ < 2,5 mmol/l)", badge: "Ploché T + vlna U", note: "Oploštění až inverze vlny T, prominentní vlna U a prodloužení QT → riziko komorových arytmií a TdP.", heartRate: 82 }
+  ],
+  quiz: [
+    { question: "Jaká změna na zobrazeném EKG je nejčasnějším klasickým signálem závažné hyperkalémie?", ekgConfig: { rhythmType: "hyperkalemia", heartRate: 56, voltageScaling: 1.0, hasArtifacts: false }, options: ["Výrazná vlna U a oploštělé T", "Vysoké symetrické špičaté vlny T", "Zkrácené PR pod 100 ms", "Hluboké Q vlny ve V5–V6"], correct: 1, explanations: ["Nesprávně. To je charakteristika hypokalémie.", "Správně! Rychlejší repolarizace vytváří vysoké hrotnaté vlny T; následně se rozšiřuje QRS.", "Nesprávně. Hyperkalémie PR naopak prodlužuje.", "Nesprávně. To značí prodělaný infarkt."] },
+    { question: "Který iont je hlavním nitrobuněčným kationtem a jeho prudké uvolnění při hemolýze vzorku způsobí falešnou hyperkalémii?", type: "type-in", correct: ["draslík", "K+", "kalium"], explanation: "In vitro hemolýza při odběru je nejčastější příčinou falešné (pseudo)hyperkalémie." },
+    { question: "Co znamená typický nález oploštělé vlny T s výraznou vlnou U na EKG?", ekgConfig: { rhythmType: "hypokalemia", heartRate: 80, voltageScaling: 1.0, hasArtifacts: false }, options: ["Těžká hyperkalémie", "Závažná hypokalémie", "Výrazná hyperkalcémie", "Akutní hypernatrémie"], correct: 1, explanations: ["Nesprávně. Hyperkalémie dělá špičaté T.", "Správně! Hypokalémie výrazně mění repolarizaci a zvyšuje riziko arytmií včetně Torsades de Pointes.", "Nesprávně. Hyperkalcémie zkracuje QT.", "Nesprávně. Natrium nedělá typickou vlnu U."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-32"], {
+  additionalInfo: `<h4>Kolonoskopie – klíčová indikace a přínos</h4><p>Zlatý standard pro diagnostiku <strong>IBD, divertikulózy, polypů a kolorektálního karcinomu</strong> včetně možnosti okamžité biopsie a polypektomie (prevence přechodu adenomu v karcinom).</p>`,
+  quiz: [
+    { question: "Jaký zásadní preventivní význam má kolonoskopie při screeningu kolorektálního karcinomu?", options: ["Umožňuje přímé odstranění adenomových polypů", "Zvyšuje hladinu železa v séru", "Nahrazuje kompletní krevní obraz", "Měří tlak v portálním řečišti"], correct: 0, explanations: ["Správně! Polypektomie přeruší sekvenci adenom → karcinom a výrazně snižuje mortalitu.", "Nesprávně. Nejde o substituci železa.", "Nesprávně. Neřeší krevní obraz.", "Nesprávně. To je měření HVPG."] },
+    { question: "Jaká zkratka označuje vyšetření okultního krvácení do stolice používané ve screeningu nádorů tlustého střeva?", type: "type-in", correct: ["TOKS", "FIT", "FOBT"], explanation: "Pozitivní TOKS/FIT je indikací k provedení diagnostické kolonoskopie." },
+    { question: "Který příznak je alarmujícím důvodem k časné kolonoskopii u dospělého pacienta?", options: ["Mírná jednodenní únava po sportu", "Nejasná sideropenická anémie a enteroragie", "Přechodný kašel po nachlazení", "Občasná bolest hlavy po práci"], correct: 1, explanations: ["Nesprávně. Není GI alarmující příznak.", "Správně! Nevysvětlená ztráta krve z dolního GIT musí vždy vyloučit kolorektální nádor.", "Nesprávně. Nejde o indikaci kolonoskopie.", "Nesprávně. Nemá vztah ke kolonu."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-33"], {
+  additionalInfo: `<h4>Hodnocení tubulárních funkcí</h4><p><strong>Osmolalita moči</strong> a <strong>specifická hmotnost</strong> odrážejí koncentrační schopnost ledvin (klesá u TIN, CKD, DI). <strong>Frakční exkrece sodíku (FENa)</strong> rozlišuje prerenální AKI (&lt; 1 %) od ATN (&gt; 2 %).</p>`,
+  quiz: [
+    { question: "Jaká hodnota frakční exkrece sodíku (FENa) svědčí pro zachovanou funkci tubulů u prerenální azotémie?", options: ["Pod 1 %", "Nad 5 %", "Přesně 20 %", "Nad 10 %"], correct: 0, explanations: ["Správně! Intaktní tubuly při hypoperfuzi aktivně vstřebávají sodík i vodu.", "Nesprávně. Vysoké FENa svědčí pro poškozené tubuly (ATN).", "Nesprávně. Extrémně vysoká hodnota neodpovídá prerenální AKI.", "Nesprávně. Neodpovídá prerenální AKI."] },
+    { question: "Jak se označuje stav, kdy ledviny ztratí koncentrační i zřeďovací schopnost a produkují moč o fixní osmolalitě blízké plazmě (~300 mOsm/kg)?", type: "type-in", correct: ["izostenurie"], explanation: "Izostenurie je typickým znakem pokročilého chronického poškození ledvin a tubulů." },
+    { question: "Proč je při léčbě kličkovými diuretiky (furosemid) hodnota FENa hůře použitelná?", options: ["Diuretikum zvyšuje odpad sodíku i u zdravých tubulů", "Furosemid úplně zastavuje tvorbu močoviny", "Zabarvuje moč do tmavě černa", "Snižuje průsvit obou močovodů"], correct: 0, explanations: ["Správně! Furosemid uměle zvyšuje FENa nad 1 %, takže se místo něj raději používá frakční exkrece urey (FEUrea).", "Nesprávně. Nepravdivé.", "Nesprávně. Nezpůsobuje černou moč.", "Nesprávně. Nezužuje močovody."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-34"], {
+  additionalInfo: `<h4>Koronarografie (SKG) a primární PCI</h4><p>Invazivní kontrastní zobrazení věnčitých tepen (přes <em>a. radialis</em> nebo <em>a. femoralis</em>). U <strong>akutního STEMI</strong> je metodou volby okamžitá <strong>primární PCI</strong> (roztažení stenózy + stent) s co nejkratším časovým prodlením.</p>`,
+  ekgDemos: [
+    { rhythmId: "stemi", caption: "Indikace k urgentní koronarografii (STEMI)", badge: "Primární PCI", note: "Nově vzniklé ST elevace v sousedních svodech znamenají pravděpodobný úplný uzávěr koronární tepny a vyžadují emergentní katetrizaci.", heartRate: 94 }
+  ],
+  quiz: [
+    { question: "Který akutní nález na EKG je absolutní indikací k okamžité (emergentní) koronarografii a primární PCI?", ekgConfig: { rhythmType: "stemi", heartRate: 94, voltageScaling: 1.0, hasArtifacts: false }, options: ["Přetrvávající elevace ST (STEMI)", "Mírná sinusová arytmie", "Izolovaná vlna P s delším PR", "Normalizace tepu v klidu"], correct: 0, explanations: ["Správně! Reperfuze uzavřené tepny co nejdříve zachraňuje ohrožený myokard.", "Nesprávně. Jde o běžný benigní jev.", "Nesprávně. AV blok I. st. není indikací urgentní PCI.", "Nesprávně. Není akutní indikací."] },
+    { question: "Která tepna na zápěstí je dnes preferovaným cévním přístupem pro koronarografii díky nižšímu riziku krvácení?", type: "type-in", correct: ["a. radialis", "radialis", "radiální tepna", "arteria radialis"], explanation: "Radiální přístup má výrazně nižší výskyt lokálních krvácivých komplikací oproti femorálnímu přístupu." },
+    { question: "Jaké specifické renální riziko je spojeno s podáním jodové kontrastní látky během koronarografie?", options: ["Kontrastem indukovaná nefropatie (AKI)", "Akutní hyperparatyreóza", "Okamžitá hypokalcémie", "Rozsáhlý nefrotický syndrom"], correct: 0, explanations: ["Správně! Zvláště u pacientů s preexistujícím CKD a dehydratací může kontrast vyvolat akutní tubulární poškození.", "Nesprávně. Nejde o komplikaci kontrastu.", "Nesprávně. Není typickým rizikem.", "Nesprávně. Kontrast nevyvolává nefrotický syndrom."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-35"], {
+  additionalInfo: `<h4>Známky zvýšeného intrakraniálního tlaku (ICP)</h4><p>Ranní bolest hlavy, projektilové zvracení, <strong>městnavá papila</strong> na očním pozadí, paréza <strong>n. VI (abducens)</strong> (dlouhý intrakraniální průběh), poruchy vědomí a později Cushingova triáda.</p>`,
+  quiz: [
+    { question: "Který hlavový nerv je díky svému dlouhému intrakraniálnímu průběhu nejčastěji „falešně lokalizačně“ postižen při nitrolební hypertenzi?", options: ["n. olfactorius (I.)", "n. abducens (VI.)", "n. glossopharyngeus (IX.)", "n. hypoglossus (XII.)"], correct: 1, explanations: ["Nesprávně. Není typickým ukazatelem ICP.", "Správně! Natažení a komprese n. VI způsobí poruchu abdukce oka a horizontální diplopii.", "Nesprávně. Není typicky postižen jako první.", "Nesprávně. Nejde o typický nález."] },
+    { question: "Jaký charakteristický nález na očním pozadí potvrzuje chronicky zvýšený intrakraniální tlak (dvě slova)?", type: "type-in", correct: ["městnavá papila", "edém papily", "mestnava papila"], explanation: "Zvýšený tlak likvoru v pochvě zrakového nervu omezuje venózní odtok a způsobuje neostrý, vyvýšený terč zrakového nervu." },
+    { question: "Co znamená náhlá jednostranná široká (mydriatická) nereagující zornice u pacienta v kómatu po úrazu hlavy?", options: ["Útlak n. oculomotorius při herniaci", "Fyziologický hluboký spánek", "Zánět středního ucha", "Mírnou hypoglykémii"], correct: 0, explanations: ["Správně! Unkální (transtentoriální) herniace stlačuje parasympatická vlákna n. III — jde o neurochirurgickou urgenci!", "Nesprávně. Spánek nezpůsobuje jednostrannou mydriázu.", "Nesprávně. Neodpovídá zánětu ucha.", "Nesprávně. Nejde o typický znak hypoglykémie."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-36"], {
+  additionalInfo: `<h4>Vyšetření os adenohypofýzy</h4><p>Bazální odběry (nejlépe ráno): <strong>TSH + fT4</strong>, <strong>ACTH + kortizol</strong>, <strong>LH + FSH + estradiol/testosteron</strong>, <strong>prolaktin</strong>, <strong>IGF-1</strong> (lepší než jednorázové GH díky pulsatilitě!).</p>`,
+  quiz: [
+    { question: "Proč je při podezření na akromegalii vhodnější screeningem hladina IGF-1 než jednorázový odběr růstového hormonu (GH)?", options: ["GH se uvolňuje pulsatilně a rychle kolísá", "IGF-1 se tvoří pouze v hypofýze", "GH nelze laboratorně změřit", "IGF-1 klesá při každém nádoru"], correct: 0, explanations: ["Správně! IGF-1 tvořený v játrech má stabilní denní hladinu a dobře integruje celkovou produkci GH.", "Nesprávně. IGF-1 vzniká převážně v játrech.", "Nesprávně. GH měřit lze, ale v dynamických testech (oGTT).", "Nesprávně. U akromegalie IGF-1 výrazně stoupá."] },
+    { question: "Který hormon předního laloku hypofýzy je nejčastěji nadprodukován funkčními adenomy hypofýzy?", type: "type-in", correct: ["prolaktin", "PRL"], explanation: "Prolaktinom je nejčastějším hormonálně aktivním adenomem hypofýzy (amenorea, galaktorea, pokles libida)." },
+    { question: "Jaký zobrazovací test je metodou volby pro detekci drobných mikroadenomů hypofýzy?", options: ["MRI mozku cílená na turecké sedlo", "Prostý RTG hrudníku", "Ultrazvuk štítné žlázy", "Kolonoskopie s biopsií"], correct: 0, explanations: ["Správně! Magnetická rezonance s kontrastem má nejlepší rozlišení pro hypofýzu, stopku i chiazma.", "Nesprávně. RTG hrudníku hypofýzu nezobrazí.", "Nesprávně. UZ štítné žlázy nesouvisí s hypofýzou.", "Nesprávně. Nejde o vyšetření CNS."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-37"], {
+  additionalInfo: `<h4>Glasgow Coma Scale (GCS) – max. 15, min. 3 body</h4><p><strong>Oči (E: 1–4) + Verbální (V: 1–5) + Motorická (M: 1–6)</strong>. Hranice <strong>GCS ≤ 8</strong> znamená těžkou poruchu vědomí (kóma) a zpravidla indikaci k zajištění dýchacích cest (intubaci).</p>`,
+  quiz: [
+    { question: "Od jaké hodnoty Glasgow Coma Scale (GCS) považujeme poruchu vědomí za těžkou (kóma) se zvážením intubace?", options: ["GCS ≤ 14", "GCS ≤ 12", "GCS ≤ 8", "GCS ≤ 3"], correct: 2, explanations: ["Nesprávně. GCS 13–14 je lehká porucha.", "Nesprávně. GCS 9–12 je středně těžká porucha.", "Správně! „GCS 8, intubate“ — vysoké riziko ztráty obranných reflexů a aspirace.", "Nesprávně. 3 body jsou nejhlubší možný stav bez reakce."] },
+    { question: "Jaká třípísmenná zkratka označuje nejrozšířenější kvantitativní škálu vědomí podle otevírání očí, slovní a motorické odpovědi?", type: "type-in", correct: ["GCS"], explanation: "Glasgow Coma Scale má rozmezí 3 až 15 bodů a umožňuje rychle sledovat dynamiku stavu pacienta." },
+    { question: "Co spadá mezi kvalitativní (nikoli kvantitativní) poruchy vědomí?", options: ["Somnolence a sopor", "Delirium a amentní stav", "Hluboké kóma", "Snížení skóre pod 8"], correct: 1, explanations: ["Nesprávně. Somnolence a sopor jsou kvantitativní poruchy bdělosti.", "Správně! Kvalitativní poruchy narušují obsah vědomí, orientaci a chování (např. delirium).", "Nesprávně. Kóma je kvantitativní porucha.", "Nesprávně. GCS hodnotí kvantitu vědomí."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-38"], {
+  additionalInfo: `<h4>Diagnostika primární hypertenze (ESC 2024)</h4><p>Vždy správná velikost manžety, 5 min klidu, průměr opakovaných měření, nejlépe doplnit <strong>ABPM nebo domácí měření (HBPM)</strong>. Základní odběry hledají poškození cílových orgánů (EKG, kreatinin/eGFR, ACR, ionty, lipidy, glykémie).</p>`,
+  quiz: [
+    { question: "Co způsobí použití příliš úzké manžety při měření krevního tlaku na silné paži?", options: ["Falešně nízké hodnoty TK", "Falešně vysoké hodnoty TK", "Žádnou změnu naměřených hodnot", "Náhlé vymizení tepu"], correct: 1, explanations: ["Nesprávně. Příliš široká manžeta dává falešně nízké hodnoty.", "Správně! K uzavření tepny úzkou manžetou je potřeba větší tlak než skutečný arteriální tlak.", "Nesprávně. Šířka manžety měření zásadně zkresluje.", "Nesprávně. K zániku pulzu nedochází."] },
+    { question: "Jak se označuje stav, kdy je tlak zvýšený v ordinaci lékaře, ale při domácím měření či ABPM je normální?", type: "type-in", correct: ["bílého pláště", "hypertenze bílého pláště"], explanation: "Hypertenze bílého pláště vzniká situační aktivací sympatiku při vyšetření; pro její odlišení slouží HBPM/ABPM." },
+    { question: "Který močový test patří do základního vyšetření časného orgánového poškození ledvin u hypertonika?", options: ["Poměr albumin/kreatinin (ACR)", "Průkaz bilirubinu proužkem", "Stanovení kyseliny močové v moči", "Test na amyloid"], correct: 0, explanations: ["Správně! Zvýšená albuminurie (ACR) je citlivým ukazatelem hypertenzního poškození glomerulů a celkového KV rizika.", "Nesprávně. Bilirubin vyšetřuje játra.", "Nesprávně. Není základním markerem HMOD.", "Nesprávně. Není rutinním testem u hypertenze."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-39"], {
+  additionalInfo: `<h4>Pozitivní vs. negativní proteiny akutní fáze</h4><ul><li><strong>Pozitivní (stoupají při zánětu):</strong> CRP, SAA, prokalcitonin, fibrinogen, feritin, haptoglobin, hepcidin.</li><li><strong>Negativní (klesají při zánětu):</strong> <strong>albumin, prealbumin, transferin</strong>.</li></ul>`,
+  quiz: [
+    { question: "Který z uvedených proteinů je negativním reaktantem akutní fáze (při těžkém zánětu jeho hladina klesá)?", options: ["Albumin", "CRP", "Fibrinogen", "Feritin"], correct: 0, explanations: ["Správně! Játra při akutní fázi upřednostňují syntézu zánětlivých proteinů na úkor albuminu, prealbuminu a transferinu.", "Nesprávně. CRP je prototypický pozitivní protein.", "Nesprávně. Fibrinogen při zánětu stoupá.", "Nesprávně. Feritin při zánětu výrazně stoupá."] },
+    { question: "Který prozánětlivý cytokin je hlavním signálem stimulujícím játra k syntéze CRP (zkratka)?", type: "type-in", correct: ["IL-6", "IL6", "interleukin 6", "interleukin-6"], explanation: "Interleukin-6 (IL-6) produkovaný makrofágy spouští jaterní produkci většiny pozitivních proteinů akutní fáze." },
+    { question: "Proč může být feritin falešně normální nebo vysoký i u pacienta s nedostatkem železa při současném zánětu?", options: ["Feritin je zároveň pozitivním proteinem akutní fáze", "Zánět zvyšuje vstřebávání železa ve střevě", "Bakterie produkují lidský feritin", "Játra u zánětu zastavují odbourávání feritinu"], correct: 0, explanations: ["Správně! Při zánětu stoupá feritin nezávisle na zásobách železa a může maskovat sideropenii.", "Nesprávně. Zánět (hepcidin) vstřebávání železa naopak blokuje.", "Nesprávně. Feritin je vlastní lidský protein.", "Nesprávně. Klíčová je zvýšená syntéza."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-40"], {
+  additionalInfo: `<h4>Zátěžová vyšetření (ergometrie, spiroergometrie)</h4><p>Vyšetření odhaluje skrytou <strong>koronární ischemii</strong> (horizontální či descendentní <strong>deprese ST ≥ 1 mm</strong> při zátěži), poruchy rytmu nebo omezení funkční kapacity (<strong>VO₂max</strong>).</p>`,
+  ekgDemos: [
+    { rhythmId: "ischemia", caption: "Pozitivní zátěžové EKG (deprese ST)", badge: "Subendokardiální ischemie", note: "Při zvýšené poptávce myokardu po O₂ se za stenózou objeví typická horizontální nebo descendentní deprese ST.", heartRate: 140 }
+  ],
+  quiz: [
+    { question: "Který nález na EKG při bicyklové ergometrii svědčí pro zátěží navozenou ischemii myokardu?", ekgConfig: { rhythmType: "ischemia", heartRate: 138, voltageScaling: 1.0, hasArtifacts: false }, options: ["Horizontální či descendentní deprese ST", "Fyziologický vzestup tepové frekvence", "Mírné zkrácení PR při námaze", "Rychlý pokles TK na začátku zátěže"], correct: 0, explanations: ["Správně! Deprese ST ≥ 1 mm trvající 60–80 ms za bodem J jsou klasickým ischemickým kritériem.", "Nesprávně. Vzestup tepu je normální odpovědí.", "Nesprávně. Zkrácení PR vlivem sympatiku je fyziologické.", "Nesprávně. Pokles TK je varovným znakem selhávání, ne normální ischemickou vlnou."] },
+    { question: "Jaká zkratka označuje maximální spotřebu kyslíku měřenou při spiroergometrii?", type: "type-in", correct: ["VO2max", "VO2 max", "VO₂max"], explanation: "VO₂max vyjadřuje globální kardiorespirační zdatnost a má velký prognostický význam u srdečního selhání." },
+    { question: "Kdy je zátěžová ergometrie jednoznačně kontraindikována?", options: ["Stabilní hypertenze na léčbě", "Akutní infarkt myokardu a nestabilní AP", "Kontrola zdatnosti u sportovce", "Vyloučení mírné námahové dušnosti"], correct: 1, explanations: ["Nesprávně. Kontrolovaná hypertenze není absolutní kontraindikací.", "Správně! Při akutním koronárním syndromu by zátěž mohla vést k rozšíření nekrózy a maligní arytmii.", "Nesprávně. Jde o běžnou indikaci.", "Nesprávně. Patří k indikacím zátěžového testu."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-41"], {
+  additionalInfo: `<h4>Diagnostická bronchoskopie a BAL</h4><p>Flexibilní bronchoskopie umožňuje přímý pohled do průdušek, biopsii nádorů, zástavu krvácení a <strong>bronchoalveolární laváž (BAL)</strong> — výplach periferních dýchacích cest pro cytologii a mikrobiologii (např. intersticiální plicní procesy, oportunní infekce).</p>`,
+  quiz: [
+    { question: "Který odběr během bronchoskopie je klíčový pro diagnostiku atypických pneumonií a intersticiálních plicních procesů?", options: ["Bronchoalveolární laváž (BAL)", "Lumbální punkce", "Biopsie jater", "Aspirace kostní dřeně"], correct: 0, explanations: ["Správně! BAL získá buňky a mikroby z alveolárního prostoru pro cytologii, imunofenotypizaci a kultivaci/PCR.", "Nesprávně. Není součástí bronchoskopie.", "Nesprávně. Nevyšetřuje alveoly.", "Nesprávně. Nesouvisí s bronchoskopií."] },
+    { question: "Jaká třípísmenná zkratka označuje bronchoalveolární laváž?", type: "type-in", correct: ["BAL"], explanation: "Poměr CD4+/CD8+ lymfocytů v BAL pomáhá například v diferenciální diagnostice sarkoidózy (zvýšený poměr)." },
+    { question: "Která z těchto možností patří mezi typické indikace terapeutické bronchoskopie?", options: ["Extrakce vdechnutého cizího tělesa", "Měření krevního tlaku", "Diagnostika zánětu slepého střeva", "Odstranění žlučových kamenů"], correct: 0, explanations: ["Správně! Bronchoskop umožňuje odsát hlenové zátky, vyjmout cizí těleso nebo ošetřit zdroj krvácení.", "Nesprávně. Neodpovídá bronchoskopii.", "Nesprávně. Jde o břišní chirurgii.", "Nesprávně. To řeší ERCP."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-42"], {
+  additionalInfo: `<h4>Fibrinolýza a D-dimery</h4><p>D-dimery vznikají štěpením <strong>zesíťovaného fibrinu</strong> plazminem. Mají <strong>vysokou senzitivitu (negativní prediktivní hodnotu)</strong>, ale nízkou specificitu (stoupají po operaci, v těhotenství, u nádorů, sepse i u starších osob).</p>`,
+  quiz: [
+    { question: "Proč jsou D-dimery ideálním testem k vyloučení, nikoli k potvrzení plicní embolie?", options: ["Mají vysokou senzitivitu, ale nízkou specificitu", "Mají nulovou senzitivitu u všech pacientů", "Stoupají pouze u zdravých sportovců", "Negativní výsledek potvrzuje trombózu"], correct: 0, explanations: ["Správně! Negativní D-dimery spolehlivě vyloučí akutní trombózu při nízké pravděpodobnosti; pozitivita může mít mnoho jiných příčin.", "Nesprávně. Naopak mají velmi vysokou senzitivitu.", "Nesprávně. Nepravdivé.", "Nesprávně. Negativita trombózu vylučuje."] },
+    { question: "Který enzym rozpouští krevní sraženinu (fibrin) a uvolňuje D-dimery?", type: "type-in", correct: ["plazmin", "plasmin"], explanation: "Plazmin vzniká z plazminogenu působením tkáňového aktivátoru plazminogenu (tPA)." },
+    { question: "Který stav běžně zvyšuje hladinu D-dimerů bez přítomnosti hluboké žilní trombózy?", options: ["Těhotenství a nedávná operace", "Zcela zdravé mladé dítě v klidu", "Mírná krátkozrakost", "Nedostatek vitaminu C"], correct: 0, explanations: ["Správně! Fyziologická aktivace koagulace v těhotenství, po traumatu či při zánětu běžně D-dimery zvyšuje.", "Nesprávně. Nemá zvýšené D-dimery.", "Nesprávně. Nemá vliv.", "Nesprávně. Nemá vliv."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-43"], {
+  additionalInfo: `<h4>Parametry plicní restrikce</h4><p><strong>TLC &lt; 80 % náležité hodnoty</strong> (měřeno bodypletysmografií), snížené FVC a VC, <strong>normální nebo zvýšený poměr FEV₁/FVC</strong>. Intrapulmonální restrikce navíc snižuje <strong>DLCO</strong>.</p>`,
+  quiz: [
+    { question: "Který nález spolehlivě potvrzuje diagnózu restrikční ventilační poruchy?", options: ["Snížená celková kapacita plic (TLC)", "Tiffeneauův index pod 0,60", "Výrazně zvýšený reziduální objem", "Konkávní výdechová křivka"], correct: 0, explanations: ["Správně! Zlatým standardem definice restrikce je pokles TLC pod 80 % náležité hodnoty.", "Nesprávně. To je znak obstrukce.", "Nesprávně. Vysoké RV značí air trapping u obstrukce.", "Nesprávně. Konkávní křivka je znakem obstrukce."] },
+    { question: "Jaká třípísmenná zkratka označuje celkovou kapacitu plic?", type: "type-in", correct: ["TLC"], explanation: "TLC (Total Lung Capacity) je součtem všech plicních objemů včetně reziduálního objemu." },
+    { question: "Jak se u čisté restrikční poruchy chová poměr FEV₁/FVC?", options: ["Klesá hluboko pod 0,50", "Zůstává normální nebo stoupá", "Vždy je nulový", "Střídá se každých 5 sekund"], correct: 1, explanations: ["Nesprávně. Pokles pod 0,70 definuje obstrukci.", "Správně! FVC i FEV₁ klesají přibližně proporcionálně, takže jejich poměr neklesá.", "Nesprávně. Není nulový.", "Nesprávně. Nepravdivé."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-44"], {
+  additionalInfo: `<h4>Gastroskopie (EGD)</h4><p>Klíčové vyšetření jícnu, žaludku a duodena (např. GERD/Barrettův jícen, vředy, <strong>horní krvácení do GIT</strong>, odběr biopsií na <em>H. pylori</em> či celiakii). Umožňuje okamžitou endoskopickou hemostázu a ligaci varixů.</p>`,
+  quiz: [
+    { question: "Který akutní stav je naléhavou indikací k diagnostické i terapeutické gastroskopii?", options: ["Krvácení z horního GIT (hemateméza)", "Mírná jednodenní bolest kolena", "Zácpa po změně stravy", "Běžná rýma bez horečky"], correct: 0, explanations: ["Správně! Gastroskopie identifikuje zdroj (vřed, varixy) a umožňuje okamžité stavění krvácení.", "Nesprávně. Nejde o GI indikaci.", "Nesprávně. Není akutní indikací EGD.", "Nesprávně. Nemá vztah k EGD."] },
+    { question: "Který jednoduchý bioptický test se při gastroskopii často provádí k rychlému průkazu bakterie Helicobacter pylori?", type: "type-in", correct: ["ureázový", "ureázový test", "RUT"], explanation: "Rychlý ureázový test (RUT) využívá schopnost H. pylori štěpit močovinu a měnit pH indikátoru." },
+    { question: "Z které části tenkého střeva se odebírají biopsie při podezření na celiakii?", options: ["Z sestupného duodena", "Z rekta", "Z terminálního ilea", "Z jícnu"], correct: 0, explanations: ["Správně! Biopsie duodena potvrdí atrofii klků a intraepiteliální lymfocytózu typickou pro celiakii.", "Nesprávně. Celiakie nepostihuje typicky rektum.", "Nesprávně. Terminální ileum se bioptuje hlavně u Crohna.", "Nesprávně. Jícen není místem celiakálních změn."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-45"], {
+  additionalInfo: `<h4>Základní vyšetření reprodukční osy</h4><p>Odběr <strong>LH, FSH, estradiolu/testosteronu a prolaktinu</strong> (u žen respektovat fázi cyklu — nejčastěji 2.–5. den!). Vysoké FSH/LH při nízkých pohlavních hormonech = <strong>hypergonadotropní (primární) hypogonadismus</strong>.</p>`,
+  quiz: [
+    { question: "Co znamená kombinace velmi vysokého FSH/LH a nízké hladiny estradiolu nebo testosteronu?", options: ["Primární (hypergonadotropní) hypogonadismus", "Adenom hypofýzy produkující prolaktin", "Těhotenství v prvním trimestru", "Zdravou fyziologickou osu"], correct: 0, explanations: ["Správně! Při selhání gonád chybí zpětná vazba, takže hypofýza uvolňuje nadbytek gonadotropinů.", "Nesprávně. Prolaktinom spíše tlumí LH i FSH.", "Nesprávně. Nejde o typický nález gravidity.", "Nesprávně. Jde o poruchu osy."] },
+    { question: "Jak se nazývá zvýšená hladina hormonu prolaktinu vedoucí k poruchám cyklu a sekreci mléka mimo kojení?", type: "type-in", correct: ["hyperprolaktinémie", "hyperprolaktinemie"], explanation: "Hyperprolaktinémie tlumí pulsatilní uvolňování GnRH a vyvolává sekundární hypogonadismus." },
+    { question: "Který parametr spermiogramu hodnotí pohybovou schopnost spermií?", options: ["Motilita", "Trombocyty", "Hematokrit", "Amyláza"], correct: 0, explanations: ["Správně! Základní spermiogram hodnotí objem, koncentraci, motilitu (pohyb) a morfologii spermií.", "Nesprávně. Nejsou součástí spermiogramu.", "Nesprávně. Hodnotí krev.", "Nesprávně. Pankreatický enzym."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-46"], {
+  additionalInfo: `<h4>Klasický laboratorní panel hemolýzy</h4><p><strong>↑ retikulocyty, ↑ nekonjugovaný bilirubin, ↑ LDH, ↓ haptoglobin</strong>. K průkazu autoimunitní etiologie se doplňuje <strong>přímý Coombsův test (DAT)</strong>.</p>`,
+  quiz: [
+    { question: "Který marker v séru při rozpadu červených krvinek typicky KLESÁ?", options: ["Haptoglobin", "Nekonjugovaný bilirubin", "Laktátdehydrogenáza (LDH)", "Počet retikulocytů"], correct: 0, explanations: ["Správně! Haptoglobin váže volný hemoglobin a je rychle spotřebován.", "Nesprávně. Bilirubin při hemolýze stoupá.", "Nesprávně. LDH se uvolňuje z erytrocytů a stoupá.", "Nesprávně. Retikulocyty kompenzačně stoupají."] },
+    { question: "Jaká zkratka označuje enzym uvolňovaný z rozpadajících se erytrocytů, který je spolehlivým nespecifickým markerem hemolýzy?", type: "type-in", correct: ["LDH"], explanation: "Laktátdehydrogenáza (LDH) prudce stoupá jak u intravaskulární, tak u výrazné extravaskulární hemolýzy." },
+    { question: "Který test potvrdí autoimunitní původ hemolytické anémie (protilátky na erytrocytech)?", options: ["Přímý Coombsův test (DAT)", "Quickův test (INR)", "Glykémie nalačno", "Potní test"], correct: 0, explanations: ["Správně! Přímý antiglobulinový test detekuje IgG nebo složku C3d navázanou na membráně erytrocytů.", "Nesprávně. Hodnotí koagulaci.", "Nesprávně. Hodnotí metabolismus glukózy.", "Nesprávně. Vyšetřuje cystickou fibrózu."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-47"], {
+  additionalInfo: `<h4>Bílá krevní řada – diferenciál</h4><ul><li><strong>Neutrofilie + posun doleva:</strong> akutní bakteriální infekce, stres, kortikoidy.</li><li><strong>Lymfocytóza:</strong> virové infekce (EBV – atypické lymfocyty), CLL.</li><li><strong>Eozinofilie:</strong> alergie, parazitózy, některé lékové reakce.</li></ul>`,
+  quiz: [
+    { question: "Co vyjadřuje pojem „posun doleva“ v diferenciálním rozpočtu bílých krvinek?", options: ["Vyplavení nezralých forem neutrofilů (tyček)", "Vymizení všech lymfocytů z krve", "Náhlý pokles destiček pod 10", "Přítomnost zvýšených eozinofilů"], correct: 0, explanations: ["Správně! Při silné bakteriální infekci kostní dřeň rychle uvolňuje mladší stadia neutrofilů (tyčky, metamyelocyty).", "Nesprávně. To je lymfopenie.", "Nesprávně. To je trombocytopenie.", "Nesprávně. To je eozinofilie."] },
+    { question: "Jaký typ bílých krvinek typicky stoupá u alergických onemocnění a parazitárních infekcí?", type: "type-in", correct: ["eozinofily", "eozinofil"], explanation: "Eozinofily se účastní IgE-zprostředkované obrany proti parazitům a alergického zánětu." },
+    { question: "Jaký stav označuje pokles absolutního počtu neutrofilů pod 0,5 × 10⁹/l?", options: ["Agranulocytóza (těžká neutropenie)", "Leukemoidní reakce", "Polycytémie", "Trombocytóza"], correct: 0, explanations: ["Správně! Pod 0,5 × 10⁹/l vzniká extrémní riziko život ohrožujících bakteriálních a mykotických infekcí.", "Nesprávně. To je naopak extrémně vysoký počet leukocytů.", "Nesprávně. Týká se erytrocytů.", "Nesprávně. Týká se destiček."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-48"], {
+  additionalInfo: `<h4>Základní algoritmus vyšetření štítné žlázy a příštítných tělísek</h4><p>Prvním screeningovým krokem je <strong>TSH</strong> (když je abnormální, hodnotí se <strong>fT4</strong>). Autoimunita: anti-TPO (Hashimoto), TRAK (Graves). Příštítná tělíska: současný odběr <strong>PTH + Ca²⁺ (lépe ionizovaného) + fosfátů</strong>.</p>`,
+  quiz: [
+    { question: "Který parametr je nejcitlivějším samostatným screeningovým testem funkce štítné žlázy?", options: ["TSH", "Albumin", "Kalcitonin", "Inzulín"], correct: 0, explanations: ["Správně! Díky logaritmicko-lineární zpětné vazbě se TSH mění výrazněji než samotný fT4.", "Nesprávně. Nemá vztah ke štítné žláze.", "Nesprávně. Kalcitonin je tumor marker medulárního karcinomu.", "Nesprávně. Nemá vztah ke štítné žláze."] },
+    { question: "Které protilátky jsou charakteristickým spouštěčem Graves-Basedowovy hypertyreózy (zkratka)?", type: "type-in", correct: ["TRAK", "TSHR-Ab"], explanation: "Stimulační protilátky proti TSH receptoru (TRAK) udržují štítnou žlázu v trvalé hyperfunkci." },
+    { question: "Jaký současný odběr je nezbytný pro správnou interpretaci hladiny parathormonu (PTH)?", options: ["Sérový vápník (Ca²⁺) a fosfáty", "Bilirubin a ALT", "Troponin a D-dimery", "Ferritin a železo"], correct: 0, explanations: ["Správně! Normální/vyšší PTH při hyperkalcémii svědčí pro primární hyperparatyreózu.", "Nesprávně. Nevyšetřují příštítná tělíska.", "Nesprávně. Jsou to kardiální markery.", "Nesprávně. Hodnotí železo."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-49"], {
+  additionalInfo: `<h4>Laboratorní markery rhabdomyolýzy</h4><p>Masivní vzestup <strong>kreatinkinázy (CK)</strong>, <strong>myoglobinu</strong> (sérum i moč — pozitivní testovací proužek na krev bez erytrocytů!), <strong>hyperkalémie</strong>, hyperfosfatémie a riziko <strong>AKI</strong>.</p>`,
+  ekgDemos: [
+    { rhythmId: "hyperkalemia", caption: "Monitoring EKG při rhabdomyolýze", badge: "Riziko hyperkalémie", note: "Po masivním zhmoždění nebo dlouhém ležení uvolňuje sval K⁺ do oběhu; vždy monitorujte EKG!", heartRate: 62 }
+  ],
+  quiz: [
+    { question: "Jaký charakteristický rozpor v vyšetření moči upozorní na myoglobinurii při rhabdomyolýze?", options: ["Pozitivní papírek na krev, ale bez erytrocytů v sedimentu", "Negativní papírek při masivní makroskopické hematurii", "Přítomnost velkého množství glukózy bez diabetu", "Vysoký počet dlaždicových epitelií"], correct: 0, explanations: ["Správně! Testovací proužek detekuje hem obsažený jak v hemoglobinu, tak v myoglobinu — mikroskopie ale erytrocyty nenajde.", "Nesprávně. To nenastává.", "Nesprávně. To je glykosurie.", "Nesprávně. Jde o kontaminaci."] },
+    { question: "Který svalový enzym má v praxi největší význam pro potvrzení a sledování rhabdomyolýzy (zkratka)?", type: "type-in", correct: ["CK", "kreatinkináza"], explanation: "CK typicky stoupá nad pětinásobek horní hranice normy až do desítek tisíc U/l." },
+    { question: "Kterou změnu na EKG může vyvolat uvolnění draslíku z nekrotických svalů?", ekgConfig: { rhythmType: "hyperkalemia", heartRate: 60, voltageScaling: 1.0, hasArtifacts: false }, options: ["Špičaté vlny T a rozšíření QRS", "Výraznou vlnu U s plochým T", "Zkrácení PQ pod 100 ms", "Pravidelné pilovité vlny F"], correct: 0, explanations: ["Správně! Hyperkalémie z rozpadu svalů vytváří hrotnaté vlny T a riziko smrtelných arytmií.", "Nesprávně. To je hypokalémie.", "Nesprávně. Hyperkalémie PR prodlužuje.", "Nesprávně. To je flutter síní."] }
+  ]
+});
+Object.assign(PRACTICAL_DETAILS["pract-50"], {
+  additionalInfo: `<h4>Orientační normální tlaky v srdečních oddílech</h4><ul><li><strong>Pravá síň (RA / CVP):</strong> 2–8 mmHg.</li><li><strong>Pravá komora (RV):</strong> ~25 / 5 mmHg.</li><li><strong>Plicnice (PA):</strong> ~25 / 10 mmHg (střední mPAP ≤ 20 mmHg).</li><li><strong>Tlak v zaklínění (PCWP ≈ LA):</strong> 6–12 mmHg.</li><li><strong>Levá komora (LV):</strong> ~120 / 8 mmHg | <strong>Aorta:</strong> ~120 / 80 mmHg.</li></ul>`,
+  ekgDemos: [
+    { rhythmId: "rbbb", caption: "EKG monitorace během pravostranné katetrizace", badge: "Kontakt se septem", note: "Mechanické podráždění pravé strany septa katetrem může přechodně vyvolat extrasystoly nebo RBBB.", heartRate: 78 }
+  ],
+  quiz: [
+    { question: "Jaký tlak v levé komoře a aortě během systoly svědčí pro hemodynamicky významnou aortální stenózu?", options: ["Významně vyšší systolický tlak v LK než v aortě", "Stejný tlak v pravé síni a v aortě", "Nižší tlak v levé komoře než v aortě", "Nulový tlak v levé komoře"], correct: 0, explanations: ["Správně! Zúžená chlopeň vytváří výrazný tlakový gradient mezi levou komorou a aortou během systoly.", "Nesprávně. V pravé síni je nízký tlak (~5 mmHg).", "Nesprávně. Krev proudí ve směru tlakového spádu.", "Nesprávně. Nulový tlak je neslučitelný se životem."] },
+    { question: "Jaká zkratka označuje tlak v pravé síni neboli centrální žilní tlak (norma přibližně 2–8 mmHg)?", type: "type-in", correct: ["CVP", "CŽT", "RA"], explanation: "CVP (Central Venous Pressure) odráží žilní návrat a preload pravé komory." },
+    { question: "Jaké je přibližné fyziologické rozmezí tlaku v zaklínění plicnice (PCWP)?", options: ["6–12 mmHg", "30–40 mmHg", "80–100 mmHg", "110–130 mmHg"], correct: 0, explanations: ["Správně! PCWP přibližně odpovídá tlaku v levé síni (nad 15 mmHg již ukazuje na postkapilární hypertenzi).", "Nesprávně. 30–40 mmHg už znamená těžkou levostrannou kongesci.", "Nesprávně. To odpovídá spíše diastolickému arteriálnímu tlaku.", "Nesprávně. To je systolický tlak v aortě."] }
+  ]
+});
+
 function mergePracticalDetails() {
   const completeList = window.COMPLETE_QUESTIONS || [];
   
@@ -1460,6 +1898,8 @@ function mergePracticalDetails() {
           </div>
         `;
         
+        q.additionalInfo = rich.additionalInfo || "";
+        q.ekgDemos = Array.isArray(rich.ekgDemos) ? rich.ekgDemos : [];
         q.quiz = rich.quiz;
       }
     }
