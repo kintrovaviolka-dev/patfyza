@@ -894,14 +894,27 @@ const EKG_PRESETS = [
     
     // Generate the path coordinates
     let path = "";
+
+    // Optimization: Track start indices for inner loops to avoid O(N^2) complexity
+    let tStartIdx = 0;
+    let pStartIdx = 0;
+    let nStartIdx = 0;
+    let fStartIdx = 0;
+
     for (let x = 0; x <= width; x++) {
       let y = baseline;
       
+      // Advance start pointers so we skip triggers that are too far behind x
+      while (tStartIdx < triggers.length && x - triggers[tStartIdx] > 130) tStartIdx++;
+      while (pStartIdx < pTriggers.length && x - pTriggers[pStartIdx] > 8) pStartIdx++;
+      while (nStartIdx < triggers.length && x - triggers[nStartIdx] > 12) nStartIdx++;
+      while (fStartIdx < triggers.length && x - triggers[fStartIdx] > 15) fStartIdx++;
+
       // A) Sum contributions of nearby QRS triggers (and their subsequent ST and T waves)
-      for (let i = 0; i < triggers.length; i++) {
+      for (let i = tStartIdx; i < triggers.length; i++) {
         const x0 = triggers[i];
         const dx = x - x0;
-        if (dx < -40 || dx > 130) continue;
+        if (dx < -40) break; // Optimization: remaining triggers are too far ahead
         
         // QRS shape parameters
         const qrsHalfWidth = (qrsDuration / 80) * 8;
@@ -968,10 +981,11 @@ const EKG_PRESETS = [
       }
       
       // B) Sum standard P-wave contributions
-      for (let i = 0; i < pTriggers.length; i++) {
+      for (let i = pStartIdx; i < pTriggers.length; i++) {
         const px0 = pTriggers[i];
         const dx = x - px0;
-        if (dx >= -8 && dx <= 8) {
+        if (dx < -8) break; // Optimization: remaining triggers are too far ahead
+        if (dx <= 8) {
           const t = (dx + 8) / 16;
           y -= Math.sin(t * Math.PI) * pAmp;
         }
@@ -990,8 +1004,10 @@ const EKG_PRESETS = [
         // Atrial fibrillation continuous f-waves
         let noiseScale = 1;
         // Suppress noise directly inside the sharp QRS complexes
-        for (let i = 0; i < triggers.length; i++) {
-          const dx = Math.abs(x - triggers[i]);
+        for (let i = nStartIdx; i < triggers.length; i++) {
+          const dxRaw = x - triggers[i];
+          if (dxRaw < -12) break; // Optimization
+          const dx = Math.abs(dxRaw);
           if (dx < 12) noiseScale = dx / 12;
         }
         const fWave = (Math.sin(x * 0.7 + simState.time / 8) * 3.5 + Math.cos(x * 1.4 - simState.time / 6) * 2.2) * noiseScale;
@@ -999,9 +1015,10 @@ const EKG_PRESETS = [
       } else if (activePreset.id === "flutter") {
         // Atrial flutter continuous sawtooth waves (sawtooth period = 20 pixels)
         let scale = 1.0;
-        for (let i = 0; i < triggers.length; i++) {
+        for (let i = fStartIdx; i < triggers.length; i++) {
           const dx = x - triggers[i];
-          if (dx > -5 && dx < 15) scale = 0.1;
+          if (dx < -5) break; // Optimization
+          if (dx < 15) scale = 0.1;
         }
         const sawtoothPeriod = 20;
         const phase = (x - simState.time / 2) % sawtoothPeriod;
@@ -1190,7 +1207,13 @@ const EKG_PRESETS = [
     
     // Features list
     const featuresList = document.getElementById("ekg-clinical-features");
-    featuresList.innerHTML = preset.features.map(f => `<li class="ekg-bullet-item">${f}</li>`).join("");
+    featuresList.textContent = ""; // Clear existing content securely
+    preset.features.forEach(f => {
+      const li = document.createElement("li");
+      li.className = "ekg-bullet-item";
+      li.textContent = f;
+      featuresList.appendChild(li);
+    });
     
     // Pathophysiology deeper details
     document.getElementById("ekg-clinical-pathology").textContent = preset.pathology;
@@ -1209,7 +1232,11 @@ const EKG_PRESETS = [
     // EKG monitor text label
     const monitorTextLabel = document.getElementById("ekg-monitor-label");
     if (monitorTextLabel) {
-      monitorTextLabel.innerHTML = `Patologie: <strong style="color: #ffffff;">${preset.name}</strong>`;
+      if (typeof DOMPurify !== 'undefined') {
+        monitorTextLabel.innerHTML = DOMPurify.sanitize(`Patologie: <strong style="color: #ffffff;">${preset.name}</strong>`);
+      } else {
+        monitorTextLabel.textContent = `Patologie: ${preset.name}`;
+      }
     }
     
     const heartTextBpm = document.getElementById("ekg-heart-bpm");
@@ -1609,7 +1636,10 @@ const EKG_PRESETS = [
       </dialog>
     `;
     
-    document.body.insertAdjacentHTML("beforeend", dialogMarkup);
+    const sanitizedMarkup = typeof DOMPurify !== 'undefined'
+      ? DOMPurify.sanitize(dialogMarkup)
+      : "<div style='color:red; padding:20px; text-align:center;'><i>Chyba: Nepodařilo se načíst bezpečnostní modul (DOMPurify). Simulátor nelze bezpečně zobrazit.</i></div>";
+    document.body.insertAdjacentHTML("beforeend", sanitizedMarkup);
   };
 
   // --- BIND INTERFACES EVENTS AND ACTIONS ---
